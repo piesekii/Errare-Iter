@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://cbsgem3svxn0p"]
+
+[ext_resource type="PackedScene" uid="uid://b1ptacwgfjdds" path="res://Levels/Gym/Gym.blend" id="1_s6viv"]
+[ext_resource type="PackedScene" uid="uid://bxai0tougsw4o" path="res://Player/player.tscn" id="2_pxi3x"]
+[ext_resource type="Script" uid="uid://dp44iselawyo1" path="res://Scripts/Components/hit_receiver_component.gd" id="3_ry272"]
+[ext_resource type="PackedScene" uid="uid://idhkn7qrtdjx" path="res://Enemies/Dummy/Dummy.tscn" id="4_jdob3"]
+[ext_resource type="PackedScene" uid="uid://mx7tgknua6im" path="res://Enemies/Scenes/EnemyAggressive.tscn" id="7_jk8py"]
+[ext_resource type="PackedScene" uid="uid://b0k2544gx7y85" path="res://Enemies/Scenes/EnemyCoward.tscn" id="8_gfj26"]
+[ext_resource type="Script" uid="uid://b4cjsfopskgkl" path="res://Enemies/Dummy/dummy_enemy.gd" id="dummy_enemy"]
+[ext_resource type="Script" uid="uid://dda82qjibrxv8" path="res://Scripts/Components/HealthComponent.gd" id="hc_health"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pxi3x"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ry272"]
+sky_material = SubResource("ProceduralSkyMaterial_pxi3x")
+
+[sub_resource type="Environment" id="Environment_jdob3"]
+background_mode = 2
+sky = SubResource("Sky_ry272")
+glow_enabled = true
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_uud5k"]
+vertices = PackedVector3Array(-3.25, 0.22502047, 6.25, -4.25, 0.22502047, 7, -2.75, 0.22502047, 7, -2.5, 0.22502047, 6.25, -7, 0.22502047, -7, -7, 0.22502047, 1.25, -6, 0.22502047, -0.5, -3.25, 0.22502047, 5.25, -5.5, 0.22502047, 1, -4.25, 0.22502047, 1.5, -4.25, 0.22502047, 0.75, 0, 0.22502047, 6.25, 0.25, 0.22502047, 3.75, -4.5, 0.22502047, -1, -4.5, 0.22502047, 5, 2, 0.22502047, 4, 7, 0.22502047, 7, 7, 0.22502047, -7, 2, 0.22502047, 7, -7, 0.22502047, 7, -5.75, 0.22502047, 7, -6, 0.22502047, 2.75, -7, 0.22502047, 2.75)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(6, 5, 4), PackedInt32Array(3, 0, 7), PackedInt32Array(5, 6, 8), PackedInt32Array(9, 5, 8), PackedInt32Array(9, 8, 10), PackedInt32Array(3, 7, 11), PackedInt32Array(11, 7, 12), PackedInt32Array(12, 7, 9), PackedInt32Array(12, 9, 10), PackedInt32Array(13, 6, 4), PackedInt32Array(7, 14, 9), PackedInt32Array(10, 13, 12), PackedInt32Array(12, 13, 15), PackedInt32Array(15, 13, 16), PackedInt32Array(16, 13, 4), PackedInt32Array(16, 4, 17), PackedInt32Array(16, 18, 15), PackedInt32Array(22, 21, 19), PackedInt32Array(19, 21, 20)]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uud5k"]
+
+[node name="Gym" type="Node3D" unique_id=1980674930]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=485837185]
+environment = SubResource("Environment_jdob3")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1769769634]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=482149324]
+navigation_mesh = SubResource("NavigationMesh_uud5k")
+
+[node name="Gym" parent="NavigationRegion3D" unique_id=1555813806 instance=ExtResource("1_s6viv")]
+
+[node name="SM_Wall" parent="NavigationRegion3D/Gym" index="10" unique_id=1529047328]
+transform = Transform3D(0.17383766, 0, 0, 0, 1, 0, 0, 0, 0.18524913, -5.14465, 1.3186717, 5.8208027)
+
+[node name="Player" parent="." unique_id=1380664325 instance=ExtResource("2_pxi3x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.521322, 0, 6.2132535)
+
+[node name="CharacterBody3D2" type="CharacterBody3D" parent="." unique_id=905761844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5069652, 1.0119505, -4.4548435)
+script = ExtResource("dummy_enemy")
+knockback_friction = 6.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D2" unique_id=1655712265]
+shape = SubResource("CapsuleShape3D_uud5k")
+
+[node name="HealthComponent" type="Node" parent="CharacterBody3D2" unique_id=1905633307]
+script = ExtResource("hc_health")
+max_health = 1050.0
+use_blood_particles = true
+
+[node name="HitReceiver" type="Node" parent="CharacterBody3D2" unique_id=1035330772]
+script = ExtResource("3_ry272")
+rigid_impulse_multiplier = 1.1
+metadata/_custom_type_script = "uid://dp44iselawyo1"
+
+[node name="Label" type="Node3D" parent="." unique_id=1987801656]
+
+[node name="Label_ShaderButton3" type="Label3D" parent="Label" unique_id=852847377]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.8686476, 1.7443383, 4.554945)
+text = "I_Door_Test"
+font_size = 14
+
+[node name="Label_ShaderButton" type="Label3D" parent="Label" unique_id=553676902]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.382735, 1.9055922, 0)
+text = "I_Button_ShaderButton
+com uma animação com o
+nome de \"I_Button_ShaderButtonPressed\"
+
+conectei o Interected do botão numa função
+ do player de desativar as shaders"
+font_size = 28
+
+[node name="Label_ShaderButton4" type="Label3D" parent="Label" unique_id=535991073]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.9036884, 2.572391, 5.7610354)
+text = "Lamp_AP_Bedroom_01"
+font_size = 14
+
+[node name="Label_ShaderButton5" type="Label3D" parent="Label" unique_id=1729531394]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.9204848, 0.96018577, 5.7610354)
+text = "I_Button_WallLight_I_Door_NIBP_DoorB
+
+Caso tenha um segundo I no botão, ele vai vincular 
+a interação dele com a interação do target
+(nesse caso \"I_Door_NIBP_DoorB\")
+"
+font_size = 14
+
+[node name="Label_ShaderButton9" type="Label3D" parent="Label" unique_id=1378992071]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.85481834, 0.7265015, 6.7610354)
+text = "a mesh que você ta vendo é a: SM_AP_KitchenCounter_01
+com uma
+ SM_AP_KitchenCounter_Collision_01 -invis -col
+ "
+font_size = 14
+
+[node name="Label_ShaderButton11" type="Label3D" parent="Label" unique_id=728439112]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 0.5937879, 0.8862435, 5.073854)
+text = "I_PK_DuffleBag_01
+
+I_PK = Interactable Pickable"
+font_size = 14
+
+[node name="Label_ShaderButton12" type="Label3D" parent="Label" unique_id=33003898]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 0.5937879, 0.8862435, 6.0113635)
+text = "I_PK_WaterBottle_01"
+font_size = 10
+
+[node name="Label_ShaderButton13" type="Label3D" parent="Label" unique_id=779717108]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 0.5937879, 0.8862435, 6.6607757)
+text = "I_PK_GiantLobster_01"
+font_size = 9
+
+[node name="Label_ShaderButton14" type="Label3D" parent="Label" unique_id=762535336]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 0.5937879, 1.7862436, 5.8607755)
+text = "Os modelos são transformados em PickableBody, 
+com a massa (peso) escalando com o tamanho
+do modelo"
+font_size = 16
+
+[node name="Label_ShaderButton10" type="Label3D" parent="Label" unique_id=375502444]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.85481834, 1.8593898, 6.7610354)
+text = "essa é a colisão da mesh abaixo, que está invisivel
+SM_AP_KitchenCounter_Collision_01 -col
+ "
+font_size = 14
+
+[node name="Label_ShaderButton2" type="Label3D" parent="Label" unique_id=1360701850]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.9036884, 1.7888669, 5.7610354)
+text = "I_L_LightSwitch_Bedroom_01
+
+I_L = Interactable Light
+poderia mudar isso 
+para apenas I_LightSwitch"
+font_size = 14
+
+[node name="Label_ShaderButton7" type="Label3D" parent="Label" unique_id=2139616234]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.9036884, 1.7451612, 2.8762932)
+text = "SM_Wall2-col
+
+SM = Solid Mesh
+
+"
+font_size = 14
+
+[node name="Label_ShaderButton6" type="Label3D" parent="Label" unique_id=1502054914]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.9036884, 1.7451612, 6.998046)
+text = "I_Door_NIBP_DoorB
+
+NIBP = Non Interactable By Player"
+font_size = 14
+
+[node name="Label_ShaderButton8" type="Label3D" parent="Label" unique_id=510969362]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.6422415, 1.3375884, 7.7039037)
+text = "SM_HiddenWall-col -invis
+
+uma mesh pode ter -col para gerar colisão
+e -invis para ficar invisível
+é interessante para poder gerar
+colisões simples para meshes complexas"
+font_size = 14
+
+[node name="Node3D" parent="." unique_id=596039320 instance=ExtResource("4_jdob3")]
+transform = Transform3D(0.71889395, 0, 0.69511974, 0, 1, 0, -0.69511974, 0, 0.71889395, 4.6907744, -0.06421876, 0.9548826)
+
+[node name="EnemyAggressive" parent="." unique_id=1 instance=ExtResource("7_jk8py")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.17361069, -5)
+
+[node name="EnemyCoward" parent="." unique_id=481910982 instance=ExtResource("8_gfj26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54113436, -0.17492104, -5.195807)
+
+[connection signal="interacted" from="NavigationRegion3D/Gym/I_Button_ShaderButton/InteractableComponent" to="Player" method="deactivate_shaders"]
+
+[editable path="NavigationRegion3D/Gym"]

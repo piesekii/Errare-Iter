@@ -1,0 +1,42 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://dekb7yelb6j0k"]
+
+[ext_resource type="Script" uid="uid://6rx7cb8vx8t0" path="res://Scripts/AI/Tasks/enemy_check_attack.gd" id="1_yemka"]
+[ext_resource type="Script" uid="uid://b6slgllhmgnmo" path="res://Scripts/AI/Tasks/enemy_face_target.gd" id="2_v5mff"]
+[ext_resource type="Script" uid="uid://bxo40jx58u5s8" path="res://Scripts/AI/Tasks/enemy_attack.gd" id="3_jfgda"]
+[ext_resource type="Script" uid="uid://cusvo5xcqnbrn" path="res://Scripts/AI/Tasks/enemy_move_to.gd" id="4_8yjn1"]
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_7rtox"]
+
+[sub_resource type="BTCondition" id="BTCondition_wupuh"]
+script = ExtResource("1_yemka")
+
+[sub_resource type="BTAction" id="BTAction_f5pww"]
+script = ExtResource("2_v5mff")
+tolerance_deg = 20.0
+
+[sub_resource type="BTAction" id="BTAction_ggesg"]
+script = ExtResource("3_jfgda")
+
+[sub_resource type="BTSequence" id="BTSequence_rpk6e"]
+custom_name = "Atacar"
+children = [SubResource("BTCondition_wupuh"), SubResource("BTAction_f5pww"), SubResource("BTAction_ggesg")]
+
+[sub_resource type="BTAction" id="BTAction_4o08t"]
+script = ExtResource("4_8yjn1")
+
+[sub_resource type="BTAction" id="BTAction_vr067"]
+script = ExtResource("2_v5mff")
+tolerance_deg = 5.0
+
+[sub_resource type="BTSequence" id="BTSequence_4swm4"]
+custom_name = "Perseguir"
+children = [SubResource("BTAction_4o08t"), SubResource("BTAction_vr067")]
+
+[sub_resource type="BTDynamicSelector" id="BTDynamicSelector_a6x1o"]
+custom_name = "Combate agressivo"
+children = [SubResource("BTSequence_rpk6e"), SubResource("BTSequence_4swm4")]
+
+[resource]
+description = "Combate agressivo: ataca quando pode; senão corre atrás do alvo e o encara."
+blackboard_plan = SubResource("BlackboardPlan_7rtox")
+root_task = SubResource("BTDynamicSelector_a6x1o")

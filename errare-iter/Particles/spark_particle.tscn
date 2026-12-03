@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://c8lrakfoxiscb"]
+
+[sub_resource type="Curve" id="Curve_1gxau"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_1gxau"]
+curve = SubResource("Curve_1gxau")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_uud5k"]
+spread = 180.0
+initial_velocity_max = 7.0499997
+linear_accel_min = 3.0799978
+linear_accel_max = 12.309998
+scale_min = 0.0
+scale_max = 0.32999998
+scale_curve = SubResource("CurveTexture_1gxau")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u1y5f"]
+disable_ambient_light = true
+disable_fog = true
+disable_specular_occlusion = true
+albedo_color = Color(0.9607843, 1, 0, 1)
+metallic = 0.93
+metallic_specular = 1.0
+rim_enabled = true
+rim = 0.95
+rim_tint = 0.0
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_1gxau"]
+material = SubResource("StandardMaterial3D_u1y5f")
+shape = 0
+size = 0.321
+sections = 18
+section_length = 0.05
+section_segments = 30
+
+[node name="Spark_Particle" type="GPUParticles3D" unique_id=241793883]
+emitting = false
+amount = 26
+one_shot = true
+explosiveness = 1.0
+transform_align = 3
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_uud5k")
+draw_pass_1 = SubResource("RibbonTrailMesh_1gxau")

@@ -1,0 +1,30 @@
+class_name HitData extends RefCounted
+## Pacote de informação de UM acerto. Criado pelo MeleeController,
+## completado pelo HitReceiver e lido por quem quiser reagir (inimigo, UI, câmera, som).
+
+var attacker: Node3D
+var attack: AttackData
+var collider: Node
+var hit_bone: StringName = &""          # osso da HurtboxPart atingida (vazio = alvo sem hurtboxes por osso)
+
+var damage: float = 0.0
+var knockback: Vector3 = Vector3.ZERO   # velocidade a aplicar no alvo (mundo)
+var stagger_time: float = 0.0
+
+var direction: Vector3 = Vector3.FORWARD # direção do golpe (mundo, normalizada)
+var point: Vector3 = Vector3.ZERO        # ponto de impacto (mundo)
+var normal: Vector3 = Vector3.UP         # normal da superfície atingida
+var angle_factor: float = 1.0            # 1 = golpe de frente, <1 = de raspão
+
+# Preenchidos pelo HitReceiver (dependem de como o alvo está virado)
+var local_direction: Vector3 = Vector3.ZERO # direção do golpe no espaço do alvo
+var from_behind: bool = false
+var from_front: bool = false
+
+# Preenchidos pelo MeleeController
+var camera_kick: Vector2 = Vector2.ZERO   # graus (pitch, yaw)
+var power: float = 1.0                    # 1 = golpe normal; >1 = golpe carregado (multiplica dano e empurrão)
+var reactive: bool = false                # true se o alvo reage (inimigo/prop físico)
+
+# Preenchido pelo HealthComponent
+var killed: bool = false                  # true se ESTE golpe zerou a vida (escolha a animação de morte)

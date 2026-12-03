@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://cucgqbj6ut7vn"]
+
+[ext_resource type="Script" uid="uid://bbe766jy8yavj" path="res://Scripts/Data/attack_data.gd" id="1_qd0lb"]
+
+[resource]
+script = ExtResource("1_qd0lb")
+weapon_type = "Unarmed"
+animation = &"Punch_Jeb"
+hit_start = 0.03
+hit_end = 0.665
+chain_open = 0.3
+chain_close = 3.0
+motion_influence = 1.0
+camera_kick = Vector2(27.47, 33.585)
+tags = PackedStringArray()
+metadata/_custom_type_script = "uid://bbe766jy8yavj"

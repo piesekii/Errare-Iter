@@ -1,0 +1,22 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://dy5yjj3purfdo"]
+
+[ext_resource type="Script" uid="uid://cusvo5xcqnbrn" path="res://Scripts/AI/Tasks/enemy_move_to.gd" id="1_4furv"]
+[ext_resource type="Script" uid="uid://q3kfvn5yqdos" path="res://Scripts/AI/Tasks/enemy_look_around.gd" id="2_jd7g4"]
+
+[sub_resource type="BTAction" id="BTAction_jhts8"]
+script = ExtResource("1_4furv")
+point = 2
+speed = 2
+stop_distance = 1.0
+
+[sub_resource type="BTAction" id="BTAction_hs80k"]
+script = ExtResource("2_jd7g4")
+duration = 2.5
+
+[sub_resource type="BTSequence" id="BTSequence_mjqg0"]
+custom_name = "Investigar"
+children = [SubResource("BTAction_jhts8"), SubResource("BTAction_hs80k")]
+
+[resource]
+description = "Investigar: foi ver de onde veio o barulho/vulto."
+root_task = SubResource("BTSequence_mjqg0")

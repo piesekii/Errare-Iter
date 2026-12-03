@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://d0fsruoa1nnl8"]
+
+[ext_resource type="Script" uid="uid://b0f6q0soa6qgj" path="res://Scripts/AI/enemy_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://dp43gas8b7wn" path="res://Scripts/AI/enemy_attack_data.gd" id="2"]
+
+[sub_resource type="Resource" id="Resource_atk"]
+script = ExtResource("2")
+id = &"slash"
+animation = &"Attack"
+hit_start = 0.35
+hit_end = 0.55
+damage = 14.0
+max_range = 2.3
+cooldown = 1.4
+
+[resource]
+script = ExtResource("1")
+id = &"soldier"
+attacks = Array[ExtResource("2")]([SubResource("Resource_atk")])
+engage_distance = 1.5
+damage_multiplier = null
+stagger_multiplier = null
+flee_health_ratio = null
+flee_safe_distance = null
+keep_distance_min = null
+keep_distance_max = null
+patrol_radius = null
+idle_time_min = null
+idle_time_max = null
+anim_idle = null
+anim_walk = null
+anim_run = null
+anim_hit = null
+anim_death = null
+anim_look_around = null
+corpse_time = null
+repath_interval = null
+straight_line_fallback = null

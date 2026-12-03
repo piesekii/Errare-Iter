@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dg3o0av0pbn17"]
+
+[ext_resource type="PackedScene" uid="uid://cedrpr0hu3uum" path="res://Player/Hand/GLB/RightHand.glb" id="1_8sw83"]
+[ext_resource type="Script" uid="uid://ccjnhq6277u5w" path="res://Scripts/Tools/clip_fix.gd" id="1_256el"]
+[ext_resource type="Texture2D" uid="uid://dkq2ryxbi27pn" path="res://Textures/T_RightHand.1001.png" id="2_256el"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tuhnj"]
+albedo_texture = ExtResource("2_256el")
+
+[node name="RightHandScene" type="Node3D" unique_id=373958562]
+transform = Transform3D(0.185, 0, 0, 0, 0.185, 0, 0, 0, 0.185, 0, 0, 0)
+script = ExtResource("1_256el")
+
+[node name="RightHand" parent="." unique_id=1000945194 instance=ExtResource("1_8sw83")]
+
+[node name="Skeleton3D" parent="RightHand/MaoDireita" parent_id_path=PackedInt32Array(1000945194, 33431866) index="0" unique_id=1081674157]
+bones/0/rotation = Quaternion(-0.10780571, -0.15258959, -0.04104712, 0.9815343)
+bones/1/rotation = Quaternion(0.18337144, -0.00011995217, 0.00291563, 0.98303944)
+bones/2/rotation = Quaternion(-0.038996913, -0.00029777372, -0.007259784, 0.9992129)
+bones/4/rotation = Quaternion(0.102583334, -0.006697017, 0.023888133, 0.99441504)
+bones/5/rotation = Quaternion(0.010099147, 0.00053307426, -0.14145595, 0.9898929)
+bones/6/rotation = Quaternion(-0.013263219, -0.005166842, -0.17585914, 0.9843125)
+bones/7/rotation = Quaternion(0.71239036, 0.05237833, -0.03260775, 0.699066)
+bones/8/rotation = Quaternion(-0.4666473, -0.07042217, -0.026249556, 0.8812446)
+bones/9/rotation = Quaternion(-0.08711077, -0.014205264, 0.017840246, 0.9959376)
+bones/11/rotation = Quaternion(-0.19892848, 0.00607556, -0.0052392143, 0.9799812)
+bones/12/rotation = Quaternion(-0.015340274, -0.0014667192, -0.120208114, 0.9926291)
+bones/13/rotation = Quaternion(-0.006303966, -0.0023590715, -0.14173268, 0.9898821)
+bones/15/rotation = Quaternion(-0.0071903914, 0.00023343596, -0.0041134465, 0.99996567)
+bones/16/rotation = Quaternion(-0.030252362, -0.00023066114, -0.03594408, 0.99889576)
+bones/17/rotation = Quaternion(-0.008841354, -0.0029197405, -0.2719604, 0.9622634)
+bones/19/rotation = Quaternion(0.19167982, -0.007085648, -0.0018937573, 0.9814302)
+bones/20/rotation = Quaternion(0.052464984, 0.0057475595, -0.14344049, 0.9882506)
+bones/21/rotation = Quaternion(0.033675935, 0.012835531, -0.11057907, 0.9932137)
+bones/22/position = Vector3(2.7190266, -5.461506, 0.85575247)
+bones/23/position = Vector3(0.23321554, -0.24875367, -0.029753603)
+
+[node name="MaoDireitaMesh" parent="RightHand/MaoDireita/Skeleton3D" index="0" unique_id=459259853]
+surface_material_override/0 = SubResource("StandardMaterial3D_tuhnj")
+
+[editable path="RightHand"]

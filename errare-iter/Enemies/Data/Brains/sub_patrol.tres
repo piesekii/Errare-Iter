@@ -1,0 +1,24 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://coxgoxl2l8of8"]
+
+[ext_resource type="Script" uid="uid://ccbh3fw57j7hd" path="res://Scripts/AI/Tasks/enemy_pick_patrol_point.gd" id="1_lsie3"]
+[ext_resource type="Script" uid="uid://cusvo5xcqnbrn" path="res://Scripts/AI/Tasks/enemy_move_to.gd" id="2_a3hcj"]
+[ext_resource type="Script" uid="uid://dynlm8g0vb37d" path="res://Scripts/AI/Tasks/enemy_idle.gd" id="3_ltbo2"]
+
+[sub_resource type="BTAction" id="BTAction_pof5l"]
+script = ExtResource("1_lsie3")
+
+[sub_resource type="BTAction" id="BTAction_ja43n"]
+script = ExtResource("2_a3hcj")
+point = 4
+stop_distance = 0.6
+
+[sub_resource type="BTAction" id="BTAction_f3ip1"]
+script = ExtResource("3_ltbo2")
+
+[sub_resource type="BTSequence" id="BTSequence_20nmn"]
+custom_name = "Patrulhar"
+children = [SubResource("BTAction_pof5l"), SubResource("BTAction_ja43n"), SubResource("BTAction_f3ip1")]
+
+[resource]
+description = "Patrulha: escolhe um ponto, anda até ele e descansa."
+root_task = SubResource("BTSequence_20nmn")

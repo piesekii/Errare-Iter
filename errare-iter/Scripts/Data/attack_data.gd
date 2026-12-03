@@ -1,0 +1,75 @@
+@tool
+class_name AttackData extends Resource
+## Um golpe individual. Um combo é uma lista de AttackData dentro da WeaponData.
+## Use UM AttackData por arma (para reaproveitar, clique em "Make Unique"): o tipo da arma vem do WeaponData dono.
+
+@export_group("Animação")
+## Tipo da arma dona deste golpe. Preenchido pelo WeaponData (somente leitura):
+## é ele que filtra a lista de animações abaixo.
+@export var weapon_type: String = WeaponAnimCatalog.ALL:
+	set(value):
+		weapon_type = value
+		notify_property_list_changed()
+## Animação da mão (dropdown filtrado pelo tipo da arma; veja WeaponAnimCatalog).
+@export var animation: StringName = &""
+@export var speed: float = 1.0
+
+@export_group("Timing (segundos da ANIMAÇÃO, não afetados por speed)")
+## Quando a hitbox liga / desliga.
+@export var hit_start: float = 0.15
+@export var hit_end: float = 0.30
+## Janela em que um input bufferizado dispara o próximo golpe do combo.
+@export var chain_open: float = 0.25
+@export var chain_close: float = 0.60
+
+@export_group("Dano e força")
+@export var hit_radius: float = 0.25
+@export var damage: float = 10.0
+@export var knockback_force: float = 6.0
+## Componente vertical (uppercut > 0, golpe de cima pra baixo < 0).
+@export var launch_force: float = 0.0
+@export var stagger_time: float = 0.4
+
+@export_group("Ângulo do golpe")
+## Direção do golpe no espaço da CÂMERA: +X direita, +Y cima, -Z frente.
+## Jab reto = (0,0,-1) | gancho direito→esquerda = (-1,0,-0.3) | uppercut = (0,1,-0.5)
+@export var swing_direction: Vector3 = Vector3(0, 0, -1)
+## 0 = usa só swing_direction, 1 = usa só o movimento real da mão.
+@export_range(0.0, 1.0) var motion_influence: float = 0.35
+## Multiplicador quando o golpe pega de raspão (ângulo ruim na superfície).
+@export_range(0.0, 1.0) var glancing_multiplier: float = 0.4
+@export var backstab_multiplier: float = 1.5
+
+@export_group("Golpe carregado (segurar o botão)")
+## Quanto o golpe fica MAIS forte com a carga completa: 1.0 = +100% de dano e empurrão.
+## Soltar antes dá só parte: de 10% do extra (carga mínima) até 100% (barra toda consumida).
+@export var heavy_extra: float = .5
+## Segundos segurando para consumir UMA barra de estamina inteira (= carga completa). Maior = precisa segurar mais.
+@export var charge_time: float = 1.5
+## Tremor da arma enquanto carrega: metros e graus, no máximo da carga.
+@export var tremble_position: float = 0.002
+@export var tremble_rotation_deg: float = 1.0
+
+@export_group("Feedback")
+@export var hitstop: float = 0.06            # segundos reais
+@export var camera_kick: Vector2 = Vector2(0.8, 1.2) # graus (pitch, yaw)
+@export var tags: PackedStringArray = []     # "blunt", "slash", "heavy"... p/ som e partículas
+
+
+@export_group("Sons deste golpe (opcional)")
+## Regra de prioridade de cada lista: o golpe (AttackData) > a arma (WeaponData) > o padrão do MeleeFeedback.
+## Lista vazia = passa para o próximo nível. Um som é sorteado por vez (sem repetir o anterior) com pitch variando.
+## Preencha só o que quiser diferente da arma. Vazio = usa o da WeaponData.
+@export var hit_sounds: Array[AudioStream] = []
+@export var heavy_hit_sounds: Array[AudioStream] = []
+@export var swing_sounds: Array[AudioStream] = []
+@export var charge_sounds: Array[AudioStream] = []
+@export var release_sounds: Array[AudioStream] = []
+
+
+func _validate_property(property: Dictionary) -> void:
+	var pname := String(property.name)
+	if pname == "weapon_type":
+		property.usage |= PROPERTY_USAGE_READ_ONLY   # quem manda é o WeaponData
+	elif pname == "animation" and WeaponAnimCatalog.active():
+		WeaponAnimCatalog.apply_enum(property, weapon_type, animation)

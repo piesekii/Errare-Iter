@@ -1,0 +1,469 @@
+[gd_scene format=3 uid="uid://mx7tgknua6im"]
+
+[ext_resource type="PackedScene" uid="uid://idhkn7qrtdjx" path="res://Enemies/Dummy/Dummy.tscn" id="1"]
+[ext_resource type="Script" uid="uid://bdhk4bmwao6xe" path="res://Scripts/Classes/hurtbox_part.gd" id="2_a6d5d"]
+[ext_resource type="Script" uid="uid://ddjeskm02v45r" path="res://Scripts/Classes/enemy_weapon_hitbox.gd" id="3_3pjtg"]
+[ext_resource type="BehaviorTree" uid="uid://pm767ksm35p8" path="res://Enemies/Data/Brains/brain_aggressive.tres" id="4"]
+[ext_resource type="Script" uid="uid://cirjb7b5fvyg5" path="res://Scripts/Components/detection_component.gd" id="5"]
+[ext_resource type="Script" uid="uid://oogxqsk2vvqb" path="res://Scripts/AI/enemy_attacker.gd" id="6"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sxnoq"]
+radius = 0.51779217
+height = 2.715653
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7aejv"]
+radius = 0.5917625
+height = 1.7417506
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ayvoi"]
+radius = 0.6657328
+height = 1.8905894
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lbyd5"]
+radius = 0.6657328
+height = 1.8880429
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bmhln"]
+radius = 0.22191094
+height = 0.7884877
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nkh8i"]
+radius = 0.48080704
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_os840"]
+radius = 0.22191094
+height = 1.0094438
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6vlcl"]
+radius = 0.22191094
+height = 1.0094438
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tajgd"]
+radius = 0.18492578
+height = 1.373013
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_b6glk"]
+radius = 0.18492578
+height = 1.373013
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7ed4h"]
+radius = 0.20341836
+height = 0.8587223
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_uud5k"]
+radius = 0.569885
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wwvy7"]
+radius = 0.20341836
+height = 0.8587223
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dcjmc"]
+radius = 0.3328664
+height = 1.5290393
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_or8od"]
+radius = 0.3328664
+height = 1.5290393
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_umjsh"]
+radius = 0.25889608
+height = 2.5664265
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_byuao"]
+radius = 0.25889608
+height = 2.5664265
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iilju"]
+radius = 0.22191094
+height = 0.64557475
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jmll0"]
+radius = 0.22191094
+height = 0.64557475
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_udqwj"]
+
+[node name="EnemyAggressive" unique_id=1 groups=["Enemy"] instance=ExtResource("1")]
+
+[node name="Node3D_Dummy_rig_Skeleton3D#BA_spine_01_x" type="BoneAttachment3D" parent="Dummy/rig/Skeleton3D" parent_id_path=PackedInt32Array(1679093944, 1893527734) index="3" unique_id=1395587700]
+transform = Transform3D(1, 6.8424433e-16, 7.0901816e-15, -1.9603595e-15, 0.9833747, 0.1815878, -6.8480555e-15, -0.18158782, 0.9833746, 0.008025546, -0.8993945, 0.13664624)
+bone_name = "spine_01.x"
+bone_idx = 56
+metadata/generated_hurtbox = true
+
+[node name="HB_pelvis" type="Area3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_spine_01_x" index="0" unique_id=1148476739 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_a6d5d")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"spine_01.x"
+
+[node name="Shape" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_spine_01_x/HB_pelvis" index="0" unique_id=731854704]
+transform = Transform3D(1, 1.6726156e-16, 1.4320848e-18, -1.6726184e-16, 0.99985677, 0.016924089, 1.3988702e-18, -0.01692409, 0.9998569, -1.4050543e-16, -0.83991396, 0.014216818)
+shape = SubResource("CapsuleShape3D_sxnoq")
+
+[node name="HB_abdomen" type="Area3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_spine_01_x" index="1" unique_id=392867157 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_a6d5d")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"spine_01.x"
+
+[node name="Shape" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_spine_01_x/HB_abdomen" index="0" unique_id=1123059271]
+transform = Transform3D(1, 1.1015156e-19, 2.3298422e-20, -1.1015368e-19, 1, 9.107255e-05, -2.3288394e-20, -9.107256e-05, 1.0000001, 3.0731414e-20, 0.27911282, 5.5879354e-09)
+shape = SubResource("CapsuleShape3D_7aejv")
+
+[node name="Node3D_Dummy_rig_Skeleton3D#BA_spine_02_x" type="BoneAttachment3D" parent="Dummy/rig/Skeleton3D" parent_id_path=PackedInt32Array(1679093944, 1893527734) index="4" unique_id=2145007482]
+transform = Transform3D(1, 1.7946589e-16, 2.9021516e-17, -1.754053e-16, 0.91050816, 0.4134909, 4.7783187e-17, -0.4134909, 0.91050816, 0.008025546, -0.35044956, 0.035279177)
+bone_name = "spine_02.x"
+bone_idx = 55
+metadata/generated_hurtbox = true
+
+[node name="HB_chest" type="Area3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_spine_02_x" index="0" unique_id=367007619 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_a6d5d")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"spine_02.x"
+
+[node name="Shape" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_spine_02_x/HB_chest" index="0" unique_id=459439573]
+transform = Transform3D(1, 1.124672e-19, 1.123304e-20, -1.1246722e-19, 1.0000001, 2.9802322e-08, -1.1233042e-20, -2.9802322e-08, 1.0000001, 3.141963e-20, 0.27956194, -7.450581e-09)
+shape = SubResource("CapsuleShape3D_ayvoi")
+
+[node name="Node3D_Dummy_rig_Skeleton3D#BA_spine_03_x" type="BoneAttachment3D" parent="Dummy/rig/Skeleton3D" parent_id_path=PackedInt32Array(1679093944, 1893527734) index="5" unique_id=336373659]
+transform = Transform3D(1, 1.7735094e-16, 3.9979442e-17, -1.7541714e-16, 0.88349974, 0.46843156, 4.7754953e-17, -0.46843156, 0.88349974, 0.008025546, 0.21771336, -0.09752104)
+bone_name = "spine_03.x"
+bone_idx = 9
+metadata/generated_hurtbox = true
+
+[node name="HB_upper_chest" type="Area3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_spine_03_x" index="0" unique_id=623403379 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_a6d5d")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"spine_03.x"
+
+[node name="Shape" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_spine_03_x/HB_upper_chest" index="0" unique_id=730649608]
+transform = Transform3D(1, 1.3318093e-23, 2.3272891e-20, -1.3310822e-23, 1, -1.7881393e-07, -2.3272901e-20, 1.7881393e-07, 1, 0, 0.27828866, 5.9604645e-08)
+shape = SubResource("CapsuleShape3D_lbyd5")
+
+[node name="Node3D_Dummy_rig_Skeleton3D#BA_neck_x" type="BoneAttachment3D" parent="Dummy/rig/Skeleton3D" parent_id_path=PackedInt32Array(1679093944, 1893527734) index="6" unique_id=767599818]
+transform = Transform3D(1, 1.1110221e-16, 1.4389642e-16, -1.7540693e-16, 0.38165614, 0.92430425, 4.7773313e-17, -0.92430425, 0.38165614, 0.008025546, 0.70944923, -0.35823923)
+bone_name = "neck.x"
+bone_idx = 10
+metadata/generated_hurtbox = true
+
+[node name="HB_neck" type="Area3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_neck_x" index="0" unique_id=848228316 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_a6d5d")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"neck.x"
+damage_multiplier = 1.5
+stagger_multiplier = 1.3
+
+[node name="Shape" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_neck_x/HB_neck" index="0" unique_id=541701661]
+transform = Transform3D(1, -8.145004e-16, -9.137554e-17, 8.1450053e-16, 1.0000001, 2.682209e-07, 9.137533e-17, -2.682209e-07, 1.0000001, -1.4036522e-16, 0.17233288, -5.9604645e-08)
+shape = SubResource("CapsuleShape3D_bmhln")
+
+[node name="Node3D_Dummy_rig_Skeleton3D#BA_head_x" type="BoneAttachment3D" parent="Dummy/rig/Skeleton3D" parent_id_path=PackedInt32Array(1679093944, 1893527734) index="7" unique_id=1267403942]
+transform = Transform3D(1, 1.1986424e-15, -3.574985e-15, 2.2279436e-15, 0.5770775, 0.8166893, 3.0419621e-15, -0.81668943, 0.57707745, 0.008025546, 0.8409929, -0.6768155)
+bone_name = "head.x"
+bone_idx = 61
+metadata/generated_hurtbox = true
+
+[node name="HB_head" type="Area3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_head_x" index="0" unique_id=469711749 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_a6d5d")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"head.x"
+damage_multiplier = 1.5
+stagger_multiplier = 1.3
+
+[node name="Shape" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_head_x/HB_head" index="0" unique_id=1518489922]
+transform = Transform3D(1, 0, 4.235165e-22, 0, 1, 0, -4.2351657e-22, 0, 1.0000001, -3.6153574e-16, 0.43277717, -0.09839574)
+shape = SubResource("SphereShape3D_nkh8i")
+
+[node name="Node3D_Dummy_rig_Skeleton3D#BA_arm_stretch_l" type="BoneAttachment3D" parent="Dummy/rig/Skeleton3D" parent_id_path=PackedInt32Array(1679093944, 1893527734) index="8" unique_id=564031597]
+transform = Transform3D(-0.556555, 0.33118284, -0.7619477, -0.58439434, -0.80793166, 0.07569339, -0.5905334, 0.48740548, 0.6431998, 0.9616249, -0.07005978, 0.10453594)
+bone_name = "arm_stretch.l"
+bone_idx = 0
+metadata/generated_hurtbox = true
+
+[node name="HB_upper_arm_l" type="Area3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_arm_stretch_l" index="0" unique_id=1926654146 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_a6d5d")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"arm_stretch.l"
+damage_multiplier = 0.7
+stagger_multiplier = 0.6
+
+[node name="Shape" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_arm_stretch_l/HB_upper_arm_l" index="0" unique_id=1053164479]
+transform = Transform3D(0.24176262, -1.4901161e-08, -0.97033554, -2.4028122e-07, 1.0000002, -6.7055225e-08, 0.9703356, 2.5704503e-07, 0.24176261, -5.9604645e-08, 0.282811, 5.9604645e-08)
+shape = SubResource("CapsuleShape3D_os840")
+
+[node name="Node3D_Dummy_rig_Skeleton3D#BA_arm_stretch_r" type="BoneAttachment3D" parent="Dummy/rig/Skeleton3D" parent_id_path=PackedInt32Array(1679093944, 1893527734) index="9" unique_id=1698086419]
+transform = Transform3D(-0.4686907, -0.4407348, 0.76555985, 0.5815585, -0.806285, -0.10813902, 0.6649201, 0.39453405, 0.63421136, -1.0075387, -0.06912899, 0.052005753)
+bone_name = "arm_stretch.r"
+bone_idx = 1
+metadata/generated_hurtbox = true
+
+[node name="HB_upper_arm_r" type="Area3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_arm_stretch_r" index="0" unique_id=2060013955 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_a6d5d")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"arm_stretch.r"
+damage_multiplier = 0.7
+stagger_multiplier = 0.6
+
+[node name="Shape" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_arm_stretch_r/HB_upper_arm_r" index="0" unique_id=302430123]
+transform = Transform3D(0.24176234, -1.7136335e-07, 0.9703356, 3.1734817e-07, 1.0000002, 1.2293458e-07, -0.9703355, 2.4214387e-07, 0.24176231, 0, 0.2828111, 0)
+shape = SubResource("CapsuleShape3D_6vlcl")
+
+[node name="Node3D_Dummy_rig_Skeleton3D#BA_forearm_stretch_l" type="BoneAttachment3D" parent="Dummy/rig/Skeleton3D" parent_id_path=PackedInt32Array(1679093944, 1893527734) index="10" unique_id=1564211083]
+transform = Transform3D(-0.6447294, -0.061311334, -0.7619481, 0.005366897, -0.9971168, 0.07569328, -0.76439214, 0.044712383, 0.6431994, 1.1489491, -0.52704334, 0.38022298)
+bone_name = "forearm_stretch.l"
+bone_idx = 57
+metadata/generated_hurtbox = true
+
+[node name="HB_forearm_l" type="Area3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_forearm_stretch_l" index="0" unique_id=969388175 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_a6d5d")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"forearm_stretch.l"
+damage_multiplier = 0.7
+stagger_multiplier = 0.6
+
+[node name="Shape" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_forearm_stretch_l/HB_forearm_l" index="0" unique_id=1951967410]
+transform = Transform3D(-0.10449925, 1.1920929e-07, -0.99452484, -3.2782555e-07, 1.0000001, 1.1920929e-07, 0.994525, 3.2037497e-07, -0.10449928, 1.1920929e-07, 0.5015806, 5.9604645e-08)
+shape = SubResource("CapsuleShape3D_tajgd")
+
+[node name="Node3D_Dummy_rig_Skeleton3D#BA_forearm_stretch_r" type="BoneAttachment3D" parent="Dummy/rig/Skeleton3D" parent_id_path=PackedInt32Array(1679093944, 1893527734) index="11" unique_id=874983]
+transform = Transform3D(-0.6208127, 0.16884667, 0.76556, -0.38287666, -0.91744816, -0.10813874, 0.6841028, -0.36024898, 0.63421124, -1.2568276, -0.5251808, 0.27516264)
+bone_name = "forearm_stretch.r"
+bone_idx = 59
+metadata/generated_hurtbox = true
+
+[node name="HB_forearm_r" type="Area3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_forearm_stretch_r" index="0" unique_id=1750291275 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_a6d5d")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"forearm_stretch.r"
+damage_multiplier = 0.7
+stagger_multiplier = 0.6
+
+[node name="Shape" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_forearm_stretch_r/HB_forearm_r" index="0" unique_id=712111446]
+transform = Transform3D(-0.10449946, -1.1920929e-07, 0.9945249, 1.7136335e-07, 1, 1.4901161e-07, -0.9945249, 2.30968e-07, -0.10449955, -5.9604645e-08, 0.5015805, 5.9604645e-08)
+shape = SubResource("CapsuleShape3D_b6glk")
+
+[node name="Node3D_Dummy_rig_Skeleton3D#BA_hand_l" type="BoneAttachment3D" parent="Dummy/rig/Skeleton3D" parent_id_path=PackedInt32Array(1679093944, 1893527734) index="12" unique_id=1288066785]
+transform = Transform3D(-0.031988014, -0.06418219, 0.9974254, 0.25799608, -0.9646467, -0.05379886, 0.9656159, 0.255611, 0.047415897, 1.0874441, -1.5273123, 0.4250765)
+bone_name = "hand.l"
+bone_idx = 11
+metadata/generated_hurtbox = true
+
+[node name="HB_hand_l" type="Area3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_hand_l" index="0" unique_id=148091666 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_a6d5d")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"hand.l"
+damage_multiplier = 0.7
+stagger_multiplier = 0.6
+
+[node name="Shape" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_hand_l/HB_hand_l" index="0" unique_id=445486876]
+transform = Transform3D(0.45451757, 2.682209e-07, 0.8907381, -1.4901161e-08, 1.0000001, -3.2782555e-07, -0.890738, 1.5180558e-07, 0.45451748, 1.1920929e-07, 0.22594309, 1.1920929e-07)
+shape = SubResource("CapsuleShape3D_7ed4h")
+
+[node name="WeaponHitbox" type="Area3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_hand_l" index="1" unique_id=185698846]
+transform = Transform3D(0.99999976, -1.1920929e-07, 1.1175871e-08, 5.9604645e-08, 0.99999976, -9.49949e-08, 2.9802322e-08, 4.656613e-08, 0.9999998, -0.05758357, 0.38745332, 0.023589134)
+script = ExtResource("3_3pjtg")
+metadata/_custom_type_script = "uid://ddjeskm02v45r"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_hand_l/WeaponHitbox" index="0" unique_id=480450524]
+transform = Transform3D(1, -5.9604645e-08, 1.1175871e-08, 2.9802322e-08, 1, -9.49949e-08, 2.6077032e-08, 4.5634806e-08, 1, 0, 0, 0)
+shape = SubResource("SphereShape3D_uud5k")
+
+[node name="Node3D_Dummy_rig_Skeleton3D#BA_hand_r" type="BoneAttachment3D" parent="Dummy/rig/Skeleton3D" parent_id_path=PackedInt32Array(1679093944, 1893527734) index="13" unique_id=1574854352]
+transform = Transform3D(-0.031987898, 0.06418186, -0.9974254, 0.66057265, -0.74755764, -0.06928844, -0.7500801, -0.66108835, -0.018483961, -1.0874469, -1.4455297, -0.08622572)
+bone_name = "hand.r"
+bone_idx = 33
+metadata/generated_hurtbox = true
+
+[node name="HB_hand_r" type="Area3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_hand_r" index="0" unique_id=678779662 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_a6d5d")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"hand.r"
+damage_multiplier = 0.7
+stagger_multiplier = 0.6
+
+[node name="Shape" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_hand_r/HB_hand_r" index="0" unique_id=1041777498]
+transform = Transform3D(0.45451802, -5.9604645e-08, -0.89073783, -1.1920929e-07, 1.0000001, -1.4901161e-07, 0.8907378, 2.1979213e-07, 0.45451793, -5.9604645e-08, 0.22594309, 0)
+shape = SubResource("CapsuleShape3D_wwvy7")
+
+[node name="Node3D_Dummy_rig_Skeleton3D#BA_thigh_stretch_l" type="BoneAttachment3D" parent="Dummy/rig/Skeleton3D" parent_id_path=PackedInt32Array(1679093944, 1893527734) index="14" unique_id=815868321]
+transform = Transform3D(0.007077634, 0.01704287, -0.9998296, 0.31809646, -0.94795597, -0.013906925, -0.94803184, -0.31794378, -0.012130498, 0.4122267, -2.3436973, -0.18793881)
+bone_name = "thigh_stretch.l"
+bone_idx = 66
+metadata/generated_hurtbox = true
+
+[node name="HB_thigh_l" type="Area3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_thigh_stretch_l" index="0" unique_id=843503732 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_a6d5d")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"thigh_stretch.l"
+damage_multiplier = 0.8
+stagger_multiplier = 0.8
+
+[node name="Shape" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_thigh_stretch_l/HB_thigh_l" index="0" unique_id=1741251890]
+transform = Transform3D(0.6080721, -9.0897083e-07, 0.7938821, 2.30968e-07, 1.0000005, 9.685755e-07, -0.79388195, -4.0442683e-07, 0.6080721, 4.4703484e-08, 0.43165326, -5.9604645e-08)
+shape = SubResource("CapsuleShape3D_dcjmc")
+
+[node name="Node3D_Dummy_rig_Skeleton3D#BA_thigh_stretch_r" type="BoneAttachment3D" parent="Dummy/rig/Skeleton3D" parent_id_path=PackedInt32Array(1679093944, 1893527734) index="15" unique_id=421471526]
+transform = Transform3D(0.094484374, -0.054274824, 0.99404573, -0.51516676, -0.85708684, 0.0021698473, 0.8518659, -0.5123043, -0.108941905, -0.43852693, -2.2652493, -0.35573187)
+bone_name = "thigh_stretch.r"
+bone_idx = 67
+metadata/generated_hurtbox = true
+
+[node name="HB_thigh_r" type="Area3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_thigh_stretch_r" index="0" unique_id=2069428030 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_a6d5d")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"thigh_stretch.r"
+damage_multiplier = 0.8
+stagger_multiplier = 0.8
+
+[node name="Shape" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_thigh_stretch_r/HB_thigh_r" index="0" unique_id=1263088027]
+transform = Transform3D(0.60807246, 9.126961e-07, -0.79388195, -2.3469329e-07, 1.0000006, 9.723008e-07, 0.7938818, -4.0326267e-07, 0.60807246, -4.4703484e-08, 0.43165326, -2.9802322e-08)
+shape = SubResource("CapsuleShape3D_or8od")
+
+[node name="Node3D_Dummy_rig_Skeleton3D#BA_leg_stretch_l" type="BoneAttachment3D" parent="Dummy/rig/Skeleton3D" parent_id_path=PackedInt32Array(1679093944, 1893527734) index="16" unique_id=821841960]
+transform = Transform3D(0.016193984, 0.008849112, -0.9998297, -0.34598923, -0.9381352, -0.0139069855, -0.93809867, 0.3461555, -0.012130499, 0.4269399, -3.1620736, -0.46242177)
+bone_name = "leg_stretch.l"
+bone_idx = 62
+metadata/generated_hurtbox = true
+
+[node name="HB_shin_l" type="Area3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_leg_stretch_l" index="0" unique_id=1241774713 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_a6d5d")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"leg_stretch.l"
+damage_multiplier = 0.8
+stagger_multiplier = 0.8
+
+[node name="Shape" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_leg_stretch_l/HB_shin_l" index="0" unique_id=1649203343]
+transform = Transform3D(-0.33828983, 1.8253922e-06, 0.94104195, 2.7380884e-07, 1.0000001, -1.8253922e-06, -0.94104207, -3.6042184e-07, -0.33828983, 2.9802322e-08, 1.0243175, 0)
+shape = SubResource("CapsuleShape3D_umjsh")
+
+[node name="Node3D_Dummy_rig_Skeleton3D#BA_leg_stretch_r" type="BoneAttachment3D" parent="Dummy/rig/Skeleton3D" parent_id_path=PackedInt32Array(1679093944, 1893527734) index="17" unique_id=1898447332]
+transform = Transform3D(0.10717189, 0.019679172, 0.9940458, 0.16109835, -0.98693603, 0.002169788, 0.9811023, 0.15990657, -0.10894215, -0.48538277, -3.005178, -0.7980075)
+bone_name = "leg_stretch.r"
+bone_idx = 64
+metadata/generated_hurtbox = true
+
+[node name="HB_shin_r" type="Area3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_leg_stretch_r" index="0" unique_id=1267761374 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_a6d5d")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"leg_stretch.r"
+damage_multiplier = 0.8
+stagger_multiplier = 0.8
+
+[node name="Shape" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_leg_stretch_r/HB_shin_r" index="0" unique_id=2004453184]
+transform = Transform3D(-0.33828944, -1.8253922e-06, -0.94104195, -2.7008355e-07, 0.99999994, -1.8253922e-06, 0.9410422, -3.646128e-07, -0.33828947, 0, 1.0243173, 0)
+shape = SubResource("CapsuleShape3D_byuao")
+
+[node name="Node3D_Dummy_rig_Skeleton3D#BA_foot_l" type="BoneAttachment3D" parent="Dummy/rig/Skeleton3D" parent_id_path=PackedInt32Array(1679093944, 1893527734) index="18" unique_id=2058075495]
+transform = Transform3D(-0.9959034, -0.0626965, -0.06515897, 0.014527652, -0.8221706, 0.56905586, -0.08924959, 0.5657779, 0.8197133, 0.4450683, -5.0839705, 0.24672441)
+bone_name = "foot.l"
+bone_idx = 3
+metadata/generated_hurtbox = true
+
+[node name="HB_foot_l" type="Area3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_foot_l" index="0" unique_id=2102015376 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_a6d5d")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"foot.l"
+damage_multiplier = 0.8
+stagger_multiplier = 0.8
+
+[node name="Shape" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_foot_l/HB_foot_l" index="0" unique_id=1683379987]
+transform = Transform3D(-0.9888419, -1.4528632e-07, -0.14896832, -1.4156103e-07, 0.9999998, 2.9802322e-08, 0.14896831, 1.4901161e-07, -0.9888418, 0, 0.10087633, 2.3841858e-07)
+shape = SubResource("CapsuleShape3D_iilju")
+
+[node name="Node3D_Dummy_rig_Skeleton3D#BA_foot_r" type="BoneAttachment3D" parent="Dummy/rig/Skeleton3D" parent_id_path=PackedInt32Array(1679093944, 1893527734) index="19" unique_id=658603826]
+transform = Transform3D(-0.99590373, 0.06269739, 0.06515333, -0.015032753, -0.82533616, 0.56444144, 0.08916241, 0.5611499, 0.82289755, -0.44506723, -5.0270495, -0.47041664)
+bone_name = "foot.r"
+bone_idx = 6
+metadata/generated_hurtbox = true
+
+[node name="HB_foot_r" type="Area3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_foot_r" index="0" unique_id=1634364161 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_a6d5d")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"foot.r"
+damage_multiplier = 0.8
+stagger_multiplier = 0.8
+
+[node name="Shape" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/Node3D_Dummy_rig_Skeleton3D#BA_foot_r/HB_foot_r" index="0" unique_id=1713897316]
+transform = Transform3D(-0.9888418, 7.450581e-09, 0.14896894, 1.4901161e-08, 1.0000001, 1.7881393e-07, -0.148969, 2.9802322e-07, -0.98884225, 0, 0.10087633, 2.3841858e-07)
+shape = SubResource("CapsuleShape3D_jmll0")
+
+[node name="HealthComponent" parent="." index="3" unique_id=15987595]
+max_health = 120.0
+
+[node name="HitReceiver" parent="." index="4" unique_id=1267682572 node_paths=PackedStringArray("health")]
+knockback_resistance = 0.8
+health = NodePath("../HealthComponent")
+
+[node name="NavigationAgent3D2" type="NavigationAgent3D" parent="." index="5" unique_id=1402754798]
+path_desired_distance = 0.4
+target_desired_distance = 0.4
+avoidance_enabled = true
+height = 1.8
+
+[node name="DetectionComponent2" type="Node3D" parent="." index="6" unique_id=1874565318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+script = ExtResource("5")
+
+[node name="EnemyAttacker2" type="Node" parent="." index="7" unique_id=1201419716]
+script = ExtResource("6")
+
+[node name="BTPlayer2" type="BTPlayer" parent="." index="8" unique_id=1360553077]
+behavior_tree = ExtResource("4")
+blackboard_plan = SubResource("BlackboardPlan_udqwj")
+
+[node name="EnemyAggressive" type="Node3D" parent="." index="9" unique_id=1514699696]
+
+[editable path="Dummy"]

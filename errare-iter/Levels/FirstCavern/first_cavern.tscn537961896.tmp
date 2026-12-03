@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c8noy80tq7kds"]
+
+[ext_resource type="PackedScene" uid="uid://cmtge80a24b0t" path="res://Levels/FirstCavern/FirstCavern.blend" id="1_fxqwl"]
+[ext_resource type="PackedScene" uid="uid://bxai0tougsw4o" path="res://Player/player.tscn" id="2_d5p5w"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fxqwl"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_d5p5w"]
+sky_material = SubResource("ProceduralSkyMaterial_fxqwl")
+
+[sub_resource type="Environment" id="Environment_o5bvo"]
+background_mode = 2
+sky = SubResource("Sky_d5p5w")
+glow_enabled = true
+
+[node name="FirstCavern" type="Node3D" unique_id=1008649936]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1988901441]
+environment = SubResource("Environment_o5bvo")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=725983183]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="FirstCavern" parent="." unique_id=1145575652 instance=ExtResource("1_fxqwl")]
+
+[node name="Player" parent="." unique_id=1380664325 instance=ExtResource("2_d5p5w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.659181, -7.8386087, 3.8972168)

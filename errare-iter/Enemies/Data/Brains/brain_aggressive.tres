@@ -1,0 +1,79 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://pm767ksm35p8"]
+
+[ext_resource type="Script" uid="uid://co888fgpbynpm" path="res://Scripts/AI/Tasks/enemy_check_staggered.gd" id="1_6kgyo"]
+[ext_resource type="Script" uid="uid://dynlm8g0vb37d" path="res://Scripts/AI/Tasks/enemy_idle.gd" id="2_4tlhn"]
+[ext_resource type="Script" uid="uid://cvrcuan3dch25" path="res://Scripts/AI/Tasks/enemy_check_awareness.gd" id="3_6i252"]
+[ext_resource type="BehaviorTree" uid="uid://dekb7yelb6j0k" path="res://Enemies/Data/Brains/sub_combat_aggressive.tres" id="4_i3pvf"]
+[ext_resource type="BehaviorTree" uid="uid://5njv56jlwqi1" path="res://Enemies/Data/Brains/sub_search.tres" id="5_l44qu"]
+[ext_resource type="BehaviorTree" uid="uid://dy5yjj3purfdo" path="res://Enemies/Data/Brains/sub_investigate.tres" id="6_11sbe"]
+[ext_resource type="BehaviorTree" uid="uid://coxgoxl2l8of8" path="res://Enemies/Data/Brains/sub_patrol.tres" id="7_qcpuf"]
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_tuhnj"]
+
+[sub_resource type="BTCondition" id="BTCondition_o6ylg"]
+script = ExtResource("1_6kgyo")
+
+[sub_resource type="BTAction" id="BTAction_g5p14"]
+script = ExtResource("2_4tlhn")
+min_time = 0.05
+max_time = 0.05
+
+[sub_resource type="BTSequence" id="BTSequence_bi46p"]
+custom_name = "Atordoado"
+children = [SubResource("BTCondition_o6ylg"), SubResource("BTAction_g5p14")]
+
+[sub_resource type="BTCondition" id="BTCondition_kdwb2"]
+script = ExtResource("3_6i252")
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_hwmxi"]
+
+[sub_resource type="BTSubtree" id="BTSubtree_rfe8e"]
+subtree = ExtResource("4_i3pvf")
+blackboard_plan = SubResource("BlackboardPlan_hwmxi")
+
+[sub_resource type="BTSequence" id="BTSequence_7gxi3"]
+custom_name = "Detectou"
+children = [SubResource("BTCondition_kdwb2"), SubResource("BTSubtree_rfe8e")]
+
+[sub_resource type="BTCondition" id="BTCondition_rqykj"]
+script = ExtResource("3_6i252")
+state = 3
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_4besr"]
+
+[sub_resource type="BTSubtree" id="BTSubtree_3u16y"]
+subtree = ExtResource("5_l44qu")
+blackboard_plan = SubResource("BlackboardPlan_4besr")
+
+[sub_resource type="BTSequence" id="BTSequence_mfo38"]
+custom_name = "Perdeu de vista"
+children = [SubResource("BTCondition_rqykj"), SubResource("BTSubtree_3u16y")]
+
+[sub_resource type="BTCondition" id="BTCondition_man68"]
+script = ExtResource("3_6i252")
+state = 1
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_30c48"]
+
+[sub_resource type="BTSubtree" id="BTSubtree_swa3r"]
+subtree = ExtResource("6_11sbe")
+blackboard_plan = SubResource("BlackboardPlan_30c48")
+
+[sub_resource type="BTSequence" id="BTSequence_s4ox5"]
+custom_name = "Desconfiado"
+children = [SubResource("BTCondition_man68"), SubResource("BTSubtree_swa3r")]
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_u5h0r"]
+
+[sub_resource type="BTSubtree" id="BTSubtree_h7mqj"]
+subtree = ExtResource("7_qcpuf")
+blackboard_plan = SubResource("BlackboardPlan_u5h0r")
+
+[sub_resource type="BTDynamicSelector" id="BTDynamicSelector_h7xl0"]
+custom_name = "Cérebro"
+children = [SubResource("BTSequence_bi46p"), SubResource("BTSequence_7gxi3"), SubResource("BTSequence_mfo38"), SubResource("BTSequence_s4ox5"), SubResource("BTSubtree_h7mqj")]
+
+[resource]
+description = "Agressivo: persegue e ataca assim que percebe o jogador."
+blackboard_plan = SubResource("BlackboardPlan_tuhnj")
+root_task = SubResource("BTDynamicSelector_h7xl0")

@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://c8noy80tq7kds"]
+
+[ext_resource type="PackedScene" uid="uid://cmtge80a24b0t" path="res://Levels/FirstCavern/FirstCavern.blend" id="1_fxqwl"]
+[ext_resource type="PackedScene" uid="uid://bxai0tougsw4o" path="res://Player/player.tscn" id="2_d5p5w"]
+[ext_resource type="Material" uid="uid://0fb206pldg5n" path="res://Shaders/Materials/PaintingShaderCave.tres" id="2_o5bvo"]
+[ext_resource type="Material" uid="uid://crip3oonni8em" path="res://Shaders/Materials/Parallax.tres" id="3_o5bvo"]
+[ext_resource type="PackedScene" uid="uid://rm2bebvf3dh5" path="res://Enemies/ScavengerBug/Scenes/scavanger_bug.tscn" id="5_mj4oe"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fxqwl"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_d5p5w"]
+sky_material = SubResource("ProceduralSkyMaterial_fxqwl")
+
+[sub_resource type="Environment" id="Environment_o5bvo"]
+sky = SubResource("Sky_d5p5w")
+tonemap_mode = 4
+tonemap_white = 87.85
+ssr_enabled = true
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+glow_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.025
+volumetric_fog_albedo = Color(0.65882355, 0.64705884, 0.29411766, 1)
+
+[node name="FirstCavern" type="Node3D" unique_id=1008649936]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1988901441]
+environment = SubResource("Environment_o5bvo")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=725983183]
+transform = Transform3D(-0.851839, -0.5181573, -0.076702766, -0.17189841, 0.13821313, 0.9753707, -0.49479422, 0.8440439, -0.20680574, -0.8757609, 0, 0)
+shadow_enabled = true
+
+[node name="FirstCavern" parent="." unique_id=1145575652 instance=ExtResource("1_fxqwl")]
+
+[node name="SM_CavernMesh" parent="FirstCavern" index="4" unique_id=564150184]
+surface_material_override/0 = ExtResource("2_o5bvo")
+
+[node name="SM_Tubo_001" parent="FirstCavern" index="8" unique_id=1103035335]
+surface_material_override/1 = ExtResource("3_o5bvo")
+
+[node name="Player" parent="." unique_id=1380664325 instance=ExtResource("2_d5p5w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4390154, -8.38377, -4.778664)
+
+[node name="ScavangerBug" parent="." unique_id=1216769599 instance=ExtResource("5_mj4oe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8254788, -5.9706364, 6.924796)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1268754708]
+transform = Transform3D(1, 0, 0, 0, 0.01827699, 0.999833, 0, -0.99983305, 0.018276988, -2.9080164, -1.8584937, 3.5309448)
+light_energy = 2.223
+shadow_enabled = true
+spot_range = 13.303
+spot_attenuation = -0.57
+spot_angle = 48.53
+
+[editable path="FirstCavern"]

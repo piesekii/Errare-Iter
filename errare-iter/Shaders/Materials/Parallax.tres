@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://crip3oonni8em"]
+
+[ext_resource type="Shader" uid="uid://bxxftf1pqt5i6" path="res://Shaders/ParallaxHole.gdshader" id="1_q3g7n"]
+[ext_resource type="Texture2D" uid="uid://d3nd2ubtv6xfn" path="res://Textures/T_RustMetal_01.jpg" id="2_p582a"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_q3g7n")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("2_p582a")
+shader_parameter/background_color = Color(0, 0, 0, 1)
+shader_parameter/texture_follows_depth = true
+shader_parameter/layers = 8
+shader_parameter/depth_amount = 1.0
+shader_parameter/fade_amount = 1.0

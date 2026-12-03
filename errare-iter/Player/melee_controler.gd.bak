@@ -1,0 +1,413 @@
+class_name MeleeController extends Node
+## Controla ataques corpo a corpo: input buffer, combos, janela de hit, varredura,
+## ângulo do golpe e feedback. Não sabe nada sobre inimigos específicos.
+##
+## Cena esperada (exemplo):
+##   Player (CharacterBody3D)
+##     Camera3D
+##     ArmsModel (AnimationPlayer, Skeleton3D > BoneAttachment3D > Marker3D "HitPoint")
+##     MeleeController   <- este script
+
+signal attack_started(attack: AttackData)
+signal hit_landed(hit: HitData)
+signal combo_ended
+signal weapon_changed(weapon: WeaponData)
+
+enum State { IDLE, ATTACKING, SWITCHING }
+
+@export var camera: Camera3D
+@export var animation_player: AnimationPlayer
+## Marker3D na mão: ponto de hit do soco (e referência do mundo). Com arma na mão, os pontos de hit
+## vêm dos WeaponHitPoint (ou Node3D "weapon_hitpoint*") desenhados na cena da arma.
+@export var hit_origin: Node3D
+@export var owner_body: CollisionObject3D
+@export_flags_3d_physics var hit_mask: int = 1
+@export var weapon: WeaponData
+## Marker3D na mão onde o modelo da arma é encaixado (filho do BoneAttachment3D da mão).
+## Se vazio, é criado automaticamente ao lado do hit_origin do punho.
+## DICA: crie o WeaponSocket você mesmo na cena da mão e gire-o UMA vez até os eixos dele
+## representarem a palma; depois toda arma só precisa de um WeaponGrip na própria cena.
+@export var weapon_socket: Node3D
+## false: trocar de arma no meio de um golpe espera o golpe acabar. true: cancela o golpe.
+@export var can_cancel_attack_to_switch: bool = false
+## Imprime no Output a escala usada ao montar a arma (para depurar tamanho errado).
+@export var debug_weapon_mount: bool = false
+@export var attack_action: StringName = &"attack"
+@export var input_buffer_time: float = 0.25
+@export var sweep_steps: int = 3
+@export var hitstop_time_scale: float = 0.05
+
+var state: State = State.IDLE
+var combo_index: int = -1
+var current_attack: AttackData
+
+var _buffer_timer: float = 0.0
+var _hit_phase: int = 0   # 0 = antes, 1 = ativa, 2 = encerrada
+var _already_hit: Dictionary = {}
+var _last_points := PackedVector3Array()
+var _weapon_instance: Node3D
+var _weapon_hit_markers: Array[Node3D] = []
+var _pending_weapon: WeaponData
+var _switch_token: int = 0
+var _shape := SphereShape3D.new()
+var _hitstop_token: int = 0
+var _validated: Dictionary = {}   # WeaponData já conferidas (avisa só uma vez por arma)
+
+func _ready() -> void:
+	# Sincroniza animação com a física (hit consistente).
+	animation_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+	animation_player.animation_finished.connect(_on_animation_finished)
+	if weapon_socket == null and hit_origin != null and hit_origin.get_parent() != null:
+		weapon_socket = Marker3D.new()
+		weapon_socket.name = "WeaponSocket"
+		hit_origin.get_parent().add_child(weapon_socket)
+	if weapon:
+		var initial := weapon
+		weapon = null
+		equip(initial, true)
+
+# ---------------------------------------------------------------- troca de arma
+
+## Pede a troca de arma. Sequência: guarda a atual -> troca o modelo -> saca a nova.
+## Vários pedidos seguidos: só o mais recente vale. `instant` pula as animações (uso no _ready).
+func equip(new_weapon: WeaponData, instant: bool = false) -> void:
+	if new_weapon == null:
+		return
+	if instant:
+		_switch_token += 1  # invalida qualquer troca em andamento
+		_pending_weapon = null
+		_mount(new_weapon)
+		state = State.IDLE
+		combo_index = -1
+		current_attack = null
+		_hit_phase = 0
+		_play_idle()
+		return
+	if new_weapon == weapon and _pending_weapon == null:
+		return
+	_pending_weapon = new_weapon
+	match state:
+		State.IDLE:
+			_run_switch()
+		State.ATTACKING:
+			# Sem cancelamento: _end_combo() retoma a troca quando o golpe acabar.
+			if can_cancel_attack_to_switch:
+				_end_combo()
+		# SWITCHING: a sequência em andamento já pega o pedido mais recente.
+
+func _run_switch() -> void:
+	state = State.SWITCHING
+	_buffer_timer = 0.0
+	_switch_token += 1
+	var token := _switch_token
+	while _pending_weapon != null:
+		if weapon != null:
+			await _play_and_wait(weapon.anim_name(weapon.holster_animation))
+			if token != _switch_token:
+				return
+		var next := _pending_weapon  # o pedido mais recente vale
+		_pending_weapon = null
+		_mount(next)
+		await _play_and_wait(next.anim_name(next.draw_animation))
+		if token != _switch_token:
+			return
+	state = State.IDLE
+	_play_idle()
+
+func _play_and_wait(anim: StringName) -> void:
+	if anim == &"" or not animation_player.has_animation(anim):
+		return
+	animation_player.play(anim, 0.1)
+	await get_tree().create_timer(animation_player.get_animation(anim).length).timeout
+
+## Troca o modelo na mão e o ponto de hit. Não toca animação.
+func _mount(new_weapon: WeaponData) -> void:
+	if _weapon_instance:
+		_weapon_instance.queue_free()
+		_weapon_instance = null
+	weapon = new_weapon
+	_already_hit.clear()
+
+	# Library de animações da arma: registrada com o nome = id da arma.
+	if new_weapon.animations != null:
+		var lib_name := new_weapon.library_name()
+		if not animation_player.has_animation_library(lib_name):
+			animation_player.add_animation_library(lib_name, new_weapon.animations)
+		elif animation_player.get_animation_library(lib_name) != new_weapon.animations:
+			push_warning("Arma '%s': já existe outra library '%s' no AnimationPlayer; usando a existente." % [new_weapon.id, lib_name])
+	_validate_once(new_weapon)
+
+	_weapon_hit_markers.clear()
+	if new_weapon.scene != null and weapon_socket != null:
+		_weapon_instance = new_weapon.scene.instantiate() as Node3D
+		_normalize_socket()
+		weapon_socket.add_child(_weapon_instance)
+
+		# Marcadores desenhados na cena da arma: WeaponGrip (pegada) e WeaponHitPoint (pontos de hit).
+		var grip: WeaponGrip = null
+		for n in _weapon_instance.find_children("*", "Node3D", true, false):
+			if n is WeaponGrip:
+				if grip == null:
+					grip = n as WeaponGrip
+			elif n is WeaponHitPoint or String(n.name).begins_with("weapon_hitpoint"):
+				_weapon_hit_markers.append(n as Node3D)
+		_place_weapon(_weapon_instance, new_weapon, grip)
+
+		if _weapon_hit_markers.is_empty():
+			push_warning("Arma '%s': nenhum WeaponHitPoint na cena; usando o ponto do punho." % new_weapon.id)
+		if debug_weapon_mount:
+			print("[Weapon] ", new_weapon.id, " global scale=", _weapon_instance.global_transform.basis.get_scale(),
+					" | grip=", "sim" if grip != null else "não (usa grip_* do WeaponData)",
+					" | pontos de hit=", _weapon_hit_markers.size())
+	weapon_changed.emit(weapon)
+
+## Confere o WeaponData contra o AnimationPlayer e avisa no Output (uma vez por arma).
+func _validate_once(w: WeaponData) -> void:
+	if _validated.has(w):
+		return
+	_validated[w] = true
+	for issue in w.validate(animation_player):
+		push_warning("Arma '%s': %s" % [w.id, issue])
+
+## Encaixa o modelo no WeaponSocket.
+##   transform = ajuste fino (grip_* do WeaponData) * inverso da pegada (WeaponGrip)
+## O inverso da pegada põe o WeaponGrip exatamente no socket; o ajuste fino mexe a partir dali
+## (e a escala gira em torno da mão, não da origem do modelo).
+## Sem WeaponGrip só vale o ajuste fino (comportamento antigo).
+func _place_weapon(inst: Node3D, w: WeaponData, grip: WeaponGrip) -> void:
+	var fine := Transform3D(
+			Basis.from_euler(w.grip_rotation_deg * (PI / 180.0)).scaled(Vector3.ONE * w.grip_scale),
+			w.grip_position)
+	var align := Transform3D.IDENTITY
+	if grip != null:
+		var g := _transform_in(inst, grip)
+		# Ignora a escala do próprio marker: só posição e orientação importam.
+		align = Transform3D(g.basis.orthonormalized(), g.origin).affine_inverse()
+	inst.transform = fine * align
+
+## Transform de `node` relativo a `root` (root é ancestral de node). Não depende da árvore.
+func _transform_in(root: Node3D, node: Node3D) -> Transform3D:
+	var t := Transform3D.IDENTITY
+	var n: Node3D = node
+	while n != null and n != root:
+		t = n.transform * t
+		n = n.get_parent() as Node3D
+	return t
+
+## O socket herda a escala minúscula da cadeia da mão. Cancela essa escala UMA vez no socket,
+## assim tudo que fica dentro dele (a arma) trabalha em escala 1 = tamanho real do modelo.
+## Usa a escala COM SINAL: se algum node da mão estiver espelhado (mão direita feita espelhando a esquerda),
+## o sinal negativo também é cancelado, senão a arma sai gigante ou invertida.
+func _normalize_socket() -> void:
+	var parent := weapon_socket.get_parent_node_3d()
+	if parent == null:
+		return
+	var ps := parent.global_transform.basis.get_scale()
+	if absf(ps.x) < 0.000001 or absf(ps.y) < 0.000001 or absf(ps.z) < 0.000001:
+		push_warning("WeaponSocket: escala do pai inválida %s; não normalizei." % ps)
+		return
+	weapon_socket.scale = Vector3.ONE / ps
+	if debug_weapon_mount:
+		print("[WeaponSocket] escala global do pai=", ps, " -> scale do socket=", weapon_socket.scale)
+
+func _play_idle(blend: float = 0.1) -> void:
+	if weapon == null:
+		return
+	var idle := weapon.anim_name(weapon.idle_animation)
+	if idle != &"" and animation_player.has_animation(idle):
+		animation_player.play(idle, blend)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(attack_action):
+		_buffer_timer = input_buffer_time
+
+func _physics_process(delta: float) -> void:
+	_buffer_timer = maxf(_buffer_timer - delta, 0.0)
+	if weapon == null or weapon.light_chain.is_empty():
+		return
+
+	match state:
+		State.IDLE:
+			if _buffer_timer > 0.0:
+				_start_attack(0)
+		State.ATTACKING:
+			_update_attack()
+
+# ---------------------------------------------------------------- combo / estado
+
+func _start_attack(index: int) -> void:
+	combo_index = index
+	current_attack = weapon.light_chain[index]
+	var attack_anim := weapon.anim_name(current_attack.animation)
+	state = State.ATTACKING
+	_buffer_timer = 0.0
+	_hit_phase = 0
+	_already_hit.clear()
+	_shape.radius = current_attack.hit_radius
+	animation_player.play(attack_anim, 0.05,
+			current_attack.speed * weapon.attack_speed)
+	attack_started.emit(current_attack)
+
+func _update_attack() -> void:
+	var t := animation_player.current_animation_position
+
+	if _hit_phase == 0 and t >= current_attack.hit_start:
+		_hit_phase = 1
+		_last_points = _sample_points()
+	if _hit_phase == 1:
+		_sweep()
+		if t >= current_attack.hit_end:
+			_hit_phase = 2
+
+	# Chain: input bufferizado dentro da janela dispara o próximo golpe.
+	if _buffer_timer > 0.0 and t >= current_attack.chain_open and t <= current_attack.chain_close:
+		var next := combo_index + 1
+		if next < weapon.light_chain.size():
+			_start_attack(next)
+
+func _on_animation_finished(anim_name: StringName) -> void:
+	if state == State.ATTACKING and current_attack and anim_name == weapon.anim_name(current_attack.animation):
+		_end_combo()
+
+func _end_combo() -> void:
+	state = State.IDLE
+	combo_index = -1
+	current_attack = null
+	_hit_phase = 0
+	var switching := _pending_weapon != null  # troca pedida durante o golpe
+	if not switching:
+		_play_idle()
+	combo_ended.emit()
+	if switching:
+		_run_switch()
+
+# ---------------------------------------------------------------- detecção
+
+## Pontos que varrem o golpe: os WeaponHitPoint da cena da arma (ou o ponto do punho).
+func _sample_points() -> PackedVector3Array:
+	var pts := PackedVector3Array()
+	for m in _weapon_hit_markers:
+		if is_instance_valid(m):
+			pts.append(m.global_position)
+	if pts.is_empty():
+		pts.append(hit_origin.global_position)
+	return pts
+
+## Varre a esfera do ponto anterior ao atual (evita atravessar alvo em golpe rápido).
+## Um alvo (HitReceiver) é atingido UMA vez por golpe, pela parte mais próxima da esfera.
+func _sweep() -> void:
+	var current := _sample_points()
+	if _last_points.size() != current.size():
+		_last_points = current
+	var space := hit_origin.get_world_3d().direct_space_state
+	var params := PhysicsShapeQueryParameters3D.new()
+	params.shape = _shape
+	params.collision_mask = hit_mask
+	params.collide_with_areas = true  # HurtboxPart é Area3D
+	if owner_body:
+		params.exclude = [owner_body.get_rid()]
+
+	for j in current.size():
+		var from := _last_points[j]
+		var motion := current[j] - from
+		for i in range(1, sweep_steps + 1):
+			var p := from.lerp(current[j], float(i) / sweep_steps)
+			params.transform = Transform3D(Basis(), p)
+
+			# Candidatos deste passo: no máximo 1 por alvo, o mais perto de p.
+			var candidates: Dictionary = {}  # key -> {col, dist}
+			for r in space.intersect_shape(params, 16):
+				var col := r.collider as Node
+				if col == null:
+					continue
+				var key := _target_key(col)
+				if key == 0 or _already_hit.has(key):
+					continue
+				var dist := _distance_to_shape(col, r.shape, p)
+				if not candidates.has(key) or dist < candidates[key].dist:
+					candidates[key] = {"col": col, "dist": dist}
+
+			for key in candidates:
+				_already_hit[key] = true
+				_apply_hit(candidates[key].col, p, motion)
+	_last_points = current
+
+## Identifica "quem" foi atingido: o HitReceiver (se houver) ou o próprio collider.
+## Retorna 0 para colliders que devem ser ignorados (corpo inteiro de um alvo que já tem hurtboxes por osso).
+func _target_key(col: Node) -> int:
+	var receiver := HitReceiver.find_for(col)
+	if receiver:
+		if not (col is HurtboxPart) and receiver.has_meta(&"has_hurtboxes"):
+			return 0
+		return receiver.get_instance_id()
+	return col.get_instance_id()
+
+func _distance_to_shape(col: Node, shape_index: int, p: Vector3) -> float:
+	var co := col as CollisionObject3D
+	if co == null:
+		return 0.0
+	var cs := co.shape_owner_get_owner(co.shape_find_owner(shape_index)) as Node3D
+	if cs:
+		return cs.global_position.distance_to(p)
+	return co.global_position.distance_to(p)
+
+# ---------------------------------------------------------------- ângulo + dano
+
+func _apply_hit(col: Node, sample_pos: Vector3, motion: Vector3) -> void:
+	var atk := current_attack
+	var cam_basis := camera.global_transform.basis
+
+	# 1) Direção real do golpe: o que a animação "quer" + o que a mão realmente fez.
+	var swing := (cam_basis * atk.swing_direction).normalized()
+	var dir := swing
+	if motion.length() > 0.001:
+		dir = swing.lerp(motion.normalized(), atk.motion_influence).normalized()
+
+	# 2) Ponto e normal da superfície (raycast curto na direção do golpe).
+	var point := sample_pos
+	var normal := -dir
+	var ray := PhysicsRayQueryParameters3D.create(
+			sample_pos - dir * 0.5, sample_pos + dir * (atk.hit_radius + 0.5), hit_mask)
+	ray.collide_with_areas = true  # HurtboxPart é Area3D
+	if owner_body:
+		ray.exclude = [owner_body.get_rid()]
+	var res := hit_origin.get_world_3d().direct_space_state.intersect_ray(ray)
+	if not res.is_empty() and res.collider == col:
+		point = res.position
+		normal = res.normal
+
+	# 3) Raspão: golpe perpendicular à normal perde força.
+	var facing := clampf(dir.dot(-normal), 0.0, 1.0)
+	var angle_factor := lerpf(atk.glancing_multiplier, 1.0, facing)
+
+	# 4) Monta o HitData.
+	var hit := HitData.new()
+	hit.attacker = owner_body
+	hit.attack = atk
+	hit.collider = col
+	hit.direction = dir
+	hit.point = point
+	hit.normal = normal
+	hit.angle_factor = angle_factor
+	hit.damage = atk.damage * weapon.damage_multiplier * angle_factor
+	hit.knockback = (dir * atk.knockback_force + Vector3.UP * atk.launch_force) \
+			* weapon.knockback_multiplier * angle_factor
+	hit.stagger_time = atk.stagger_time
+	hit.camera_kick = Vector2(atk.camera_kick.x, atk.camera_kick.y * signf(atk.swing_direction.x))
+
+	# 5) Entrega ao alvo e dá feedback só se ele reagiu (parede não congela o jogo).
+	hit.reactive = HitReceiver.deliver(col, hit)
+	if hit.reactive:
+		_hitstop(atk.hitstop)
+	hit_landed.emit(hit)
+
+func _hitstop(duration: float) -> void:
+	if duration <= 0.0:
+		return
+	_hitstop_token += 1
+	var token := _hitstop_token
+	Engine.time_scale = hitstop_time_scale
+	# ignore_time_scale = true: o timer conta em tempo real.
+	await get_tree().create_timer(duration, true, false, true).timeout
+	if token == _hitstop_token:
+		Engine.time_scale = 1.0

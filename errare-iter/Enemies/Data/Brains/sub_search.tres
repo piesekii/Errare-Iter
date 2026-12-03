@@ -1,0 +1,21 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://5njv56jlwqi1"]
+
+[ext_resource type="Script" uid="uid://cusvo5xcqnbrn" path="res://Scripts/AI/Tasks/enemy_move_to.gd" id="1_l1nmk"]
+[ext_resource type="Script" uid="uid://q3kfvn5yqdos" path="res://Scripts/AI/Tasks/enemy_look_around.gd" id="2_qjm0h"]
+
+[sub_resource type="BTAction" id="BTAction_gpc2s"]
+script = ExtResource("1_l1nmk")
+point = 1
+speed = 1
+stop_distance = 1.0
+
+[sub_resource type="BTAction" id="BTAction_qdt3i"]
+script = ExtResource("2_qjm0h")
+
+[sub_resource type="BTSequence" id="BTSequence_3hx6m"]
+custom_name = "Procurar"
+children = [SubResource("BTAction_gpc2s"), SubResource("BTAction_qdt3i")]
+
+[resource]
+description = "Procurar: perdeu o alvo de vista; vai até onde o viu por último."
+root_task = SubResource("BTSequence_3hx6m")
