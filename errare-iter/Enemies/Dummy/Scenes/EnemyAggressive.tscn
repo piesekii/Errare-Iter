@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://bdhk4bmwao6xe" path="res://Scripts/Classes/hurtbox_part.gd" id="2_a6d5d"]
 [ext_resource type="Script" uid="uid://ddjeskm02v45r" path="res://Scripts/Classes/enemy_weapon_hitbox.gd" id="3_3pjtg"]
 [ext_resource type="BehaviorTree" uid="uid://pm767ksm35p8" path="res://Enemies/Data/Brains/brain_aggressive.tres" id="4"]
-[ext_resource type="Script" uid="uid://cirjb7b5fvyg5" path="res://Scripts/Components/detection_component.gd" id="5"]
 [ext_resource type="Script" uid="uid://oogxqsk2vvqb" path="res://Scripts/AI/enemy_attacker.gd" id="6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sxnoq"]
@@ -440,6 +439,9 @@ stagger_multiplier = 0.8
 transform = Transform3D(-0.9888418, 7.450581e-09, 0.14896894, 1.4901161e-08, 1.0000001, 1.7881393e-07, -0.148969, 2.9802322e-07, -0.98884225, 0, 0.10087633, 2.3841858e-07)
 shape = SubResource("CapsuleShape3D_jmll0")
 
+[node name="DetectionComponent" parent="." index="2" unique_id=753513224]
+show_debug_ranges = false
+
 [node name="HealthComponent" parent="." index="3" unique_id=15987595]
 max_health = 120.0
 
@@ -453,17 +455,13 @@ target_desired_distance = 0.4
 avoidance_enabled = true
 height = 1.8
 
-[node name="DetectionComponent2" type="Node3D" parent="." index="6" unique_id=1874565318]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
-script = ExtResource("5")
-
-[node name="EnemyAttacker2" type="Node" parent="." index="7" unique_id=1201419716]
+[node name="EnemyAttacker2" type="Node" parent="." index="6" unique_id=1201419716]
 script = ExtResource("6")
 
-[node name="BTPlayer2" type="BTPlayer" parent="." index="8" unique_id=1360553077]
+[node name="BTPlayer2" type="BTPlayer" parent="." index="7" unique_id=1360553077]
 behavior_tree = ExtResource("4")
 blackboard_plan = SubResource("BlackboardPlan_udqwj")
 
-[node name="EnemyAggressive" type="Node3D" parent="." index="9" unique_id=1514699696]
+[node name="EnemyAggressive" type="Node3D" parent="." index="8" unique_id=1514699696]
 
 [editable path="Dummy"]

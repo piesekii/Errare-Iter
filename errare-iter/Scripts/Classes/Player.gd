@@ -26,6 +26,9 @@ var _trauma: float = 0.0
 @export_category("Stealth")
 @export var stealth := 1.0
 
+## Multiplicador da velocidade de andar/correr (equipamentos e efeitos, via PlayerInventory).
+var speed_multiplier: float = 1.0
+
 @onready var stamina: StaminaComponent = $StaminaComponent
 var is_sprinting: bool = false
 
@@ -206,10 +209,10 @@ func _update_stamina(delta: float, moving: bool) -> void:
 
 func get_move_speed() -> float:
 	if is_sprinting:
-		return sprint_speed
+		return sprint_speed * speed_multiplier
 	elif is_crouching:
-		return walk_speed / 4.5
-	return walk_speed
+		return walk_speed / 4.5 * speed_multiplier
+	return walk_speed * speed_multiplier
 
 
 @onready var _original_capsule_height = $CollisionShape3D.shape.height

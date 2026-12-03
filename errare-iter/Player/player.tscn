@@ -11,7 +11,14 @@
 [ext_resource type="Shader" uid="uid://dw13d647c8seb" path="res://Shaders/PlayerDamage.gdshader" id="5_k53q1"]
 [ext_resource type="Resource" uid="uid://cxf068s6r3f7t" path="res://Player/Weapons/WeaponData/Sword_Test.tres" id="6_5htga"]
 [ext_resource type="PackedScene" uid="uid://dg3o0av0pbn17" path="res://Player/Hand/right_hand_scene.tscn" id="6_fhl08"]
+[ext_resource type="Script" uid="uid://ctrjcywixc7wy" path="res://Scripts/Inventory/Logic/player_inventory.gd" id="11_b1ygp"]
+[ext_resource type="Script" uid="uid://bl5g4ekunbf27" path="res://Scripts/Inventory/Stats/stats_component.gd" id="12_o28un"]
+[ext_resource type="Script" uid="uid://qq6cu4a07ams" path="res://Scripts/Inventory/UI/inventory_ui.gd" id="13_n471f"]
 [ext_resource type="Texture2D" uid="uid://dkq2ryxbi27pn" path="res://Textures/T_RightHand.1001.png" id="13_pisgm"]
+[ext_resource type="Script" uid="uid://b40yfb3b3nprm" path="res://Scripts/Inventory/UI/equipment_slot_view.gd" id="15_8mwp6"]
+[ext_resource type="Script" uid="uid://dim378u8tm3co" path="res://Scripts/Inventory/UI/belt_slot_view.gd" id="16_qemgg"]
+[ext_resource type="Script" uid="uid://cwjflvead4hp1" path="res://Scripts/Inventory/UI/inventory_grid_view.gd" id="17_8viyr"]
+[ext_resource type="Script" uid="uid://cmehknqca4k33" path="res://Scripts/Inventory/UI/item_info_panel.gd" id="18_sm0op"]
 [ext_resource type="Script" uid="uid://dda82qjibrxv8" path="res://Scripts/Components/HealthComponent.gd" id="hc_health"]
 [ext_resource type="Script" uid="uid://dp44iselawyo1" path="res://Scripts/Components/hit_receiver_component.gd" id="hr_receiver"]
 [ext_resource type="Script" uid="uid://csgbknmqu3qbd" path="res://Scripts/Components/melee_feedback.gd" id="mf_script"]
@@ -329,6 +336,289 @@ script = ExtResource("4_x3vf3")
 melee = NodePath("../MeleeControler")
 weapons = Array[ExtResource("5_apopc")]([ExtResource("3_00tjw"), ExtResource("6_5htga")])
 
+[node name="PlayerInventory" type="Node" parent="." unique_id=1926218018 node_paths=PackedStringArray("melee", "health", "stamina", "stats")]
+script = ExtResource("11_b1ygp")
+melee = NodePath("../MeleeControler")
+health = NodePath("../HealthComponent")
+stamina = NodePath("../StaminaComponent")
+stats = NodePath("../StatsComponent")
+metadata/_custom_type_script = "uid://ctrjcywixc7wy"
+
+[node name="StatsComponent" type="Node" parent="." unique_id=1041945529]
+script = ExtResource("12_o28un")
+metadata/_custom_type_script = "uid://bl5g4ekunbf27"
+
+[node name="InventoryUI" type="CanvasLayer" parent="." unique_id=908214515 node_paths=PackedStringArray("inventory")]
+script = ExtResource("13_n471f")
+inventory = NodePath("../PlayerInventory")
+metadata/_custom_type_script = "uid://qq6cu4a07ams"
+
+[node name="StaminaBar" type="Control" parent="InventoryUI" unique_id=951719972 node_paths=PackedStringArray("stamina")]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -114.0
+offset_right = 320.0
+offset_bottom = -94.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("sb_bar")
+stamina = NodePath("../../StaminaComponent")
+
+[node name="Tela" type="Control" parent="InventoryUI" unique_id=1924480362]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Escurecer" type="ColorRect" parent="InventoryUI/Tela" unique_id=1581522613]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Centro" type="CenterContainer" parent="InventoryUI/Tela" unique_id=347177092]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Painel" type="PanelContainer" parent="InventoryUI/Tela/Centro" unique_id=554859350]
+layout_mode = 2
+
+[node name="Margem" type="MarginContainer" parent="InventoryUI/Tela/Centro/Painel" unique_id=1202113677]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Colunas" type="HBoxContainer" parent="InventoryUI/Tela/Centro/Painel/Margem" unique_id=2126619544]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ColunaGrid" type="VBoxContainer" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas" unique_id=314032037]
+layout_mode = 2
+
+[node name="TituloInventário" type="Label" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaGrid" unique_id=1334456994]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 16
+text = "Inventário"
+
+[node name="Grid" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaGrid" unique_id=954544788]
+custom_minimum_size = Vector2(448, 336)
+layout_mode = 2
+script = ExtResource("17_8viyr")
+
+[node name="ColunaEquipamento" type="VBoxContainer" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas" unique_id=1028163379]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TituloEquipamento" type="Label" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento" unique_id=155626313]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 16
+text = "Equipamento"
+
+[node name="Armadura" type="GridContainer" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento" unique_id=650872121]
+layout_mode = 2
+columns = 2
+
+[node name="Cabeça" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Armadura" unique_id=133261193]
+custom_minimum_size = Vector2(89.6, 89.6)
+layout_mode = 2
+tooltip_text = "Cabeça"
+script = ExtResource("15_8mwp6")
+
+[node name="Peitoral" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Armadura" unique_id=517380694]
+custom_minimum_size = Vector2(89.6, 89.6)
+layout_mode = 2
+tooltip_text = "Peitoral"
+script = ExtResource("15_8mwp6")
+slot = 3
+
+[node name="Pernas" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Armadura" unique_id=1701456787]
+custom_minimum_size = Vector2(89.6, 89.6)
+layout_mode = 2
+tooltip_text = "Pernas"
+script = ExtResource("15_8mwp6")
+slot = 4
+
+[node name="Botas" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Armadura" unique_id=2127879978]
+custom_minimum_size = Vector2(89.6, 89.6)
+layout_mode = 2
+tooltip_text = "Botas"
+script = ExtResource("15_8mwp6")
+slot = 5
+
+[node name="TituloMãos" type="Label" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento" unique_id=1639123483]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 16
+text = "Mãos"
+
+[node name="Maos" type="HBoxContainer" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento" unique_id=201144513]
+layout_mode = 2
+
+[node name="Mãoesquerda" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Maos" unique_id=972501015]
+custom_minimum_size = Vector2(89.6, 134.40001)
+layout_mode = 2
+tooltip_text = "Mão esquerda"
+script = ExtResource("15_8mwp6")
+slot = 1
+
+[node name="Mãodireita" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Maos" unique_id=1439316541]
+custom_minimum_size = Vector2(89.6, 134.40001)
+layout_mode = 2
+tooltip_text = "Mão direita"
+script = ExtResource("15_8mwp6")
+slot = 0
+
+[node name="TituloAnéis" type="Label" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento" unique_id=361232964]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 16
+text = "Anéis"
+
+[node name="Aneis" type="HBoxContainer" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento" unique_id=1189811994]
+layout_mode = 2
+
+[node name="Anel1" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Aneis" unique_id=50054317]
+custom_minimum_size = Vector2(50.399998, 50.399998)
+layout_mode = 2
+tooltip_text = "Anel 1"
+script = ExtResource("15_8mwp6")
+slot = 6
+
+[node name="Anel2" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Aneis" unique_id=530995385]
+custom_minimum_size = Vector2(50.399998, 50.399998)
+layout_mode = 2
+tooltip_text = "Anel 2"
+script = ExtResource("15_8mwp6")
+slot = 7
+
+[node name="Anel3" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Aneis" unique_id=1180087657]
+custom_minimum_size = Vector2(50.399998, 50.399998)
+layout_mode = 2
+tooltip_text = "Anel 3"
+script = ExtResource("15_8mwp6")
+slot = 8
+
+[node name="Anel4" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Aneis" unique_id=1479650610]
+custom_minimum_size = Vector2(50.399998, 50.399998)
+layout_mode = 2
+tooltip_text = "Anel 4"
+script = ExtResource("15_8mwp6")
+slot = 9
+
+[node name="Anel5" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Aneis" unique_id=1779365325]
+custom_minimum_size = Vector2(50.399998, 50.399998)
+layout_mode = 2
+tooltip_text = "Anel 5"
+script = ExtResource("15_8mwp6")
+slot = 10
+
+[node name="TituloCinto" type="Label" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento" unique_id=255600952]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 16
+text = "Cinto"
+
+[node name="Cinto" type="HBoxContainer" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento" unique_id=1009668164]
+layout_mode = 2
+
+[node name="Cinto1" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Cinto" unique_id=953932567]
+custom_minimum_size = Vector2(50.399998, 50.399998)
+layout_mode = 2
+script = ExtResource("16_qemgg")
+
+[node name="Cinto2" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Cinto" unique_id=1487060297]
+custom_minimum_size = Vector2(50.399998, 50.399998)
+layout_mode = 2
+script = ExtResource("16_qemgg")
+index = 1
+
+[node name="Cinto3" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Cinto" unique_id=1072616639]
+custom_minimum_size = Vector2(50.399998, 50.399998)
+layout_mode = 2
+script = ExtResource("16_qemgg")
+index = 2
+
+[node name="Cinto4" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Cinto" unique_id=1561273127]
+custom_minimum_size = Vector2(50.399998, 50.399998)
+layout_mode = 2
+script = ExtResource("16_qemgg")
+index = 3
+
+[node name="Informacoes" type="PanelContainer" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas" unique_id=1206630197]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+script = ExtResource("18_sm0op")
+
+[node name="Texto" type="RichTextLabel" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/Informacoes" unique_id=1723531766]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 15
+theme_override_font_sizes/bold_font_size = 18
+bbcode_enabled = true
+
+[node name="MenuAcoes" type="PopupMenu" parent="InventoryUI/Tela" unique_id=1402850711]
+
+[node name="Mensagem" type="Label" parent="InventoryUI" unique_id=782495752]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -90.0
+offset_bottom = -60.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="CintoHUD" type="HBoxContainer" parent="InventoryUI" unique_id=1990252063]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -64.0
+offset_bottom = -20.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Cinto1" type="Control" parent="InventoryUI/CintoHUD" unique_id=592235366]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+script = ExtResource("16_qemgg")
+display_only = true
+
+[node name="Cinto2" type="Control" parent="InventoryUI/CintoHUD" unique_id=2104382182]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+script = ExtResource("16_qemgg")
+index = 1
+display_only = true
+
+[node name="Cinto3" type="Control" parent="InventoryUI/CintoHUD" unique_id=1011569380]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+script = ExtResource("16_qemgg")
+index = 2
+display_only = true
+
+[node name="Cinto4" type="Control" parent="InventoryUI/CintoHUD" unique_id=1108377486]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+script = ExtResource("16_qemgg")
+index = 3
+display_only = true
+
 [node name="Neck" type="Node3D" parent="." unique_id=575581289]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 
@@ -387,37 +677,32 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 transform = Transform3D(0.00017098534, -4.4410564e-05, 0.18499991, -0.00044305253, 0.18499947, 4.4821656e-05, -0.18499939, -0.00044309397, 0.00017087805, -0.44932348, -0.5361868, -0.8103597)
 
 [node name="Skeleton3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/MaoDireita" parent_id_path=PackedInt32Array(373958562, 1000945194, 33431866) index="0" unique_id=1081674157]
-bones/0/position = Vector3(-2.5520823, -9.638708, -0.029753638)
-bones/0/rotation = Quaternion(-0.5185279, -0.6066804, -0.49609995, 0.34198323)
-bones/1/rotation = Quaternion(0.5270092, -0.0007520645, 0.0059360443, 0.8498385)
-bones/2/rotation = Quaternion(0.008914076, -0.00087018986, -0.011771889, 0.9998907)
-bones/3/rotation = Quaternion(-0.17435141, 0.023233518, -0.064776644, 0.98227584)
-bones/4/rotation = Quaternion(0.07108404, 0.09337731, -0.64726084, 0.7531808)
-bones/5/rotation = Quaternion(-0.07859767, 0.05048858, -0.62868464, 0.7720291)
-bones/6/rotation = Quaternion(-0.112837866, 0.01832579, -0.66533923, 0.73773676)
-bones/7/rotation = Quaternion(0.65500504, 0.20882398, -0.20374753, 0.697028)
-bones/8/rotation = Quaternion(-0.5535046, -0.0902671, -0.037065018, 0.8271099)
-bones/9/rotation = Quaternion(-0.4416997, -0.16565162, -0.12888807, 0.8722665)
-bones/10/rotation = Quaternion(0.28637207, -0.025983624, -0.06756988, 0.95537966)
-bones/11/rotation = Quaternion(-0.13993481, -0.13841802, -0.64522064, 0.73820674)
-bones/12/rotation = Quaternion(0.04757206, 0.0045169936, -0.54073596, 0.83983403)
-bones/13/rotation = Quaternion(0.06471648, 0.03742566, -0.67175394, 0.7369924)
-bones/14/rotation = Quaternion(0.045248114, -0.00036532246, -0.06900816, 0.9965894)
-bones/15/rotation = Quaternion(0.003404265, -0.005240914, -0.6911193, 0.7227137)
-bones/16/rotation = Quaternion(0.0010099465, 0.03421512, -0.6283771, 0.77715546)
-bones/17/rotation = Quaternion(-0.006018342, 0.023763794, -0.50610745, 0.86212194)
-bones/18/rotation = Quaternion(-0.3911322, 0.045952056, -0.060527943, 0.91719157)
-bones/19/rotation = Quaternion(0.12170603, 0.16091321, -0.4948242, 0.8452476)
-bones/20/rotation = Quaternion(0.17730962, 0.2155809, -0.5512949, 0.78623164)
-bones/21/rotation = Quaternion(0.18492177, 0.008554553, -0.6814961, 0.7080211)
-bones/22/position = Vector3(0.6232391, -5.1454663, 4.824506)
-bones/23/position = Vector3(3.0969048, -5.7090816, 0.09689814)
+bones/0/rotation = Quaternion(-0.04820671, 0.0004899136, -0.0100394, 0.9987868)
+bones/1/rotation = Quaternion(0.08770496, -1.8008643e-05, 0.0018094218, 0.99614483)
+bones/2/rotation = Quaternion(-0.039579097, -0.00020682468, -0.005145919, 0.9992032)
+bones/4/rotation = Quaternion(0.10258333, -0.0066970256, 0.023888135, 0.994415)
+bones/5/rotation = Quaternion(0.010099143, 0.000533071, -0.14145598, 0.9898929)
+bones/6/rotation = Quaternion(-0.013263217, -0.0051668477, -0.17585914, 0.9843125)
+bones/7/rotation = Quaternion(0.7123904, 0.052378334, -0.032607768, 0.6990659)
+bones/8/rotation = Quaternion(-0.46664727, -0.070422165, -0.026249563, 0.8812446)
+bones/9/rotation = Quaternion(-0.08711075, -0.014205261, 0.017840257, 0.9959376)
+bones/11/rotation = Quaternion(-0.19892848, 0.006075551, -0.005239219, 0.9799812)
+bones/12/rotation = Quaternion(-0.0153402835, -0.0014667262, -0.12020812, 0.9926291)
+bones/13/rotation = Quaternion(-0.0063039516, -0.0023590748, -0.14173268, 0.9898821)
+bones/15/rotation = Quaternion(-0.007190398, 0.00023344709, -0.004113445, 0.99996567)
+bones/16/rotation = Quaternion(-0.030252367, -0.00023064835, -0.035944078, 0.99889576)
+bones/17/rotation = Quaternion(-0.008841347, -0.0029197421, -0.27196044, 0.9622634)
+bones/19/rotation = Quaternion(0.19167982, -0.0070856586, -0.0018937604, 0.9814301)
+bones/20/rotation = Quaternion(0.052464996, 0.0057475567, -0.1434405, 0.9882506)
+bones/21/rotation = Quaternion(0.03367593, 0.012835516, -0.110579096, 0.9932137)
+bones/22/position = Vector3(-0.23356366, -4.909842, -0.34498692)
+bones/23/position = Vector3(0.23321548, -0.9374813, -0.029753685)
 
 [node name="MaoDireitaMesh" parent="Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/MaoDireita/Skeleton3D" index="0" unique_id=459259853]
 surface_material_override/0 = SubResource("StandardMaterial3D_b1ygp")
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/MaoDireita/Skeleton3D" index="1" unique_id=1761036310]
-transform = Transform3D(-0.23208188, 0.5020002, -0.83314687, 0.27756888, 0.85509807, 0.43790695, 0.93225193, -0.12962529, -0.3377923, 2.698674, -6.387539, 0.199759)
+transform = Transform3D(0.9996413, 0.026780993, -3.213063e-08, -0.026780995, 0.9996412, -1.5646219e-07, 2.81143e-08, 1.6391277e-07, 0.9999999, -0.016233146, -0.9374809, -0.029752284)
 bone_name = "Mao"
 bone_idx = 2
 
@@ -496,20 +781,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = SubResource("GDScript_d0u6y")
 dot_radius = 5.0
-
-[node name="StaminaBar" type="Control" parent="UI" unique_id=951719972 node_paths=PackedStringArray("stamina")]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = -52.0
-offset_right = 324.0
-offset_bottom = -32.0
-grow_vertical = 0
-mouse_filter = 2
-script = ExtResource("sb_bar")
-stamina = NodePath("../../StaminaComponent")
 
 [node name="DialogueManager" type="Node" parent="." unique_id=95917739]
 script = SubResource("GDScript_g4v7s")

@@ -48,6 +48,9 @@ enum State { IDLE, ATTACKING, SWITCHING, CHARGING }
 @export var sweep_steps: int = 3
 @export var hitstop_time_scale: float = 0.05
 
+## Multiplicador de dano vindo dos atributos (equipamentos/efeitos, via PlayerInventory).
+var outgoing_damage_multiplier: float = 1.0
+
 var state: State = State.IDLE
 var combo_index: int = -1
 var current_attack: AttackData
@@ -585,7 +588,7 @@ func _apply_hit(col: Node, sample_pos: Vector3, motion: Vector3) -> void:
 	hit.point = point
 	hit.normal = normal
 	hit.angle_factor = angle_factor
-	hit.damage = atk.damage * weapon.damage_multiplier * angle_factor * _power
+	hit.damage = atk.damage * weapon.damage_multiplier * angle_factor * _power * outgoing_damage_multiplier
 	hit.knockback = (dir * atk.knockback_force + Vector3.UP * atk.launch_force) \
 			* weapon.knockback_multiplier * angle_factor * _power
 	hit.stagger_time = atk.stagger_time

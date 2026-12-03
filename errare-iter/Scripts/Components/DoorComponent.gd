@@ -16,8 +16,8 @@ signal locked_attempt   # tentou abrir sem a chave (use para tocar som, mostrar 
 @export_group("Trava")
 ## Se ligado, a porta começa trancada e precisa do item abaixo.
 @export var requires_key := false
-@export var need_item: EnumItems.ItemsList
-## Gasta a chave do inventário ao destrancar (só funciona se o ItemGrid tiver remove_item).
+@export var need_item: ItemData
+## Gasta a chave do inventário ao destrancar.
 @export var consume_key := false
 
 @export_group("Feedback")
@@ -62,21 +62,16 @@ func _on_interacted():
 # ---------------------------------------------------------- CHAVE
 
 func _tem_chave() -> bool:
-	var grid = GlobalInventory._itemGrid
-	if grid == null:
-		push_warning("%s: inventário ainda não está pronto." % name)
+	if need_item == null:
+		push_warning("%s: requires_key ligado, mas need_item está vazio." % name)
 		return false
-	return grid.has_item(need_item)
+	return GlobalInventory.has_item(need_item)
 
 
 func _destrancar():
 	requires_key = false
 	if consume_key:
-		var grid = GlobalInventory._itemGrid
-		if grid and grid.has_method("remove_item"):
-			grid.remove_item(need_item)
-		else:
-			push_warning("%s: ItemGrid não tem remove_item(), a chave não foi gasta." % name)
+		GlobalInventory.remove_item(need_item)
 	if sound_unlock:
 		sound_unlock.play()
 	unlocked.emit()

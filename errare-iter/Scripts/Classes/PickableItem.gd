@@ -39,15 +39,18 @@ func _ready() -> void:
 		push_error("cher vc esqueceu da 'data' (id) do item no objeto: %s" % name)
 		return
 
+	# Reserva: se o ItemData não tem cena (world_scene_path vazio), guarda uma cópia deste objeto
+	# em memória para poder largar o item / gerar o ícone. Itens do import (I_PK) já vêm com a cena.
+	if id_item.get_world_scene() != null:
+		return
 	# Empacota uma cópia: os filhos importados têm owner = raiz do .glb,
 	# e pack() só aceita filhos cujo owner seja o próprio nó empacotado.
 	var copy := duplicate() as Node
 	copy.transform = Transform3D.IDENTITY
 	_set_owner_recursive(copy, copy)
-
 	var packed_scene := PackedScene.new()
 	if packed_scene.pack(copy) == OK:
-		id_item.object_scene = packed_scene
+		id_item.runtime_world_scene = packed_scene
 	copy.free()
 
 

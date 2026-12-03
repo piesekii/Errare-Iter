@@ -9,13 +9,27 @@ signal hit_received(hit: HitData)
 @export var rigid_impulse_multiplier: float = 1.0
 ## Vida do alvo. Vazio = procura um HealthComponent irmão (filho do mesmo corpo).
 @export var health: HealthComponent
+## Atributos do alvo (defesa). Vazio = procura um StatsComponent irmão ou dentro de um irmão.
+@export var stats: StatsComponent
 
 func _ready() -> void:
-	if health == null and get_parent() != null:
-		for c in get_parent().get_children():
-			if c is HealthComponent:
-				health = c
-				break
+	if get_parent() == null:
+		return
+	for c in get_parent().get_children():
+		if health == null and c is HealthComponent:
+			health = c
+		if stats == null and c is StatsComponent:
+			stats = c
+	if stats == null:
+		# O PlayerInventory cria o StatsComponent como filho dele: procura depois que tudo ficou pronto.
+		_find_stats_deferred.call_deferred()
+
+
+func _find_stats_deferred() -> void:
+	if stats == null and get_parent() != null:
+		var found := get_parent().find_children("*", "StatsComponent", true, false)
+		if not found.is_empty():
+			stats = found[0]
 
 static func find_for(collider: Node) -> HitReceiver:
 	# Se o collider for uma HurtboxPart com referência direta, retorna na hora (O(1))
@@ -68,6 +82,8 @@ func receive(hit: HitData) -> void:
 	if hit.from_behind and hit.attack != null:
 		hit.damage *= hit.attack.backstab_multiplier
 	hit.damage *= damage_multiplier
+	if stats != null:
+		hit.damage = stats.mitigate_damage(hit.damage)   # defesa da armadura
 	hit.knockback *= (1.0 - knockback_resistance)
 
 	if body is RigidBody3D:

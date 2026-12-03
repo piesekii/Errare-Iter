@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bicpn1p4kcs5p"]
+
+[ext_resource type="Script" uid="uid://bw2e6f610qk3t" path="res://Scripts/Inventory/Data/item_data.gd" id="1_pd0vc"]
+[ext_resource type="Script" uid="uid://hvqqin4ruwsm" path="res://Scripts/Inventory/Effects/item_effect.gd" id="2_1rra0"]
+[ext_resource type="Script" uid="uid://bnejt7puhppyy" path="res://Scripts/Inventory/Effects/heal_effect.gd" id="3_1rra0"]
+
+[sub_resource type="Resource" id="Resource_6kgyo"]
+script = ExtResource("3_1rra0")
+amount = 5.0
+metadata/_custom_type_script = "uid://bnejt7puhppyy"
+
+[resource]
+script = ExtResource("1_pd0vc")
+id = &"CanGiantLobster"
+display_name = "Can GiantLosbter"
+can_rotate = false
+max_stack = 4
+type_label = "Food"
+description = "Uma lata de comida."
+lore = "A Lagosta Gigante foi responsável por alimentar partes distantes do Reino, no qual a comida rapidamente estragava. "
+world_scene_path = "res://ItemsData/Scenes/CanGiantLobster.tscn"
+icon_zoom = 2.0
+use_effects = Array[ExtResource("2_1rra0")]([SubResource("Resource_6kgyo")])
+metadata/_custom_type_script = "uid://bw2e6f610qk3t"

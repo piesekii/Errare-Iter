@@ -9,6 +9,11 @@ const DOOR_SCRIPT := "res://Scripts/Components/DoorComponent.gd"   # ajuste o ca
 const LIGHT_SWITCH_SCRIPT := "res://Scripts/Classes/LightSwitch.gd"   # ajuste o caminho
 const BUTTON_SCRIPT := "res://Scripts/Components/ButtonComponent.gd"  # ajuste o caminho
 const PREFIX := "I_PK"
+# --- Itens (I_PK): "I_PK_CanGiantLobster_01" procura "CanGiantLobster.tres" em ITEMS_DATA_DIR
+# (subpastas incluídas, maiúsculas/minúsculas tanto faz) e liga no PickableBody. A cena do item é
+# salva em ITEM_SCENES_DIR e o caminho vai sozinho para o world_scene_path do .tres.
+const ITEMS_DATA_DIR := "res://ItemsData"
+const ITEM_SCENES_DIR := "res://ItemsData/Scenes"
 const DOOR_PREFIX := "I_Door"
 const LAMP_PREFIX := "Lamp_"   # meshes de lâmpada: Lamp_AP_Kitchen_01, Lamp_Corridor_01...
 const LIGHT_PREFIX := "I_L_"
@@ -99,10 +104,16 @@ var _shader_cache := {}      # caminho -> Shader
 var _uniform_cache := {}     # caminho -> {nome_do_uniform: true}
 var _material_cache := {}    # "caminho|id do material original" -> ShaderMaterial
 var _shaded_count := 0
+var _item_index := {}          # nome do .tres em minúsculas -> caminho (montado 1x por import)
+var _item_scenes_saved := {}   # caminho da cena -> true (cada item gera a cena 1x por import)
+var _items_linked := 0
 
 func _post_import(scene: Node) -> Object:
 	_sounds_created = 0
 	_sounds_loaded = 0
+	_item_index.clear()
+	_item_scenes_saved.clear()
+	_items_linked = 0
 
 	var anim_player := _find_animation_player(scene)
 	if !anim_player:
@@ -147,6 +158,7 @@ func _post_import(scene: Node) -> Object:
 	_shaded_count = 0
 	
 	print("[PostImport] %d mesh(es) com shader por tag, %d material(is) criado(s)." % [_shaded_count, _material_cache.size()])
+	print("[PostImport] %d item(ns) ligado(s) a um .tres de %s." % [_items_linked, ITEMS_DATA_DIR])
 	print("[PostImport] %d I_PK, %d porta(s), %d interruptor(es), %d botão(ões), %d lâmpada(s), %d estático(s) e %d invisível(is) processado(s)." % [pickables.size(), doors.size(), switches.size(), buttons.size(), lamps.size(), statics.size(), invisibles.size()])
 	print("[PostImport] %d AudioStreamPlayer3D criado(s), %d com som carregado, %d vazio(s)." % [_sounds_created, _sounds_loaded, _sounds_created - _sounds_loaded])
 	return scene
@@ -739,6 +751,105 @@ func _replace_with_pickable(scene: Node, mesh_node: MeshInstance3D) -> void:
 	col.owner = scene
 	if col.shape is BoxShape3D:
 		col.position = (aabb.position + aabb.size * 0.5) * obj_scale
+
+	_link_item_data(body, pickable_name)
+
+
+# =====================================================================
+# ITENS (I_PK -> ItemsData/<Nome>.tres)
+# =====================================================================
+## Liga o PickableBody ao ItemData de mesmo nome e gera a cena do item (para largar e para o ícone).
+func _link_item_data(body: RigidBody3D, pickable_name: String) -> void:
+	var base := _item_base_name(pickable_name)
+	var path: String = _get_item_index().get(base.to_lower(), "")
+	if path == "":
+		print("[PostImport] %s: sem %s/%s.tres; fica só como objeto pegável." % [pickable_name, ITEMS_DATA_DIR, base])
+		return
+	var data := load(path) as ItemData
+	if data == null:
+		push_warning("[PostImport] %s não é um ItemData." % path)
+		return
+	body.set("has_item_id", true)
+	body.set("id_item", data)
+	_items_linked += 1
+	_save_item_scene(body, data)
+
+
+## "CanGiantLobster_01" / "CanGiantLobster.001" / "CanGiantLobster 2" -> "CanGiantLobster".
+func _item_base_name(n: String) -> String:
+	var re := RegEx.create_from_string("[-_. ]*\\d+$")
+	return re.sub(n, "").strip_edges()
+
+
+func _get_item_index() -> Dictionary:
+	if _item_index.is_empty():
+		_index_items(ITEMS_DATA_DIR)
+	return _item_index
+
+
+func _index_items(dir: String) -> void:
+	for f in DirAccess.get_files_at(dir):
+		if f.get_extension() in ["tres", "res"]:
+			var key := f.get_basename().to_lower()
+			if _item_index.has(key):
+				push_warning("[PostImport] Dois itens chamados '%s' em %s; usando o primeiro." % [f.get_basename(), ITEMS_DATA_DIR])
+			else:
+				_item_index[key] = dir.path_join(f)
+	for d in DirAccess.get_directories_at(dir):
+		_index_items(dir.path_join(d))
+
+
+## Salva o objeto como cena própria (ItemsData/Scenes/<id>.tscn) e grava o caminho no .tres.
+## Se o .tres já aponta para OUTRA cena (escolhida à mão), não mexe.
+func _save_item_scene(body: RigidBody3D, data: ItemData) -> void:
+	var scene_path := ITEM_SCENES_DIR.path_join(data.resource_path.get_file().get_basename() + ".tscn")
+	if data.world_scene_path != "" and data.world_scene_path != scene_path:
+		return
+	if _item_scenes_saved.has(scene_path):
+		return
+	_item_scenes_saved[scene_path] = true
+
+	var copy := body.duplicate() as Node3D
+	copy.name = scene_path.get_file().get_basename()
+	copy.transform = Transform3D.IDENTITY
+	for c in copy.get_children():
+		_set_owner_recursive(c, copy)
+	_detach_resources(copy)
+	var packed := PackedScene.new()
+	var err := packed.pack(copy)
+	copy.free()
+	if err != OK:
+		push_warning("[PostImport] Não foi possível empacotar a cena de %s (erro %d)." % [data.resource_path, err])
+		return
+	DirAccess.make_dir_recursive_absolute(ITEM_SCENES_DIR)
+	err = ResourceSaver.save(packed, scene_path)
+	if err != OK:
+		push_warning("[PostImport] Não foi possível salvar %s (erro %d)." % [scene_path, err])
+		return
+	if data.world_scene_path != scene_path:
+		data.world_scene_path = scene_path
+		ResourceSaver.save(data, data.resource_path)
+	print("[PostImport] Cena do item salva: %s" % scene_path)
+
+
+## A cena do item recebe CÓPIAS das meshes/materiais/formas: salvar a cena não pode "roubar" os
+## recursos do .glb da fase (eles passariam a apontar para o .tscn do item).
+func _detach_resources(node: Node) -> void:
+	if node is MeshInstance3D:
+		var mi := node as MeshInstance3D
+		if mi.mesh != null:
+			mi.mesh = mi.mesh.duplicate(true)
+		if mi.material_override != null:
+			mi.material_override = mi.material_override.duplicate(true)
+		for i in mi.get_surface_override_material_count():
+			var m := mi.get_surface_override_material(i)
+			if m != null:
+				mi.set_surface_override_material(i, m.duplicate(true))
+	elif node is CollisionShape3D and (node as CollisionShape3D).shape != null:
+		var col := node as CollisionShape3D
+		col.shape = col.shape.duplicate(true)
+	for c in node.get_children():
+		_detach_resources(c)
 
 
 func _make_shape(mesh: Mesh, aabb: AABB, obj_scale: Vector3, size: Vector3) -> Shape3D:
