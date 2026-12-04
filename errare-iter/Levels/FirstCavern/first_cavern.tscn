@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://ca5ohp274jxgb" path="res://Scripts/Classes/grass_material_applier.gd" id="4_vmtn5"]
 [ext_resource type="PackedScene" uid="uid://rm2bebvf3dh5" path="res://Enemies/ScavengerBug/Scenes/scavanger_bug.tscn" id="5_mj4oe"]
 [ext_resource type="Texture2D" uid="uid://ci25mpvv4ch8l" path="res://Levels/FirstCavern/FirstCavern_Branch_T_01.png" id="5_vmtn5"]
+[ext_resource type="PackedScene" uid="uid://ylaltplkb27" path="res://Player/Weapons/RustedMace/pickable_rusted_mace.tscn" id="9_5haop"]
 
 [sub_resource type="Environment" id="Environment_o5bvo"]
 background_mode = 1
@@ -93,7 +94,7 @@ shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
 shader_parameter/ambient_strength = 0.25
 shader_parameter/ambient_softness = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vmtn5"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jsdw0"]
 resource_name = "Grama_Grass"
 render_priority = 0
 shader = ExtResource("4_l4wva")
@@ -160,7 +161,7 @@ shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
 shader_parameter/ambient_strength = 0.25
 shader_parameter/ambient_softness = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jsdw0"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2fcjs"]
 resource_name = "Grama_Grass"
 render_priority = 0
 shader = ExtResource("4_l4wva")
@@ -227,7 +228,7 @@ shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
 shader_parameter/ambient_strength = 0.25
 shader_parameter/ambient_softness = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2fcjs"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m2314"]
 resource_name = "Grama_Grass"
 render_priority = 0
 shader = ExtResource("4_l4wva")
@@ -299,9 +300,13 @@ shader_parameter/ambient_softness = 1.0
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1988901441]
 environment = SubResource("Environment_o5bvo")
 
+[node name="PickableRustedMace" parent="." unique_id=1597323609 instance=ExtResource("9_5haop")]
+transform = Transform3D(-0.4895982, 0.82975674, -0.26795086, -0.8689884, -0.48962504, 0.07160093, -0.07178407, 0.2679018, 0.9607683, 0.8831933, -7.007589, 0.07281697)
+freeze = true
+
 [node name="FirstCavern" parent="." unique_id=1145575652 instance=ExtResource("1_fxqwl")]
 
-[node name="Skeleton3D" parent="FirstCavern/rig-deadbody_001" parent_id_path=PackedInt32Array(1145575652, 1452725048) index="0" unique_id=1668036897]
+[node name="Skeleton3D" parent="FirstCavern/rig-deadbody_001" parent_id_path=PackedInt32Array(1145575652, 1402177790) index="0" unique_id=1833818933]
 bones/0/position = Vector3(1.0042369, -3.4272423, 6.12146)
 bones/0/rotation = Quaternion(0.45542082, 0.023993108, 0.073154576, 0.8869412)
 bones/1/position = Vector3(-3.0980577, -2.9076445, 5.2079563)
@@ -463,27 +468,27 @@ bones/308/rotation = Quaternion(0.051079907, 0.973252, -0.16738807, -0.14883822)
 bones/320/rotation = Quaternion(0.99007386, -0.10764126, -0.031589877, -0.08467197)
 bones/337/rotation = Quaternion(0.69158024, -0.014394767, 0.72156733, -0.029157583)
 
-[node name="SM_CavernMesh" parent="FirstCavern" index="1" unique_id=875338064]
+[node name="SM_CavernMesh" parent="FirstCavern" index="1" unique_id=1480575230]
 surface_material_override/0 = ExtResource("2_o5bvo")
 
-[node name="SM_Tubo_001" parent="FirstCavern" index="5" unique_id=1814878267]
+[node name="SM_Tubo_001" parent="FirstCavern" index="5" unique_id=2022956779]
 surface_material_override/1 = ExtResource("3_o5bvo")
 
-[node name="AnimationPlayer" parent="FirstCavern" index="6" unique_id=1012732771]
+[node name="AnimationPlayer" parent="FirstCavern" index="6" unique_id=590308433]
 autoplay = &"Dead"
 
-[node name="Grass" parent="FirstCavern" index="7" unique_id=621182991]
+[node name="Grass" parent="FirstCavern" index="7" unique_id=79158174]
 script = ExtResource("4_vmtn5")
 material = SubResource("ShaderMaterial_5haop")
 
-[node name="Grass_Yellow_-1_0" parent="FirstCavern/Grass" index="0" unique_id=1946485771]
-material_override = SubResource("ShaderMaterial_vmtn5")
-
-[node name="Grass_Yellow_0_0" parent="FirstCavern/Grass" index="1" unique_id=1101690398]
+[node name="Grass_Yellow_-1_0" parent="FirstCavern/Grass" index="0" unique_id=126309230]
 material_override = SubResource("ShaderMaterial_jsdw0")
 
-[node name="Grass_Yellow_-1_0_2" parent="FirstCavern/Grass" index="2" unique_id=1213073536]
+[node name="Grass_Yellow_0_0" parent="FirstCavern/Grass" index="1" unique_id=733622159]
 material_override = SubResource("ShaderMaterial_2fcjs")
+
+[node name="Grass_Yellow_-1_0_2" parent="FirstCavern/Grass" index="2" unique_id=158468653]
+material_override = SubResource("ShaderMaterial_m2314")
 
 [node name="Player" parent="." unique_id=1380664325 instance=ExtResource("2_d5p5w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4390154, -8.38377, -4.778664)

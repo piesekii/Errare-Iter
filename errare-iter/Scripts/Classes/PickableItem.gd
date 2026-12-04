@@ -63,7 +63,7 @@ func _set_owner_recursive(node: Node, new_owner: Node) -> void:
 func pick_up() -> void:
 	if being_held:
 		return
-
+	freeze = false
 	target = GlobalPlayerVariables.player_hand
 	holder = GlobalPlayerVariables.player
 	being_held = true
