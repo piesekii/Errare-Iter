@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c43jpj3n68g87"
-path="res://.godot/imported/Sword_Teste.glb-a7605c706180ccf27aa94fded9658f83.scn"
+path="res://.godot/imported/Sword_Teste.glb-2a65629fcd0652b6cec474ca5aec89d5.scn"
 
 [deps]
 
-source_file="res://Player/Weapons/Models/Sword_Teste.glb"
-dest_files=["res://.godot/imported/Sword_Teste.glb-a7605c706180ccf27aa94fded9658f83.scn"]
+source_file="res://Player/Weapons/ZTest/Sword_Teste.glb"
+dest_files=["res://.godot/imported/Sword_Teste.glb-2a65629fcd0652b6cec474ca5aec89d5.scn"]
 
 [params]
 

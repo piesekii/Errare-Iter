@@ -3,7 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://cmtge80a24b0t" path="res://Levels/FirstCavern/FirstCavern.blend" id="1_fxqwl"]
 [ext_resource type="PackedScene" uid="uid://bxai0tougsw4o" path="res://Player/player.tscn" id="2_d5p5w"]
 [ext_resource type="Material" uid="uid://0fb206pldg5n" path="res://Shaders/Materials/PaintingShaderCave.tres" id="2_o5bvo"]
-[ext_resource type="Material" uid="uid://crip3oonni8em" path="res://Shaders/Materials/Parallax.tres" id="3_o5bvo"]
+[ext_resource type="Shader" uid="uid://bs4ckdatgnqy3" path="res://Shaders/Painting.gdshader" id="3_jsdw0"]
+[ext_resource type="Texture2D" uid="uid://47he2tbx4vfw" path="res://Levels/Assets/textures/DeadBodyClothDithered-001.png" id="4_2fcjs"]
 [ext_resource type="Shader" uid="uid://c5qxnoham3l03" path="res://Shaders/Grass.gdshader" id="4_l4wva"]
 [ext_resource type="Script" uid="uid://ca5ohp274jxgb" path="res://Scripts/Classes/grass_material_applier.gd" id="4_vmtn5"]
 [ext_resource type="PackedScene" uid="uid://rm2bebvf3dh5" path="res://Enemies/ScavengerBug/Scenes/scavanger_bug.tscn" id="5_mj4oe"]
@@ -20,6 +21,262 @@ volumetric_fog_enabled = true
 volumetric_fog_density = 0.025
 volumetric_fog_albedo = Color(0.65882355, 0.64705884, 0.29411766, 1)
 volumetric_fog_emission = Color(0.21961889, 0.16478261, 0.2595194, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_g6pem"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ljr8d"]
+noise = SubResource("FastNoiseLite_g6pem")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_js3wb"]
+resource_name = "DeadBodyClothBaked.001_Painting"
+render_priority = 0
+shader = ExtResource("3_jsdw0")
+shader_parameter/albedo_color = Color(0.6632938, 0.34844083, 1.92523e-07, 1)
+shader_parameter/albedo_texture = ExtResource("4_2fcjs")
+shader_parameter/albedo_nearest = true
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_ljr8d")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = false
+shader_parameter/half_lambert = false
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 2
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.02
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.01
+shader_parameter/wiggle_scale = 1.0
+shader_parameter/wiggle_speed = Vector2(0.03, -0.02)
+shader_parameter/rim_enabled = false
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = true
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
+[sub_resource type="Shader" id="Shader_lup76"]
+code = "shader_type spatial;
+// O passo 12 substitui a luz ambiente do Environment. Remova \"ambient_light_disabled\"
+// se quiser somar o ambiente/GI do Godot também (aí baixe ambient_strength).
+render_mode ambient_light_disabled;
+
+group_uniforms Base;
+uniform vec4 albedo_color : source_color = vec4(1.0);
+uniform sampler2D albedo_texture : source_color, filter_linear_mipmap, repeat_enable, hint_default_white;
+// Extra: textura pixelizada (efeito \"nearest\"). Liga/desliga sem trocar o filtro da textura.
+uniform bool albedo_nearest = false;
+
+group_uniforms Brush; // passos 4, 5 e 6
+uniform sampler2D brush_texture : filter_linear_mipmap, repeat_enable, hint_default_white;
+uniform bool brush_triplanar = false;       // extra: ignora a UV (bom p/ modelos com UV ruim)
+uniform float brush_scale = 1.0;
+uniform vec2 brush_speed = vec2(0.02, 0.01);
+uniform float brush_fps : hint_range(0.0, 30.0) = 0.0; // extra: 0 = contínuo; >0 = \"boil\" em saltos
+uniform bool brush_nearest = false;          // extra: pincel pixelizado (sombras em \"blocos\")
+
+group_uniforms Lighting; // passos 2, 3 e 5
+uniform bool half_lambert = false;           // extra: sombra mais aberta
+uniform float brush_light_strength : hint_range(0.0, 1.0) = 0.25;
+uniform int band_count : hint_range(1, 3) = 2;
+uniform vec3 band_thresholds = vec3(0.15, 0.5, 0.8);
+uniform float band_softness : hint_range(0.0, 0.2) = 0.02;
+uniform bool shadows_affect_bands = true;    // sombras projetadas entram nas faixas
+
+group_uniforms Color; // passo 7
+uniform bool use_gradient = false;
+uniform sampler2D shade_gradient : source_color, repeat_disable;
+uniform vec4 shadow_color : source_color = vec4(0.35, 0.3, 0.45, 1.0);
+uniform vec4 lit_color : source_color = vec4(1.0, 0.97, 0.9, 1.0);
+
+group_uniforms Wiggle; // passos 9 e 10
+uniform float wiggle_strength : hint_range(0.0, 0.1) = 0.01;
+uniform float wiggle_scale = 1.0;
+uniform vec2 wiggle_speed = vec2(0.03, -0.02);
+
+group_uniforms Rim; // passo 11
+uniform bool rim_enabled = false;
+uniform vec4 rim_color : source_color = vec4(0.6, 0.75, 1.0, 1.0);
+uniform float rim_strength : hint_range(0.0, 2.0) = 0.6;
+uniform float rim_power : hint_range(0.5, 8.0) = 3.0;
+uniform float rim_threshold : hint_range(0.0, 1.0) = 0.5;
+uniform bool rim_only_in_shadow = true;
+
+group_uniforms Specular; // extra
+uniform bool specular_enabled = false;
+uniform vec4 specular_color : source_color = vec4(1.0);
+uniform float specular_size : hint_range(0.0, 1.0) = 0.2;
+uniform float specular_strength : hint_range(0.0, 2.0) = 0.5;
+
+group_uniforms Ambient; // passo 12
+uniform bool custom_ambient = true;
+uniform vec4 sky_color : source_color = vec4(0.55, 0.65, 0.85, 1.0);
+uniform vec4 ground_color : source_color = vec4(0.35, 0.28, 0.22, 1.0);
+uniform float ambient_strength : hint_range(0.0, 1.0) = 0.25;
+uniform float ambient_softness : hint_range(0.01, 1.0) = 1.0; // 1 = degradê; perto de 0 = corte duro
+
+varying vec3 v_world_pos;
+varying vec3 v_world_normal;
+
+// \"Nearest\" feito à mão: o filtro do sampler só pode ser escolhido na compilação, então
+// prendemos a UV no CENTRO do texel. Ler o centro com filtro linear devolve a cor exata daquele
+// texel = pixelizado. textureLod(0) evita que o mipmap borre os pixels de longe.
+vec4 sample_tex(sampler2D tex, vec2 uv, bool nearest) {
+	if (nearest) {
+		vec2 size = vec2(textureSize(tex, 0));
+		return textureLod(tex, (floor(uv * size) + 0.5) / size, 0.0);
+	}
+	return texture(tex, uv);
+}
+
+float anim_time() {
+	return brush_fps > 0.0 ? floor(TIME * brush_fps) / brush_fps : TIME;
+}
+
+float brush_value(vec2 uv, vec3 wpos, vec3 wnrm, vec2 offset) {
+	if (brush_triplanar) {
+		vec3 w = pow(abs(wnrm), vec3(4.0));
+		w /= (w.x + w.y + w.z);
+		vec3 p = wpos * brush_scale;
+		return sample_tex(brush_texture, p.zy + offset, brush_nearest).r * w.x
+			+ sample_tex(brush_texture, p.xz + offset, brush_nearest).r * w.y
+			+ sample_tex(brush_texture, p.xy + offset, brush_nearest).r * w.z;
+	}
+	return sample_tex(brush_texture, uv * brush_scale + offset, brush_nearest).r;
+}
+
+void vertex() {
+	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+
+void fragment() {
+	float t = anim_time();
+	// 9-10: a textura do objeto \"mexe\" com o pincel.
+	vec2 wig_uv = UV * wiggle_scale + wiggle_speed * t;
+	vec2 wig = vec2(sample_tex(brush_texture, wig_uv, brush_nearest).r,
+			sample_tex(brush_texture, wig_uv + vec2(0.37, 0.61), brush_nearest).r) - 0.5;
+	// 8: cor do objeto (o Godot multiplica a luz por ALBEDO depois).
+	vec3 base = sample_tex(albedo_texture, UV + wig * wiggle_strength, albedo_nearest).rgb * albedo_color.rgb;
+	ALBEDO = base;
+
+	// 12: ambiente céu/chão pela normal em espaço de mundo.
+	if (custom_ambient) {
+		vec3 n = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
+		float h = smoothstep(0.5 - ambient_softness * 0.5, 0.5 + ambient_softness * 0.5, n.y * 0.5 + 0.5);
+		EMISSION = base * mix(ground_color.rgb, sky_color.rgb, h) * ambient_strength;
+	}
+}
+
+void light() {
+	// 1: light() próprio = o Godot não calcula a iluminação padrão; tudo é nosso.
+	float t = anim_time();
+	vec3 light_col = LIGHT_COLOR / PI;
+
+	// 2: N·L.
+	float ndl = dot(NORMAL, LIGHT);
+	float l = half_lambert ? ndl * 0.5 + 0.5 : max(ndl, 0.0);
+	// Luzes locais sempre usam ATTENUATION (é o alcance delas).
+	if (shadows_affect_bands || !LIGHT_IS_DIRECTIONAL) {
+		l *= ATTENUATION;
+	}
+
+	// 4-6: pincel desloca a luz ANTES do corte -> bordas pintadas.
+	l += (brush_value(UV, v_world_pos, v_world_normal, brush_speed * t) - 0.5) * brush_light_strength;
+
+	// 3: faixas duras.
+	float band = smoothstep(band_thresholds.x - band_softness, band_thresholds.x + band_softness, l);
+	if (band_count >= 2) {
+		band += smoothstep(band_thresholds.y - band_softness, band_thresholds.y + band_softness, l);
+	}
+	if (band_count >= 3) {
+		band += smoothstep(band_thresholds.z - band_softness, band_thresholds.z + band_softness, l);
+	}
+	band /= float(band_count);
+
+	// 7: colorir.
+	vec3 shade = use_gradient ? texture(shade_gradient, vec2(band, 0.5)).rgb
+			: mix(shadow_color.rgb, lit_color.rgb, band);
+	if (LIGHT_IS_DIRECTIONAL) {
+		DIFFUSE_LIGHT += shade * light_col;
+	} else {
+		// Omni/spot só somam a parte iluminada (senão a borda do alcance vira um \"disco\").
+		DIFFUSE_LIGHT += shade * band * light_col;
+	}
+
+	// 11: rim light só na sombra.
+	if (rim_enabled && LIGHT_IS_DIRECTIONAL) {
+		float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), rim_power);
+		float rim = smoothstep(rim_threshold - band_softness, rim_threshold + band_softness, fres);
+		if (rim_only_in_shadow) {
+			rim *= 1.0 - band;
+		}
+		SPECULAR_LIGHT += rim_color.rgb * rim * rim_strength * light_col;
+	}
+
+	// Extra: brilho toon (só na parte iluminada).
+	if (specular_enabled) {
+		float s = dot(NORMAL, normalize(LIGHT + VIEW));
+		float edge = 1.0 - specular_size * 0.2;
+		s = smoothstep(edge - band_softness, edge + band_softness, s) * band;
+		SPECULAR_LIGHT += specular_color.rgb * s * specular_strength * light_col;
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wckhn"]
+resource_name = "DeadBodyClothBaked.001_Painting"
+render_priority = 0
+shader = SubResource("Shader_lup76")
+shader_parameter/albedo_color = Color(0.7359414, 0.92520654, 0, 1)
+shader_parameter/albedo_texture = ExtResource("4_2fcjs")
+shader_parameter/albedo_nearest = true
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_ljr8d")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = false
+shader_parameter/half_lambert = false
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 2
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.02
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.01
+shader_parameter/wiggle_scale = 1.0
+shader_parameter/wiggle_speed = Vector2(0.03, -0.02)
+shader_parameter/rim_enabled = false
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = true
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_fdd5t"]
 
@@ -94,7 +351,7 @@ shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
 shader_parameter/ambient_strength = 0.25
 shader_parameter/ambient_softness = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jsdw0"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vmtn5"]
 resource_name = "Grama_Grass"
 render_priority = 0
 shader = ExtResource("4_l4wva")
@@ -161,7 +418,7 @@ shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
 shader_parameter/ambient_strength = 0.25
 shader_parameter/ambient_softness = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2fcjs"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jsdw0"]
 resource_name = "Grama_Grass"
 render_priority = 0
 shader = ExtResource("4_l4wva")
@@ -228,7 +485,610 @@ shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
 shader_parameter/ambient_strength = 0.25
 shader_parameter/ambient_softness = 1.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2fcjs"]
+resource_name = "Grama_Grass"
+render_priority = 0
+shader = ExtResource("4_l4wva")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("5_vmtn5")
+shader_parameter/albedo_nearest = false
+shader_parameter/alpha_cut = 0.314000014915
+shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
+shader_parameter/root_color_variation = 0.15
+shader_parameter/tip_color = Color(1, 1, 1, 1)
+shader_parameter/color_gradient_power = 4.0
+shader_parameter/blade_height = 4.260169
+shader_parameter/bend_curve = 2.0
+shader_parameter/normal_up = 0.6
+shader_parameter/wind_direction = Vector2(1, 0.3)
+shader_parameter/wind_strength = 0.25
+shader_parameter/wind_speed = 1.2
+shader_parameter/wind_scale = 0.15
+shader_parameter/gust_contrast = 1.5
+shader_parameter/sway_strength = 0.04
+shader_parameter/sway_speed = 2.0
+shader_parameter/tramplers = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/trample_strength = 0.8
+shader_parameter/trample_flatten = 0.7
+shader_parameter/trample_height = 1.0
+shader_parameter/sss_enabled = true
+shader_parameter/sss_color = Color(0.75, 0.95, 0.35, 1)
+shader_parameter/sss_strength = 0.8
+shader_parameter/sss_power = 4.0
+shader_parameter/sss_distortion = 0.3
+shader_parameter/fade_start = 25.0
+shader_parameter/fade_end = 35.0
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_pikoi")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = true
+shader_parameter/half_lambert = true
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 1
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.20000000298023
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.10000000149012
+shader_parameter/wiggle_scale = 4.15
+shader_parameter/wiggle_speed = Vector2(0.71, 0.095)
+shader_parameter/rim_enabled = true
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = false
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m2314"]
+resource_name = "Grama_Grass"
+render_priority = 0
+shader = ExtResource("4_l4wva")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("5_vmtn5")
+shader_parameter/albedo_nearest = false
+shader_parameter/alpha_cut = 0.314000014915
+shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
+shader_parameter/root_color_variation = 0.15
+shader_parameter/tip_color = Color(1, 1, 1, 1)
+shader_parameter/color_gradient_power = 4.0
+shader_parameter/blade_height = 3.8645344
+shader_parameter/bend_curve = 2.0
+shader_parameter/normal_up = 0.6
+shader_parameter/wind_direction = Vector2(1, 0.3)
+shader_parameter/wind_strength = 0.25
+shader_parameter/wind_speed = 1.2
+shader_parameter/wind_scale = 0.15
+shader_parameter/gust_contrast = 1.5
+shader_parameter/sway_strength = 0.04
+shader_parameter/sway_speed = 2.0
+shader_parameter/tramplers = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/trample_strength = 0.8
+shader_parameter/trample_flatten = 0.7
+shader_parameter/trample_height = 1.0
+shader_parameter/sss_enabled = true
+shader_parameter/sss_color = Color(0.75, 0.95, 0.35, 1)
+shader_parameter/sss_strength = 0.8
+shader_parameter/sss_power = 4.0
+shader_parameter/sss_distortion = 0.3
+shader_parameter/fade_start = 25.0
+shader_parameter/fade_end = 35.0
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_pikoi")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = true
+shader_parameter/half_lambert = true
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 1
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.20000000298023
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.10000000149012
+shader_parameter/wiggle_scale = 4.15
+shader_parameter/wiggle_speed = Vector2(0.71, 0.095)
+shader_parameter/rim_enabled = true
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = false
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jee2e"]
+resource_name = "Grama_Grass"
+render_priority = 0
+shader = ExtResource("4_l4wva")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("5_vmtn5")
+shader_parameter/albedo_nearest = false
+shader_parameter/alpha_cut = 0.314000014915
+shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
+shader_parameter/root_color_variation = 0.15
+shader_parameter/tip_color = Color(1, 1, 1, 1)
+shader_parameter/color_gradient_power = 4.0
+shader_parameter/blade_height = 3.11151
+shader_parameter/bend_curve = 2.0
+shader_parameter/normal_up = 0.6
+shader_parameter/wind_direction = Vector2(1, 0.3)
+shader_parameter/wind_strength = 0.25
+shader_parameter/wind_speed = 1.2
+shader_parameter/wind_scale = 0.15
+shader_parameter/gust_contrast = 1.5
+shader_parameter/sway_strength = 0.04
+shader_parameter/sway_speed = 2.0
+shader_parameter/tramplers = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/trample_strength = 0.8
+shader_parameter/trample_flatten = 0.7
+shader_parameter/trample_height = 1.0
+shader_parameter/sss_enabled = true
+shader_parameter/sss_color = Color(0.75, 0.95, 0.35, 1)
+shader_parameter/sss_strength = 0.8
+shader_parameter/sss_power = 4.0
+shader_parameter/sss_distortion = 0.3
+shader_parameter/fade_start = 25.0
+shader_parameter/fade_end = 35.0
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_pikoi")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = true
+shader_parameter/half_lambert = true
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 1
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.20000000298023
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.10000000149012
+shader_parameter/wiggle_scale = 4.15
+shader_parameter/wiggle_speed = Vector2(0.71, 0.095)
+shader_parameter/rim_enabled = true
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = false
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x3tve"]
+resource_name = "Grama_Grass"
+render_priority = 0
+shader = ExtResource("4_l4wva")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("5_vmtn5")
+shader_parameter/albedo_nearest = false
+shader_parameter/alpha_cut = 0.314000014915
+shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
+shader_parameter/root_color_variation = 0.15
+shader_parameter/tip_color = Color(1, 1, 1, 1)
+shader_parameter/color_gradient_power = 4.0
+shader_parameter/blade_height = 4.260169
+shader_parameter/bend_curve = 2.0
+shader_parameter/normal_up = 0.6
+shader_parameter/wind_direction = Vector2(1, 0.3)
+shader_parameter/wind_strength = 0.25
+shader_parameter/wind_speed = 1.2
+shader_parameter/wind_scale = 0.15
+shader_parameter/gust_contrast = 1.5
+shader_parameter/sway_strength = 0.04
+shader_parameter/sway_speed = 2.0
+shader_parameter/tramplers = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/trample_strength = 0.8
+shader_parameter/trample_flatten = 0.7
+shader_parameter/trample_height = 1.0
+shader_parameter/sss_enabled = true
+shader_parameter/sss_color = Color(0.75, 0.95, 0.35, 1)
+shader_parameter/sss_strength = 0.8
+shader_parameter/sss_power = 4.0
+shader_parameter/sss_distortion = 0.3
+shader_parameter/fade_start = 25.0
+shader_parameter/fade_end = 35.0
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_pikoi")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = true
+shader_parameter/half_lambert = true
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 1
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.20000000298023
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.10000000149012
+shader_parameter/wiggle_scale = 4.15
+shader_parameter/wiggle_speed = Vector2(0.71, 0.095)
+shader_parameter/rim_enabled = true
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = false
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8qmds"]
+resource_name = "Grama_Grass"
+render_priority = 0
+shader = ExtResource("4_l4wva")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("5_vmtn5")
+shader_parameter/albedo_nearest = false
+shader_parameter/alpha_cut = 0.314000014915
+shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
+shader_parameter/root_color_variation = 0.15
+shader_parameter/tip_color = Color(1, 1, 1, 1)
+shader_parameter/color_gradient_power = 4.0
+shader_parameter/blade_height = 3.8645344
+shader_parameter/bend_curve = 2.0
+shader_parameter/normal_up = 0.6
+shader_parameter/wind_direction = Vector2(1, 0.3)
+shader_parameter/wind_strength = 0.25
+shader_parameter/wind_speed = 1.2
+shader_parameter/wind_scale = 0.15
+shader_parameter/gust_contrast = 1.5
+shader_parameter/sway_strength = 0.04
+shader_parameter/sway_speed = 2.0
+shader_parameter/tramplers = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/trample_strength = 0.8
+shader_parameter/trample_flatten = 0.7
+shader_parameter/trample_height = 1.0
+shader_parameter/sss_enabled = true
+shader_parameter/sss_color = Color(0.75, 0.95, 0.35, 1)
+shader_parameter/sss_strength = 0.8
+shader_parameter/sss_power = 4.0
+shader_parameter/sss_distortion = 0.3
+shader_parameter/fade_start = 25.0
+shader_parameter/fade_end = 35.0
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_pikoi")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = true
+shader_parameter/half_lambert = true
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 1
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.20000000298023
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.10000000149012
+shader_parameter/wiggle_scale = 4.15
+shader_parameter/wiggle_speed = Vector2(0.71, 0.095)
+shader_parameter/rim_enabled = true
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = false
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o8op0"]
+resource_name = "Grama_Grass"
+render_priority = 0
+shader = ExtResource("4_l4wva")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("5_vmtn5")
+shader_parameter/albedo_nearest = false
+shader_parameter/alpha_cut = 0.314000014915
+shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
+shader_parameter/root_color_variation = 0.15
+shader_parameter/tip_color = Color(1, 1, 1, 1)
+shader_parameter/color_gradient_power = 4.0
+shader_parameter/blade_height = 3.11151
+shader_parameter/bend_curve = 2.0
+shader_parameter/normal_up = 0.6
+shader_parameter/wind_direction = Vector2(1, 0.3)
+shader_parameter/wind_strength = 0.25
+shader_parameter/wind_speed = 1.2
+shader_parameter/wind_scale = 0.15
+shader_parameter/gust_contrast = 1.5
+shader_parameter/sway_strength = 0.04
+shader_parameter/sway_speed = 2.0
+shader_parameter/tramplers = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/trample_strength = 0.8
+shader_parameter/trample_flatten = 0.7
+shader_parameter/trample_height = 1.0
+shader_parameter/sss_enabled = true
+shader_parameter/sss_color = Color(0.75, 0.95, 0.35, 1)
+shader_parameter/sss_strength = 0.8
+shader_parameter/sss_power = 4.0
+shader_parameter/sss_distortion = 0.3
+shader_parameter/fade_start = 25.0
+shader_parameter/fade_end = 35.0
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_pikoi")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = true
+shader_parameter/half_lambert = true
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 1
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.20000000298023
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.10000000149012
+shader_parameter/wiggle_scale = 4.15
+shader_parameter/wiggle_speed = Vector2(0.71, 0.095)
+shader_parameter/rim_enabled = true
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = false
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cwbo2"]
+resource_name = "Grama_Grass"
+render_priority = 0
+shader = ExtResource("4_l4wva")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("5_vmtn5")
+shader_parameter/albedo_nearest = false
+shader_parameter/alpha_cut = 0.314000014915
+shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
+shader_parameter/root_color_variation = 0.15
+shader_parameter/tip_color = Color(1, 1, 1, 1)
+shader_parameter/color_gradient_power = 4.0
+shader_parameter/blade_height = 3.8645344
+shader_parameter/bend_curve = 2.0
+shader_parameter/normal_up = 0.6
+shader_parameter/wind_direction = Vector2(1, 0.3)
+shader_parameter/wind_strength = 0.25
+shader_parameter/wind_speed = 1.2
+shader_parameter/wind_scale = 0.15
+shader_parameter/gust_contrast = 1.5
+shader_parameter/sway_strength = 0.04
+shader_parameter/sway_speed = 2.0
+shader_parameter/tramplers = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/trample_strength = 0.8
+shader_parameter/trample_flatten = 0.7
+shader_parameter/trample_height = 1.0
+shader_parameter/sss_enabled = true
+shader_parameter/sss_color = Color(0.75, 0.95, 0.35, 1)
+shader_parameter/sss_strength = 0.8
+shader_parameter/sss_power = 4.0
+shader_parameter/sss_distortion = 0.3
+shader_parameter/fade_start = 25.0
+shader_parameter/fade_end = 35.0
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_pikoi")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = true
+shader_parameter/half_lambert = true
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 1
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.20000000298023
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.10000000149012
+shader_parameter/wiggle_scale = 4.15
+shader_parameter/wiggle_speed = Vector2(0.71, 0.095)
+shader_parameter/rim_enabled = true
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = false
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3n6qt"]
+resource_name = "Grama_Grass"
+render_priority = 0
+shader = ExtResource("4_l4wva")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("5_vmtn5")
+shader_parameter/albedo_nearest = false
+shader_parameter/alpha_cut = 0.314000014915
+shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
+shader_parameter/root_color_variation = 0.15
+shader_parameter/tip_color = Color(1, 1, 1, 1)
+shader_parameter/color_gradient_power = 4.0
+shader_parameter/blade_height = 3.8645344
+shader_parameter/bend_curve = 2.0
+shader_parameter/normal_up = 0.6
+shader_parameter/wind_direction = Vector2(1, 0.3)
+shader_parameter/wind_strength = 0.25
+shader_parameter/wind_speed = 1.2
+shader_parameter/wind_scale = 0.15
+shader_parameter/gust_contrast = 1.5
+shader_parameter/sway_strength = 0.04
+shader_parameter/sway_speed = 2.0
+shader_parameter/tramplers = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/trample_strength = 0.8
+shader_parameter/trample_flatten = 0.7
+shader_parameter/trample_height = 1.0
+shader_parameter/sss_enabled = true
+shader_parameter/sss_color = Color(0.75, 0.95, 0.35, 1)
+shader_parameter/sss_strength = 0.8
+shader_parameter/sss_power = 4.0
+shader_parameter/sss_distortion = 0.3
+shader_parameter/fade_start = 25.0
+shader_parameter/fade_end = 35.0
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_pikoi")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = true
+shader_parameter/half_lambert = true
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 1
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.20000000298023
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.10000000149012
+shader_parameter/wiggle_scale = 4.15
+shader_parameter/wiggle_speed = Vector2(0.71, 0.095)
+shader_parameter/rim_enabled = true
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = false
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3ws3a"]
+resource_name = "Grama_Grass"
+render_priority = 0
+shader = ExtResource("4_l4wva")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("5_vmtn5")
+shader_parameter/albedo_nearest = false
+shader_parameter/alpha_cut = 0.314000014915
+shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
+shader_parameter/root_color_variation = 0.15
+shader_parameter/tip_color = Color(1, 1, 1, 1)
+shader_parameter/color_gradient_power = 4.0
+shader_parameter/blade_height = 4.260169
+shader_parameter/bend_curve = 2.0
+shader_parameter/normal_up = 0.6
+shader_parameter/wind_direction = Vector2(1, 0.3)
+shader_parameter/wind_strength = 0.25
+shader_parameter/wind_speed = 1.2
+shader_parameter/wind_scale = 0.15
+shader_parameter/gust_contrast = 1.5
+shader_parameter/sway_strength = 0.04
+shader_parameter/sway_speed = 2.0
+shader_parameter/tramplers = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/trample_strength = 0.8
+shader_parameter/trample_flatten = 0.7
+shader_parameter/trample_height = 1.0
+shader_parameter/sss_enabled = true
+shader_parameter/sss_color = Color(0.75, 0.95, 0.35, 1)
+shader_parameter/sss_strength = 0.8
+shader_parameter/sss_power = 4.0
+shader_parameter/sss_distortion = 0.3
+shader_parameter/fade_start = 25.0
+shader_parameter/fade_end = 35.0
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_pikoi")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = true
+shader_parameter/half_lambert = true
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 1
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.20000000298023
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.10000000149012
+shader_parameter/wiggle_scale = 4.15
+shader_parameter/wiggle_speed = Vector2(0.71, 0.095)
+shader_parameter/rim_enabled = true
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = false
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q4o5r"]
 resource_name = "Grama_Grass"
 render_priority = 0
 shader = ExtResource("4_l4wva")
@@ -306,13 +1166,16 @@ freeze = true
 
 [node name="FirstCavern" parent="." unique_id=1145575652 instance=ExtResource("1_fxqwl")]
 
-[node name="Skeleton3D" parent="FirstCavern/rig-deadbody_001" parent_id_path=PackedInt32Array(1145575652, 1402177790) index="0" unique_id=1833818933]
+[node name="Skeleton3D" parent="FirstCavern/rig-deadbody_001" parent_id_path=PackedInt32Array(1145575652, 764611383) index="0" unique_id=296553613]
 bones/0/position = Vector3(1.0042369, -3.4272423, 6.12146)
 bones/0/rotation = Quaternion(0.45542082, 0.023993108, 0.073154576, 0.8869412)
 bones/1/position = Vector3(-3.0980577, -2.9076445, 5.2079563)
 bones/1/rotation = Quaternion(0.45401046, -0.2704485, -0.08145103, 0.8450431)
 bones/2/position = Vector3(1.099833, -5.076105, 0.6060844)
 bones/2/rotation = Quaternion(-0.25566706, 0.27964503, 0.9090954, -0.17314373)
+bones/4/position = Vector3(-0.10091687, -0.8674617, -0.32022366)
+bones/6/rotation = Quaternion(3.1795435e-06, -2.0065659e-06, -4.3026472e-07, 1)
+bones/7/position = Vector3(-0.12658136, 1.0140909, -7.4792342e-06)
 bones/8/rotation = Quaternion(-0.011238133, 0.99820435, -0.058806177, -0.001893507)
 bones/13/position = Vector3(4.739493e-05, 3.7774833e-05, -0.00010591678)
 bones/13/rotation = Quaternion(-0.48014584, -0.004336896, -0.01047287, 0.8771154)
@@ -323,6 +1186,7 @@ bones/19/rotation = Quaternion(1, -1.67638e-08, -2.881023e-08, -1.8626451e-08)
 bones/20/position = Vector3(-0.114182234, -5.119356, -0.147074)
 bones/20/rotation = Quaternion(0.026814247, 0.7193869, 0.6936104, -0.025847517)
 bones/23/position = Vector3(-0.4641684, 0.06968115, -5.1992356e-07)
+bones/24/rotation = Quaternion(5.0044864e-06, 1.9994309e-06, 4.6439624e-07, 1)
 bones/25/rotation = Quaternion(-5.723298e-06, 0.8473556, -0.5310259, -8.345885e-06)
 bones/28/rotation = Quaternion(0.015438011, -2.3482835e-08, 0.99988085, -2.9623134e-08)
 bones/31/position = Vector3(0.07302744, 0.232274, 0.12695327)
@@ -330,6 +1194,7 @@ bones/31/rotation = Quaternion(-0.8042555, 0.006645791, 0.20002587, 0.55957013)
 bones/33/rotation = Quaternion(-0.008304157, 0.8173065, 0.24459785, -0.52164465)
 bones/34/position = Vector3(-0.034697212, 0.11363455, 0.050499376)
 bones/34/rotation = Quaternion(-0.18478127, -0.43342483, -0.026997782, 0.88162917)
+bones/36/rotation = Quaternion(-0.70710444, 1.5821693e-09, 0.7071091, 1.044262e-09)
 bones/38/position = Vector3(0.92232955, -3.4786396, 3.6908152)
 bones/38/rotation = Quaternion(0.83404225, 0.20346591, 0.28430098, -0.4267881)
 bones/39/position = Vector3(-1.540699, -3.4358523, 3.7401848)
@@ -338,6 +1203,7 @@ bones/40/position = Vector3(0.84971, -2.693819, 0.6029806)
 bones/40/rotation = Quaternion(0.100326076, 0.55311537, 0.52912414, 0.63563025)
 bones/41/position = Vector3(-0.11220357, -3.2270813, -2.153485)
 bones/41/rotation = Quaternion(-0.013368489, -0.6801677, 0.012407801, 0.73282963)
+bones/42/position = Vector3(0, 0, 0)
 bones/43/rotation = Quaternion(0.5599899, -0.020628324, 0.8092477, -0.1763633)
 bones/45/rotation = Quaternion(-0.0095748305, -0.009554947, 0.99967504, -0.021607537)
 bones/48/position = Vector3(-0.3004849, 4.844448, -2.6731856)
@@ -468,33 +1334,63 @@ bones/308/rotation = Quaternion(0.051079907, 0.973252, -0.16738807, -0.14883822)
 bones/320/rotation = Quaternion(0.99007386, -0.10764126, -0.031589877, -0.08467197)
 bones/337/rotation = Quaternion(0.69158024, -0.014394767, 0.72156733, -0.029157583)
 
-[node name="SM_CavernMesh" parent="FirstCavern" index="1" unique_id=1480575230]
+[node name="DeadBodyPants" parent="FirstCavern/rig-deadbody_001/Skeleton3D" index="3" unique_id=2013739994]
+surface_material_override/0 = SubResource("ShaderMaterial_js3wb")
+
+[node name="DeadBodyShirt" parent="FirstCavern/rig-deadbody_001/Skeleton3D" index="4" unique_id=103141075]
+surface_material_override/0 = SubResource("ShaderMaterial_wckhn")
+
+[node name="SM_CavernMesh" parent="FirstCavern" index="11" unique_id=1351900882]
 surface_material_override/0 = ExtResource("2_o5bvo")
 
-[node name="SM_Tubo_001" parent="FirstCavern" index="5" unique_id=2022956779]
-surface_material_override/1 = ExtResource("3_o5bvo")
-
-[node name="AnimationPlayer" parent="FirstCavern" index="6" unique_id=590308433]
+[node name="AnimationPlayer" parent="FirstCavern" index="16" unique_id=1936430042]
 autoplay = &"Dead"
 
-[node name="Grass" parent="FirstCavern" index="7" unique_id=79158174]
+[node name="Grass" parent="FirstCavern" index="17" unique_id=1313501907]
 script = ExtResource("4_vmtn5")
 material = SubResource("ShaderMaterial_5haop")
 
-[node name="Grass_Yellow_-1_0" parent="FirstCavern/Grass" index="0" unique_id=126309230]
+[node name="Grass_Yellow_-1_0" parent="FirstCavern/Grass" index="0" unique_id=1885306791]
+material_override = SubResource("ShaderMaterial_vmtn5")
+
+[node name="Grass_Yellow_0_0" parent="FirstCavern/Grass" index="1" unique_id=73408631]
 material_override = SubResource("ShaderMaterial_jsdw0")
 
-[node name="Grass_Yellow_0_0" parent="FirstCavern/Grass" index="1" unique_id=733622159]
+[node name="Grass_Yellow_-1_0_2" parent="FirstCavern/Grass" index="2" unique_id=672800448]
 material_override = SubResource("ShaderMaterial_2fcjs")
 
-[node name="Grass_Yellow_-1_0_2" parent="FirstCavern/Grass" index="2" unique_id=158468653]
+[node name="Grass_Yellow_-1_0_3" parent="FirstCavern/Grass" index="3" unique_id=1513823439]
 material_override = SubResource("ShaderMaterial_m2314")
+
+[node name="Grass_Yellow_0_0_2" parent="FirstCavern/Grass" index="4" unique_id=1174256534]
+material_override = SubResource("ShaderMaterial_jee2e")
+
+[node name="Grass_Yellow_-1_0_4" parent="FirstCavern/Grass" index="5" unique_id=1779574261]
+material_override = SubResource("ShaderMaterial_x3tve")
+
+[node name="Grass_Yellow_-1_0_5" parent="FirstCavern/Grass" index="6" unique_id=2024487476]
+material_override = SubResource("ShaderMaterial_8qmds")
+
+[node name="Grass_Yellow_-1_0_6" parent="FirstCavern/Grass" index="7" unique_id=560426138]
+material_override = SubResource("ShaderMaterial_o8op0")
+
+[node name="Grass_Yellow_-1_0_7" parent="FirstCavern/Grass" index="8" unique_id=542119885]
+material_override = SubResource("ShaderMaterial_cwbo2")
+
+[node name="Grass_Yellow_-1_0_8" parent="FirstCavern/Grass" index="9" unique_id=1125310523]
+material_override = SubResource("ShaderMaterial_3n6qt")
+
+[node name="Grass_Yellow_-1_0_9" parent="FirstCavern/Grass" index="10" unique_id=53261240]
+material_override = SubResource("ShaderMaterial_3ws3a")
+
+[node name="Grass_Yellow_-1_0_10" parent="FirstCavern/Grass" index="11" unique_id=1441865186]
+material_override = SubResource("ShaderMaterial_q4o5r")
 
 [node name="Player" parent="." unique_id=1380664325 instance=ExtResource("2_d5p5w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4390154, -8.38377, -4.778664)
 
 [node name="ScavangerBug" parent="." unique_id=1216769599 instance=ExtResource("5_mj4oe")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8254788, -5.9706364, 6.924796)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8254788, -3.761627, -34.518673)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1268754708]
 transform = Transform3D(1, 0, 0, 0, 0.01827699, 0.999833, 0, -0.99983305, 0.018276988, -2.9080164, 2.732782, 3.5309448)

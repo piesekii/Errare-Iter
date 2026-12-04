@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dg3o0av0pbn17"]
 
-[ext_resource type="PackedScene" uid="uid://cedrpr0hu3uum" path="res://Player/Hand/GLB/RightHand.glb" id="1_8sw83"]
+[ext_resource type="PackedScene" uid="uid://cedrpr0hu3uum" path="res://Player/Hand/RightHand/GLB/RightHand.glb" id="1_8sw83"]
 [ext_resource type="Script" uid="uid://ccjnhq6277u5w" path="res://Scripts/Tools/clip_fix.gd" id="1_256el"]
 [ext_resource type="Shader" uid="uid://bs4ckdatgnqy3" path="res://Shaders/Painting.gdshader" id="3_khlg2"]
 [ext_resource type="Texture2D" uid="uid://bnyl027gs0hy8" path="res://Textures/T_RightHandV2-Dithered.png" id="4_upoal"]

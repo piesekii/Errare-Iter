@@ -8,7 +8,7 @@
 [ext_resource type="Shader" uid="uid://3ethjbf2a827" path="res://Shaders/VHS.gdshader" id="4_k53q1"]
 [ext_resource type="Script" uid="uid://dqw35qdrm6sfu" path="res://Scripts/Classes/weapon_switcher.gd" id="4_x3vf3"]
 [ext_resource type="Shader" uid="uid://dw13d647c8seb" path="res://Shaders/PlayerDamage.gdshader" id="5_k53q1"]
-[ext_resource type="PackedScene" uid="uid://dg3o0av0pbn17" path="res://Player/Hand/right_hand_scene.tscn" id="6_fhl08"]
+[ext_resource type="PackedScene" uid="uid://dg3o0av0pbn17" path="res://Player/Hand/RightHand/right_hand_scene.tscn" id="6_fhl08"]
 [ext_resource type="Script" uid="uid://ctrjcywixc7wy" path="res://Scripts/Inventory/Logic/player_inventory.gd" id="11_b1ygp"]
 [ext_resource type="Script" uid="uid://bl5g4ekunbf27" path="res://Scripts/Inventory/Stats/stats_component.gd" id="12_o28un"]
 [ext_resource type="Script" uid="uid://qq6cu4a07ams" path="res://Scripts/Inventory/UI/inventory_ui.gd" id="13_n471f"]

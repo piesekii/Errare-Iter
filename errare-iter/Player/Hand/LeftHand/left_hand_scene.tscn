@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://b5v141g5xoc1g"]
+
+[ext_resource type="PackedScene" uid="uid://dd4bbg0bqy6hl" path="res://Player/Hand/LeftHand/GLB/LeftHand.glb" id="1_02qyr"]
+[ext_resource type="Script" uid="uid://ccjnhq6277u5w" path="res://Scripts/Tools/clip_fix.gd" id="1_4fte6"]
+[ext_resource type="Shader" uid="uid://bs4ckdatgnqy3" path="res://Shaders/Painting.gdshader" id="2_4fte6"]
+[ext_resource type="Texture2D" uid="uid://b78fjm6bf7870" path="res://Textures/T_RightHandV3-Dithered.png" id="3_fsbgt"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_v15fa"]
+noise_type = 2
+frequency = 0.0212
+fractal_weighted_strength = 0.76
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_aygin"]
+noise = SubResource("FastNoiseLite_v15fa")
+seamless = true
+seamless_blend_skirt = 1.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_817m8"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fcwrw"]
+noise = SubResource("FastNoiseLite_817m8")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lempk"]
+render_priority = 0
+shader = ExtResource("2_4fte6")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("3_fsbgt")
+shader_parameter/albedo_nearest = true
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_aygin")
+shader_parameter/brush_triplanar = true
+shader_parameter/brush_scale = 4.59
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = false
+shader_parameter/half_lambert = false
+shader_parameter/brush_light_strength = 0.858000040755
+shader_parameter/band_count = 2
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.02
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = true
+shader_parameter/shade_gradient = SubResource("NoiseTexture2D_fcwrw")
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.01
+shader_parameter/wiggle_scale = 1.0
+shader_parameter/wiggle_speed = Vector2(0.03, -0.02)
+shader_parameter/rim_enabled = false
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = true
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
+[node name="LeftHand" type="Node3D" unique_id=754542954]
+script = ExtResource("1_4fte6")
+
+[node name="LeftHand" parent="." unique_id=202623148 instance=ExtResource("1_02qyr")]
+transform = Transform3D(0.18, 0, 0, 0, 0.18, 0, 0, 0, 0.18, 0, 0, 0)
+
+[node name="MaoDireitaMesh_001" parent="LeftHand/MaoDireita_001/Skeleton3D" parent_id_path=PackedInt32Array(202623148, 783983909) index="0" unique_id=1362721827]
+surface_material_override/0 = SubResource("ShaderMaterial_lempk")
+
+[editable path="LeftHand"]

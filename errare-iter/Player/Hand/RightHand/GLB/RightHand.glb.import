@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cedrpr0hu3uum"
-path="res://.godot/imported/RightHand.glb-5a35d9e6775de61cf14a51cbb3ec2b10.scn"
+path="res://.godot/imported/RightHand.glb-33b084b83e1a4359a7de62aafbb81e3f.scn"
 
 [deps]
 
-source_file="res://Player/Hand/GLB/RightHand.glb"
-dest_files=["res://.godot/imported/RightHand.glb-5a35d9e6775de61cf14a51cbb3ec2b10.scn"]
+source_file="res://Player/Hand/RightHand/GLB/RightHand.glb"
+dest_files=["res://.godot/imported/RightHand.glb-33b084b83e1a4359a7de62aafbb81e3f.scn"]
 
 [params]
 
