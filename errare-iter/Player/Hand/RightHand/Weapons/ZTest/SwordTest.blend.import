@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cywjseur418u7"
-path="res://.godot/imported/SwordTest.blend-46b724e71d5ca60b89d60d6ec094460e.scn"
+path="res://.godot/imported/SwordTest.blend-e7fd675c75a2d8127f0c016fec5e6048.scn"
 
 [deps]
 
-source_file="res://Player/Weapons/ZTest/SwordTest.blend"
-dest_files=["res://.godot/imported/SwordTest.blend-46b724e71d5ca60b89d60d6ec094460e.scn"]
+source_file="res://Player/Hand/RightHand/Weapons/ZTest/SwordTest.blend"
+dest_files=["res://.godot/imported/SwordTest.blend-e7fd675c75a2d8127f0c016fec5e6048.scn"]
 
 [params]
 

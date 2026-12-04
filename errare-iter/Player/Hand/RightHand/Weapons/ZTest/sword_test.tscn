@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bswrbujfl02rf"]
 
 [ext_resource type="Script" uid="uid://ccjnhq6277u5w" path="res://Scripts/Tools/clip_fix.gd" id="1_3n7jj"]
-[ext_resource type="PackedScene" uid="uid://cywjseur418u7" path="res://Player/Weapons/ZTest/SwordTest.blend" id="1_5rlen"]
+[ext_resource type="PackedScene" uid="uid://cywjseur418u7" path="res://Player/Hand/RightHand/Weapons/ZTest/SwordTest.blend" id="1_5rlen"]
 [ext_resource type="Texture2D" uid="uid://dvo3g8drlu3un" path="res://Textures/T_RustMetal_01.png" id="2_3n7jj"]
 [ext_resource type="Script" uid="uid://cchau30b787gs" path="res://Scripts/Classes/weapon_hitpoint.gd" id="5_3n7jj"]
 [ext_resource type="Script" uid="uid://bcl0k8h1yv7u6" path="res://Scripts/Classes/weapon_grip.gd" id="5_pbv76"]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cb4shxoom2ysx"]
 
-[ext_resource type="PackedScene" uid="uid://b3qbgo1t2h6lp" path="res://Player/Weapons/RustedMace/rusted_mace.glb" id="1_2c7ul"]
+[ext_resource type="PackedScene" uid="uid://b3qbgo1t2h6lp" path="res://Player/Hand/RightHand/Weapons/RustedMace/rusted_mace.glb" id="1_2c7ul"]
 [ext_resource type="Texture2D" uid="uid://dxerxos1p5ah2" path="res://Textures/T_RustedMaceBaked-Dithared004.png" id="2_ular2"]
 [ext_resource type="Script" uid="uid://bcl0k8h1yv7u6" path="res://Scripts/Classes/weapon_grip.gd" id="3_wxjky"]
 [ext_resource type="Script" uid="uid://cchau30b787gs" path="res://Scripts/Classes/weapon_hitpoint.gd" id="4_56v1p"]

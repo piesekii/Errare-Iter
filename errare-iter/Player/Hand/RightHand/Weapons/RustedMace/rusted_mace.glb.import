@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b3qbgo1t2h6lp"
-path="res://.godot/imported/rusted_mace.glb-78bf45bd286074104a798ed87143d52d.scn"
+path="res://.godot/imported/rusted_mace.glb-ebed1563d0ab78a295ae773eef61cb29.scn"
 
 [deps]
 
-source_file="res://Player/Weapons/RustedMace/rusted_mace.glb"
-dest_files=["res://.godot/imported/rusted_mace.glb-78bf45bd286074104a798ed87143d52d.scn"]
+source_file="res://Player/Hand/RightHand/Weapons/RustedMace/rusted_mace.glb"
+dest_files=["res://.godot/imported/rusted_mace.glb-ebed1563d0ab78a295ae773eef61cb29.scn"]
 
 [params]
 

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://crorlgt3a2nr6"]
+
+[ext_resource type="Script" uid="uid://bbe766jy8yavj" path="res://Scripts/Data/attack_data.gd" id="1_n4a4d"]
+[ext_resource type="PackedScene" uid="uid://bdocbgbtuu8of" path="res://Player/Hand/LeftHand/Equipament/HandCandle/hand_candle.tscn" id="2_yr45r"]
+[ext_resource type="Script" uid="uid://ctyly02cesqfa" path="res://Scripts/Data/weapon_data.gd" id="3_6jvbu"]
+
+[resource]
+script = ExtResource("3_6jvbu")
+id = &"HandCandle"
+scene = ExtResource("2_yr45r")
+weapon_type = "LeftHand"
+idle_animation = &"LH_HoldingCandle_Idle"
+grip_position = Vector3(0.095, -0.03, -0.185)
+grip_rotation_deg = Vector3(84.505, 0, 0)
+grip_scale = 0.34
+metadata/_custom_type_script = "uid://ctyly02cesqfa"

@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://lrnqed57q24b" path="res://Levels/Gym/Gym.blend" id="6_8lrei"]
 [ext_resource type="PackedScene" uid="uid://rm2bebvf3dh5" path="res://Enemies/ScavengerBug/Scenes/scavanger_bug.tscn" id="7_5qw6x"]
 [ext_resource type="PackedScene" uid="uid://mx7tgknua6im" path="res://Enemies/Dummy/Scenes/EnemyAggressive.tscn" id="7_jk8py"]
-[ext_resource type="PackedScene" uid="uid://ylaltplkb27" path="res://Player/Weapons/RustedMace/pickable_rusted_mace.tscn" id="8_jk8py"]
+[ext_resource type="PackedScene" uid="uid://ylaltplkb27" path="res://Player/Hand/RightHand/Weapons/RustedMace/pickable_rusted_mace.tscn" id="8_jk8py"]
 [ext_resource type="Script" uid="uid://b4cjsfopskgkl" path="res://Enemies/Dummy/dummy_enemy.gd" id="dummy_enemy"]
 [ext_resource type="Script" uid="uid://dda82qjibrxv8" path="res://Scripts/Components/HealthComponent.gd" id="hc_health"]
 

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c43jpj3n68g87"
-path="res://.godot/imported/Sword_Teste.glb-2a65629fcd0652b6cec474ca5aec89d5.scn"
+uid="uid://cb45by1veno1o"
+path="res://.godot/imported/HandCandle.glb-31cfadbe0b814b0717c45a562430b5c0.scn"
 
 [deps]
 
-source_file="res://Player/Weapons/ZTest/Sword_Teste.glb"
-dest_files=["res://.godot/imported/Sword_Teste.glb-2a65629fcd0652b6cec474ca5aec89d5.scn"]
+source_file="res://Player/Hand/LeftHand/Equipament/HandCandle/GLB/HandCandle.glb"
+dest_files=["res://.godot/imported/HandCandle.glb-31cfadbe0b814b0717c45a562430b5c0.scn"]
 
 [params]
 

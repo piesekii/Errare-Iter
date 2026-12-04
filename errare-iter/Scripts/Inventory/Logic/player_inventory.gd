@@ -46,6 +46,8 @@ const DEFAULT_ACTIONS := {
 @export var health: HealthComponent
 @export var stamina: StaminaComponent
 @export var stats: StatsComponent
+## Mão esquerda (vazio = procura nos irmãos; sem ela o slot esquerdo só guarda o item).
+@export var offhand: OffHandController
 
 var grid: InventoryGrid
 var equipment: Equipment
@@ -72,6 +74,8 @@ func _ready() -> void:
 	if melee != null:
 		_unarmed = melee.weapon
 		melee.hit_landed.connect(_on_hit_landed)
+	if offhand != null and offhand.melee != null:
+		offhand.melee.hit_landed.connect(_on_hit_landed)   # roubo de vida etc. também na esquerda
 	if health != null:
 		health.damaged.connect(_on_damaged)
 	_setup_stats()
@@ -324,13 +328,19 @@ func store_carried_item() -> bool:
 
 
 ## Guarda / saca a arma da mão direita.
+## 1º aperto guarda a direita; 2º (direita guardada) abaixa a esquerda; 3º saca as duas.
 func toggle_holster() -> void:
 	if melee == null:
 		return
-	if melee.is_holstered():
-		_sync_weapon()
-	else:
+	var left_up := offhand != null and offhand.has_item() and not offhand.is_lowered()
+	if not melee.is_holstered():
 		melee.holster()
+	elif left_up:
+		offhand.lower()
+	else:
+		_sync_weapon()
+		if offhand != null:
+			offhand.raise_hand()
 
 
 ## Bônus temporário (poções). Some sozinho depois de `seconds` (o tempo pausa junto com o jogo).
@@ -449,6 +459,8 @@ func _apply_stats() -> void:
 		player.speed_multiplier = stats.get_value(Stat.MOVE_SPEED)
 	if melee != null:
 		melee.outgoing_damage_multiplier = stats.get_value(Stat.DAMAGE)
+	if offhand != null and offhand.melee != null:
+		offhand.melee.outgoing_damage_multiplier = stats.get_value(Stat.DAMAGE)
 
 
 # ---------------------------------------------------------------- preparo
@@ -458,6 +470,8 @@ func _find_components() -> void:
 	for c in parent.get_children():
 		if melee == null and c is MeleeController:
 			melee = c
+		if offhand == null and c is OffHandController:
+			offhand = c
 		elif health == null and c is HealthComponent:
 			health = c
 		elif stamina == null and c is StaminaComponent:

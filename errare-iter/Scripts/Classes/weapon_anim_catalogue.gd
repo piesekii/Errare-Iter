@@ -14,8 +14,11 @@ class_name WeaponAnimCatalog extends RefCounted
 ## Para conferir se está tudo certo, rode  weapon_anim_catalog_check.gd  (abra no editor de scripts
 ## e use  Arquivo > Executar, ou Ctrl+Shift+X).
 
-## Cena/arquivo da mão que contém o AnimationPlayer com as animações. EDITE se mudar o caminho.
-const HAND_SCENE_PATH := "res://Player/Hand/GLB/RightHand.glb"
+## Cenas/arquivos das mãos com os AnimationPlayers. EDITE se mudar o caminho.
+## As animações das duas mãos aparecem juntas nos dropdowns (as da esquerda começam com "LH_").
+const HAND_SCENE_PATH := "res://Player/Hand/RightHand/GLB/RightHand.glb"
+const LEFT_HAND_SCENE_PATH := "res://Player/Hand/LeftHand/GLB/LeftHand.glb"
+const HAND_SCENE_PATHS: Array[String] = [HAND_SCENE_PATH, LEFT_HAND_SCENE_PATH]
 
 ## Opção que mostra TODAS as animações (sem filtro).
 const ALL := "(todas)"
@@ -26,7 +29,9 @@ const ALL := "(todas)"
 const WEAPON_TYPES := {
 	"Unarmed": ["Punch", "Idle-loop", "DownHand", "Interact"],
 	"Sword": ["Sword"],
-	"Mace": ["Mace"]
+	"Mace": ["Mace"],
+	# Mão esquerda: tudo que começa com "LH_" (crie tipos mais específicos, ex.: "Torch": ["LH_Torch"]).
+	"LeftHand": ["LH"],
 }
 
 ## Só para testes: permite montar os dropdowns fora do editor.
@@ -59,9 +64,10 @@ static func belongs(anim: StringName, type: String) -> bool:
 
 ## Todas as animações da mão (ordenadas, sem "RESET").
 static func hand_animations() -> PackedStringArray:
-	var mtime := -1
-	if FileAccess.file_exists(HAND_SCENE_PATH):
-		mtime = FileAccess.get_modified_time(HAND_SCENE_PATH)
+	var mtime := 0
+	for path in HAND_SCENE_PATHS:
+		if FileAccess.file_exists(path):
+			mtime += FileAccess.get_modified_time(path)
 	if mtime != _loaded_mtime:
 		_loaded_mtime = mtime
 		_names = _read_names()
@@ -136,13 +142,22 @@ static func _short(anim: String) -> String:
 
 static func _read_names() -> PackedStringArray:
 	var out := PackedStringArray()
-	if not ResourceLoader.exists(HAND_SCENE_PATH):
-		_warn("WeaponAnimCatalog: cena da mão não encontrada em '%s' (ajuste HAND_SCENE_PATH)." % HAND_SCENE_PATH)
-		return out
-	var scene := ResourceLoader.load(HAND_SCENE_PATH, "", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
+	for path in HAND_SCENE_PATHS:
+		_read_scene(path, out)
+	if out.is_empty():
+		_warn("WeaponAnimCatalog: nenhuma animação encontrada em %s." % str(HAND_SCENE_PATHS))
+	out.sort()
+	return out
+
+
+static func _read_scene(path: String, out: PackedStringArray) -> void:
+	if not ResourceLoader.exists(path):
+		_warn("WeaponAnimCatalog: cena da mão não encontrada em '%s' (ajuste HAND_SCENE_PATHS)." % path)
+		return
+	var scene := ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
 	if scene == null:
-		_warn("WeaponAnimCatalog: '%s' não é uma cena." % HAND_SCENE_PATH)
-		return out
+		_warn("WeaponAnimCatalog: '%s' não é uma cena." % path)
+		return
 	var inst := scene.instantiate()
 	var players := inst.find_children("*", "AnimationPlayer", true, false)
 	if inst is AnimationPlayer:
@@ -153,10 +168,6 @@ static func _read_names() -> PackedStringArray:
 			if s != "RESET" and not out.has(s):
 				out.append(s)
 	inst.free()
-	if out.is_empty():
-		_warn("WeaponAnimCatalog: nenhum AnimationPlayer com animações em '%s'." % HAND_SCENE_PATH)
-	out.sort()
-	return out
 
 
 static func _warn(msg: String) -> void:

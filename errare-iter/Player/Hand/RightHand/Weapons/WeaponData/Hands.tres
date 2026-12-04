@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://lk8yjmutocnp"]
 
 [ext_resource type="Script" uid="uid://bbe766jy8yavj" path="res://Scripts/Data/attack_data.gd" id="1_4s3h7"]
-[ext_resource type="Resource" uid="uid://cucgqbj6ut7vn" path="res://Player/Hand/RightHand/Attacks/PunchJeb.tres" id="2_uv830"]
-[ext_resource type="Resource" uid="uid://cybcyqe72en1q" path="res://Player/Hand/RightHand/Attacks/PunchCross.tres" id="3_g6fc3"]
+[ext_resource type="Resource" uid="uid://cucgqbj6ut7vn" path="res://Player/Hand/RightHand/Weapons/Unarmed/Attacks/PunchJeb.tres" id="2_uv830"]
+[ext_resource type="Resource" uid="uid://cybcyqe72en1q" path="res://Player/Hand/RightHand/Weapons/Unarmed/Attacks/PunchCross.tres" id="3_g6fc3"]
 [ext_resource type="Script" uid="uid://ctyly02cesqfa" path="res://Scripts/Data/weapon_data.gd" id="4_jn1i6"]
 
 [sub_resource type="Resource" id="Resource_44ttu"]

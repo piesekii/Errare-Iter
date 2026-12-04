@@ -1,0 +1,164 @@
+class_name OffHandController
+extends Node
+## Mão esquerda ("de suporte"). Fica no Player, ao lado do MeleeController da mão direita.
+##
+## • O item vem do slot "Mão esquerda" do inventário (WeaponItemData: o WeaponData dá o modelo,
+##   o encaixe na mão, as animações LH_... e os golpes).
+## • O botão (`use_action`, padrão: botão direito do mouse) vai para a OffHandAction do item.
+##   Sem ação = golpes da arma (adaga). Tocha/vela = OffHandLightAction.
+## • `usable_while_other_busy` (EquipmentData): sem ele, uma mão não age enquanto a outra está
+##   ocupada. Vale para as duas mãos (este node configura as duas).
+## • Guardar: o botão de guardar do inventário guarda a direita e, apertando de novo, a esquerda.
+
+## Inventário (vazio = procura nos irmãos).
+@export var inventory: PlayerInventory
+## MeleeController da MÃO ESQUERDA (attack_action vazio: este node manda nele).
+@export var melee: MeleeController
+## MeleeController da mão direita (vazio = o do inventário).
+@export var right_melee: MeleeController
+## Ação do Input Map do botão da mão esquerda (criada sozinha, no botão direito do mouse).
+@export var use_action: StringName = &"offhand_use"
+
+var item: InventoryItem
+var action: OffHandAction
+## Estado da ação atual (as ações são recursos compartilhados e não guardam estado).
+var action_state: Dictionary = {}
+var _lowered := false
+var _default_action := OffHandAction.new()
+
+
+func _ready() -> void:
+	if inventory == null:
+		for c in get_parent().get_children():
+			if c is PlayerInventory:
+				inventory = c
+	if right_melee == null and inventory != null:
+		right_melee = inventory.melee
+	if melee == null or inventory == null:
+		push_warning("OffHandController: defina 'melee' (mão esquerda) e 'inventory'.")
+		set_process(false)
+		set_process_unhandled_input(false)
+		return
+	_ensure_input()
+	melee.can_act = func() -> bool: return can_use()
+	if right_melee != null:
+		right_melee.can_act = func() -> bool:
+			return not is_busy() or _flag(Equipment.SlotId.RIGHT_HAND)
+	inventory.equipment_changed.connect(_on_equipment_changed)
+	_refresh.call_deferred()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if action == null or _lowered:
+		return
+	if event.is_action_pressed(use_action):
+		action.on_press(self)
+	elif event.is_action_released(use_action):
+		action.on_release(self)
+
+
+func _process(delta: float) -> void:
+	if action != null and not _lowered:
+		action.process(self, delta)
+
+
+# ---------------------------------------------------------------- API
+
+## Mão esquerda agindo (golpe, carga, troca, tocha levantada...).
+func is_busy() -> bool:
+	return melee.is_busy() or (action != null and action.is_busy(self))
+
+
+## A mão esquerda pode começar algo agora? (regra usable_while_other_busy)
+func can_use() -> bool:
+	return right_melee == null or not right_melee.is_busy() or _flag(Equipment.SlotId.LEFT_HAND)
+
+
+func has_item() -> bool:
+	return item != null
+
+
+func is_lowered() -> bool:
+	return _lowered
+
+
+## Abaixa a mão esquerda (guarda o item sem tirá-lo do slot).
+func lower() -> void:
+	if item == null or _lowered:
+		return
+	if action != null:
+		action.on_unequip(self)
+	_lowered = true
+	melee.holster()
+
+
+## Saca de volta o item abaixado.
+func raise_hand() -> void:
+	if not _lowered:
+		return
+	_lowered = false
+	_equip_current()
+
+
+## Toca uma animação na mão esquerda (nome curto; usa a library da arma, se tiver).
+func play(anim: StringName, blend: float = 0.1) -> void:
+	if anim == &"" or melee.weapon == null:
+		return
+	var full := melee.weapon.anim_name(anim)
+	if melee.animation_player.has_animation(full):
+		melee.animation_player.play(full, blend)
+
+
+# ---------------------------------------------------------------- interno
+
+func _on_equipment_changed(slot: int) -> void:
+	if slot == Equipment.SlotId.LEFT_HAND:
+		_refresh()
+
+
+func _refresh() -> void:
+	var new_item := inventory.equipment.get_item(Equipment.SlotId.LEFT_HAND)
+	if new_item == item and action != null:
+		return
+	if action != null:
+		action.on_unequip(self)
+	item = new_item
+	_lowered = false
+	_equip_current()
+
+
+func _equip_current() -> void:
+	action = null
+	action_state = {}
+	var weapon := _weapon_of(item)
+	if weapon == null:
+		if melee.weapon == null:
+			melee.play_idle(0.0)   # mão vazia: idle da mão esquerda (unarmed_idle_animation)
+		else:
+			melee.holster()
+		return
+	var custom: OffHandAction = (item.data as EquipmentData).offhand_action if item.data is EquipmentData else null
+	action = custom if custom != null else _default_action
+	melee.equip(weapon)
+	action.on_equip(self)
+
+
+func _weapon_of(it: InventoryItem) -> WeaponData:
+	if it != null and it.data is WeaponItemData:
+		return (it.data as WeaponItemData).weapon
+	return null
+
+
+## O item do slot pode agir com a outra mão ocupada?
+func _flag(slot: int) -> bool:
+	var it := inventory.equipment.get_item(slot)
+	return it != null and it.data is EquipmentData and (it.data as EquipmentData).usable_while_other_busy
+
+
+func _ensure_input() -> void:
+	if InputMap.has_action(use_action):
+		return
+	InputMap.add_action(use_action)
+	var ev := InputEventMouseButton.new()
+	ev.button_index = MOUSE_BUTTON_RIGHT
+	InputMap.action_add_event(use_action, ev)

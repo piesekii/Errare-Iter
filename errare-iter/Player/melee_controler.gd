@@ -41,6 +41,8 @@ enum State { IDLE, ATTACKING, SWITCHING, CHARGING }
 ## false: trocar de arma no meio de um golpe espera o golpe acabar. true: cancela o golpe.
 @export var can_cancel_attack_to_switch: bool = false
 
+## Vazio = não lê o input sozinho: quem manda é outro script via press_attack()/release_attack()
+## (ex.: o OffHandController da mão esquerda).
 @export var attack_action: StringName = &"attack"
 @export var input_buffer_time: float = 0.25
 ## Segurar menos que isso (segundos) conta como toque: golpe normal, que zera a estamina.
@@ -50,6 +52,9 @@ enum State { IDLE, ATTACKING, SWITCHING, CHARGING }
 
 ## Multiplicador de dano vindo dos atributos (equipamentos/efeitos, via PlayerInventory).
 var outgoing_damage_multiplier: float = 1.0
+## Se definido, só começa um golpe quando devolver true (ex.: a outra mão está ocupada).
+## Combos já começados continuam.
+var can_act: Callable
 
 var state: State = State.IDLE
 var combo_index: int = -1
@@ -328,11 +333,37 @@ func _play_idle(blend: float = 0.1) -> void:
 		animation_player.play(idle, blend)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if attack_action == &"":
+		return
 	if event.is_action_pressed(attack_action):
-		_buffer_timer = input_buffer_time
-		_attack_held = true
+		press_attack()
 	elif event.is_action_released(attack_action):
-		_attack_held = false
+		release_attack()
+
+
+## Equivale a apertar o botão de ataque (bufferizado; segurar carrega, se a arma permitir).
+func press_attack() -> void:
+	_buffer_timer = input_buffer_time
+	_attack_held = true
+
+
+func release_attack() -> void:
+	_attack_held = false
+
+
+## Atacando, carregando ou trocando de arma.
+func is_busy() -> bool:
+	return state != State.IDLE
+
+
+## Modelo da arma montado na mão (null = mão vazia).
+func weapon_instance() -> Node3D:
+	return _weapon_instance if is_instance_valid(_weapon_instance) else null
+
+
+## Volta para a animação de idle da arma atual (ou da mão vazia).
+func play_idle(blend: float = 0.1) -> void:
+	_play_idle(blend)
 
 func _physics_process(delta: float) -> void:
 	_buffer_timer = maxf(_buffer_timer - delta, 0.0)
@@ -342,7 +373,10 @@ func _physics_process(delta: float) -> void:
 	match state:
 		State.IDLE:
 			if _buffer_timer > 0.0:
-				_attack_or_charge(0)
+				if can_act.is_valid() and not can_act.call():
+					_buffer_timer = 0.0   # a outra mão está ocupada: o clique é descartado
+				else:
+					_attack_or_charge(0)
 		State.CHARGING:
 			_update_charge(delta)
 		State.ATTACKING:

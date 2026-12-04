@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ckkut5feo18iy"]
 
 [ext_resource type="Script" uid="uid://bbe766jy8yavj" path="res://Scripts/Data/attack_data.gd" id="1_iyawo"]
-[ext_resource type="PackedScene" uid="uid://cb4shxoom2ysx" path="res://Player/Weapons/RustedMace/rusted_mace.tscn" id="2_6cb8j"]
+[ext_resource type="PackedScene" uid="uid://cb4shxoom2ysx" path="res://Player/Hand/RightHand/Weapons/RustedMace/rusted_mace.tscn" id="2_6cb8j"]
 [ext_resource type="Script" uid="uid://ctyly02cesqfa" path="res://Scripts/Data/weapon_data.gd" id="3_gk2lq"]
 
 [sub_resource type="Resource" id="Resource_iyawo"]

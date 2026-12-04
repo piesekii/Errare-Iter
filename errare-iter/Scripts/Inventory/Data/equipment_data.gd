@@ -30,6 +30,12 @@ const SLOT_LABELS := {
 @export var hand_use: HandUse = HandUse.MAIN_HAND
 ## Ocupa as duas mãos: fica na direita e bloqueia a esquerda.
 @export var two_handed: bool = false
+## Pode ser usado enquanto a OUTRA mão está agindo (atacando, carregando, levantando a tocha...).
+## Vale para as duas mãos. Desligado = uma mão por vez (estilo Dark Souls).
+@export var usable_while_other_busy: bool = false
+## O que o botão da mão esquerda faz com este item (vazio = golpes da arma, ex.: adaga).
+## Só vale na mão esquerda. Ex.: OffHandLightAction para tocha/vela.
+@export var offhand_action: OffHandAction
 
 
 func get_type_label() -> String:

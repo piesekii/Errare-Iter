@@ -1,0 +1,40 @@
+class_name OffHandAction
+extends Resource
+## O que o botão da mão esquerda faz com um item (campo `offhand_action` do EquipmentData).
+##
+## Esta classe base = os golpes da própria arma (ex.: adaga curta): repassa o botão para o
+## MeleeController da mão esquerda (toque = golpe, segurar = carregar, se a arma tiver).
+## Item sem `offhand_action` usa exatamente isto.
+##
+## Ação nova (arremesso, escudo, magia...): crie um script `extends OffHandAction` e sobrescreva
+## os ganchos. As ações são COMPARTILHADAS entre itens: guarde estado em `ctrl.action_state`
+## (um Dictionary que é limpo a cada troca de item), nunca em variáveis do recurso.
+
+
+## O item foi colocado na mão esquerda (o modelo pode ainda estar sendo sacado).
+func on_equip(_ctrl: OffHandController) -> void:
+	pass
+
+
+## O item saiu da mão (ou a mão foi guardada).
+func on_unequip(_ctrl: OffHandController) -> void:
+	pass
+
+
+func on_press(ctrl: OffHandController) -> void:
+	ctrl.melee.press_attack()
+
+
+func on_release(ctrl: OffHandController) -> void:
+	ctrl.melee.release_attack()
+
+
+## Todo frame enquanto o item está na mão.
+func process(_ctrl: OffHandController, _delta: float) -> void:
+	pass
+
+
+## Ocupado por causa desta ação (além de golpes/trocas do MeleeController, que já contam).
+## Usado pela regra "usable_while_other_busy" da outra mão.
+func is_busy(_ctrl: OffHandController) -> bool:
+	return false
