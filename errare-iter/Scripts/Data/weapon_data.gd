@@ -115,6 +115,10 @@ func _check_attack(player: AnimationPlayer, atk: AttackData, name_: String, issu
 		issues.append("%s: hit_start (%.2f) deve ser menor que hit_end (%.2f)." % [label, atk.hit_start, atk.hit_end])
 	if atk.hit_end > anim.length:
 		issues.append("%s: hit_end (%.2f) passa do fim da animação (%.2f s)." % [label, atk.hit_end, anim.length])
+	# A mistura corre em segundos reais; o hit_start é tempo da animação (encurta com speed).
+	var hit_start_real := atk.hit_start / maxf(atk.speed * attack_speed, 0.01)
+	if atk.blend_in > hit_start_real:
+		issues.append("%s: blend_in (%.2f s) maior que o tempo até o hit_start (%.2f s): o golpe acerta antes da pose chegar." % [label, atk.blend_in, hit_start_real])
 	if atk.chain_open > atk.chain_close:
 		issues.append("%s: chain_open (%.2f) maior que chain_close (%.2f)." % [label, atk.chain_open, atk.chain_close])
 	if atk.charge_time <= 0.0:

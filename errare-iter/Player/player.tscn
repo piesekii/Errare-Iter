@@ -7,14 +7,11 @@
 [ext_resource type="Resource" uid="uid://lk8yjmutocnp" path="res://Player/Weapons/WeaponData/Hands.tres" id="3_00tjw"]
 [ext_resource type="Shader" uid="uid://3ethjbf2a827" path="res://Shaders/VHS.gdshader" id="4_k53q1"]
 [ext_resource type="Script" uid="uid://dqw35qdrm6sfu" path="res://Scripts/Classes/weapon_switcher.gd" id="4_x3vf3"]
-[ext_resource type="Script" uid="uid://ctyly02cesqfa" path="res://Scripts/Data/weapon_data.gd" id="5_apopc"]
 [ext_resource type="Shader" uid="uid://dw13d647c8seb" path="res://Shaders/PlayerDamage.gdshader" id="5_k53q1"]
-[ext_resource type="Resource" uid="uid://cxf068s6r3f7t" path="res://Player/Weapons/WeaponData/Sword_Test.tres" id="6_5htga"]
 [ext_resource type="PackedScene" uid="uid://dg3o0av0pbn17" path="res://Player/Hand/right_hand_scene.tscn" id="6_fhl08"]
 [ext_resource type="Script" uid="uid://ctrjcywixc7wy" path="res://Scripts/Inventory/Logic/player_inventory.gd" id="11_b1ygp"]
 [ext_resource type="Script" uid="uid://bl5g4ekunbf27" path="res://Scripts/Inventory/Stats/stats_component.gd" id="12_o28un"]
 [ext_resource type="Script" uid="uid://qq6cu4a07ams" path="res://Scripts/Inventory/UI/inventory_ui.gd" id="13_n471f"]
-[ext_resource type="Texture2D" uid="uid://dkq2ryxbi27pn" path="res://Textures/T_RightHand.1001.png" id="13_pisgm"]
 [ext_resource type="Script" uid="uid://b40yfb3b3nprm" path="res://Scripts/Inventory/UI/equipment_slot_view.gd" id="15_8mwp6"]
 [ext_resource type="Script" uid="uid://dim378u8tm3co" path="res://Scripts/Inventory/UI/belt_slot_view.gd" id="16_qemgg"]
 [ext_resource type="Script" uid="uid://cwjflvead4hp1" path="res://Scripts/Inventory/UI/inventory_grid_view.gd" id="17_8viyr"]
@@ -35,11 +32,6 @@ height = 0.6727295
 [sub_resource type="SphereShape3D" id="SphereShape3D_fhl08"]
 radius = 0.08
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b1ygp"]
-albedo_texture = ExtResource("13_pisgm")
-z_clip_scale = 0.5
-stencil_flags = 2
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_uud5k"]
@@ -50,13 +42,13 @@ shader = ExtResource("2_gwnis")
 shader_parameter/exposure = 1.314000038665
 shader_parameter/contrast = 1.25
 shader_parameter/saturation = 0.9
-shader_parameter/enable_pixelate = true
-shader_parameter/pixel_factor = 2.00000007125
-shader_parameter/enable_posterize = true
-shader_parameter/color_levels = 20.000000855
+shader_parameter/enable_pixelate = false
+shader_parameter/pixel_factor = 0.5
+shader_parameter/enable_posterize = false
+shader_parameter/color_levels = 64.0
 shader_parameter/dither_strength = 0.0
-shader_parameter/chrom_aberration = 2.0
-shader_parameter/vignette_strength = 0.98400004674
+shader_parameter/chrom_aberration = 4.0
+shader_parameter/vignette_strength = 1.09200005187
 shader_parameter/tint_color = Vector3(1.59, 1.62, 1.635)
 shader_parameter/tint_strength = 0.0
 shader_parameter/viewport_size_override = Vector2(0, 0)
@@ -302,6 +294,7 @@ walk_speed = 4.0
 sprint_speed = 6.0
 shake_max_angle = 5.0
 mouse_sensitivity = 0.05
+metadata/trample_radius = 1.5
 
 [node name="HealthComponent" type="Node" parent="." unique_id=454087644]
 script = ExtResource("hc_health")
@@ -334,7 +327,6 @@ shake_non_reactive = 1.0
 [node name="WeaponSwitcher" type="Node" parent="." unique_id=460674223 node_paths=PackedStringArray("melee")]
 script = ExtResource("4_x3vf3")
 melee = NodePath("../MeleeControler")
-weapons = Array[ExtResource("5_apopc")]([ExtResource("3_00tjw"), ExtResource("6_5htga")])
 
 [node name="PlayerInventory" type="Node" parent="." unique_id=1926218018 node_paths=PackedStringArray("melee", "health", "stamina", "stats")]
 script = ExtResource("11_b1ygp")
@@ -676,30 +668,32 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 [node name="RightHandScene" parent="Neck/Head/SpringArm3D/HandSway/Hand" unique_id=373958562 instance=ExtResource("6_fhl08")]
 transform = Transform3D(0.00017098534, -4.4410564e-05, 0.18499991, -0.00044305253, 0.18499947, 4.4821656e-05, -0.18499939, -0.00044309397, 0.00017087805, -0.44932348, -0.5361868, -0.8103597)
 
-[node name="Skeleton3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/MaoDireita" parent_id_path=PackedInt32Array(373958562, 1000945194, 33431866) index="0" unique_id=1081674157]
+[node name="Skeleton3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/MaoDireita" parent_id_path=PackedInt32Array(373958562, 1000945194, 755084899) index="0" unique_id=1755584077]
+bones/0/position = Vector3(-0.14720964, -8.167203, -0.029753685)
 bones/0/rotation = Quaternion(-0.04820671, 0.0004899136, -0.0100394, 0.9987868)
 bones/1/rotation = Quaternion(0.08770496, -1.8008643e-05, 0.0018094218, 0.99614483)
 bones/2/rotation = Quaternion(-0.039579097, -0.00020682468, -0.005145919, 0.9992032)
+bones/3/rotation = Quaternion(-0.17949927, 0.0012915703, 0.033420786, 0.9831894)
 bones/4/rotation = Quaternion(0.10258333, -0.0066970256, 0.023888135, 0.994415)
 bones/5/rotation = Quaternion(0.010099143, 0.000533071, -0.14145598, 0.9898929)
 bones/6/rotation = Quaternion(-0.013263217, -0.0051668477, -0.17585914, 0.9843125)
 bones/7/rotation = Quaternion(0.7123904, 0.052378334, -0.032607768, 0.6990659)
 bones/8/rotation = Quaternion(-0.46664727, -0.070422165, -0.026249563, 0.8812446)
 bones/9/rotation = Quaternion(-0.08711075, -0.014205261, 0.017840257, 0.9959376)
+bones/10/rotation = Quaternion(0.28395024, -0.0012913431, 0.03003654, 0.9583676)
 bones/11/rotation = Quaternion(-0.19892848, 0.006075551, -0.005239219, 0.9799812)
 bones/12/rotation = Quaternion(-0.0153402835, -0.0014667262, -0.12020812, 0.9926291)
 bones/13/rotation = Quaternion(-0.0063039516, -0.0023590748, -0.14173268, 0.9898821)
+bones/14/rotation = Quaternion(0.04131611, -0.00020228529, 0.0316487, 0.99864477)
 bones/15/rotation = Quaternion(-0.007190398, 0.00023344709, -0.004113445, 0.99996567)
 bones/16/rotation = Quaternion(-0.030252367, -0.00023064835, -0.035944078, 0.99889576)
 bones/17/rotation = Quaternion(-0.008841347, -0.0029197421, -0.27196044, 0.9622634)
+bones/18/rotation = Quaternion(-0.3972168, 0.0024019736, 0.03012462, 0.91722715)
 bones/19/rotation = Quaternion(0.19167982, -0.0070856586, -0.0018937604, 0.9814301)
 bones/20/rotation = Quaternion(0.052464996, 0.0057475567, -0.1434405, 0.9882506)
 bones/21/rotation = Quaternion(0.03367593, 0.012835516, -0.110579096, 0.9932137)
 bones/22/position = Vector3(-0.23356366, -4.909842, -0.34498692)
 bones/23/position = Vector3(0.23321548, -0.9374813, -0.029753685)
-
-[node name="MaoDireitaMesh" parent="Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/MaoDireita/Skeleton3D" index="0" unique_id=459259853]
-surface_material_override/0 = SubResource("StandardMaterial3D_b1ygp")
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/MaoDireita/Skeleton3D" index="1" unique_id=1761036310]
 transform = Transform3D(0.9996413, 0.026780993, -3.213063e-08, -0.026780995, 0.9996412, -1.5646219e-07, 2.81143e-08, 1.6391277e-07, 0.9999999, -0.016233146, -0.9374809, -0.029752284)
@@ -733,6 +727,7 @@ mouse_filter = 1
 unique_name_in_owner = true
 
 [node name="DitheringShader" type="ColorRect" parent="UI/Shaders" unique_id=2091206994]
+visible = false
 texture_filter = 1
 material = SubResource("ShaderMaterial_k53q1")
 anchors_preset = 15
@@ -744,11 +739,13 @@ mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="BackBufferCopy" type="BackBufferCopy" parent="UI/Shaders" unique_id=610415741]
+visible = false
 position = Vector2(960, 540)
 scale = Vector2(9.6, 5.4)
 copy_mode = 2
 
 [node name="VHSShader" type="ColorRect" parent="UI/Shaders" unique_id=302415724]
+visible = false
 texture_filter = 1
 texture_repeat = 1
 material = SubResource("ShaderMaterial_vtle1")

@@ -2,35 +2,40 @@
 class_name ItemInfoPanel
 extends PanelContainer
 ## Painel de informações do item (estilo Dark Souls): atributos, efeitos e comparação com o que
-## está equipado. Clique no item alterna para a história (lore).
-## O texto vai no primeiro RichTextLabel filho (criado sozinho se não existir) — edite fonte e
-## tamanhos direto nele.
+## está equipado. Clique no item alterna para a história (lore), que mostra o modelo 3D girando.
+##
+## Nodes usados (achados em qualquer lugar dentro do painel; criados sozinhos se faltarem):
+##  • RichTextLabel  → o texto (edite fonte e tamanhos direto nele).
+##  • ItemModelPreview → modelo girando na lore (altura = custom_minimum_size.y).
 
 const GOOD := "#7fd47f"
 const BAD := "#e06b5c"
 const DIM := "#8a8378"
 const GOLD := "#e8c77a"
+## Altura padrão do modelo 3D quando ele é criado por código.
+const DEFAULT_PREVIEW_HEIGHT := 200.0
 
 var inventory: PlayerInventory
 var _label: RichTextLabel
+var _preview: ItemModelPreview
 
 
 func bind(p_inventory: PlayerInventory) -> void:
 	inventory = p_inventory
-	_label = get_text_label()
+	_label = _find(func(n: Node) -> bool: return n is RichTextLabel)
+	_preview = _find(func(n: Node) -> bool: return n is ItemModelPreview)
 	if _label == null:
 		_label = create_text_label()
 		add_child(_label)
+	if _preview == null:
+		_preview = _add_preview_above(_label)
 	_label.bbcode_enabled = true
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	show_item(null, false)
 
 
 func get_text_label() -> RichTextLabel:
-	for c in get_children():
-		if c is RichTextLabel:
-			return c
-	return null
+	return _find(func(n: Node) -> bool: return n is RichTextLabel)
 
 
 ## Label padrão (usado pelo gerador do editor e como reserva no jogo).
@@ -39,14 +44,57 @@ static func create_text_label() -> RichTextLabel:
 	l.name = "Texto"
 	l.bbcode_enabled = true
 	l.scroll_active = true
+	l.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.add_theme_font_size_override("normal_font_size", 15)
 	l.add_theme_font_size_override("bold_font_size", 18)
 	return l
 
 
+## Modelo 3D padrão (usado pelo gerador do editor e como reserva no jogo).
+static func create_model_preview() -> ItemModelPreview:
+	var p := ItemModelPreview.new()
+	p.name = "Modelo3D"
+	p.custom_minimum_size = Vector2(0.0, DEFAULT_PREVIEW_HEIGHT)
+	p.stretch = true
+	return p
+
+
+## Cenas antigas têm o texto direto no painel (PanelContainer empilha os filhos um em cima do
+## outro). Coloca texto e modelo numa VBox para o modelo ficar acima do texto.
+func _add_preview_above(label: RichTextLabel) -> ItemModelPreview:
+	var preview := create_model_preview()
+	var parent := label.get_parent()
+	if parent is VBoxContainer:
+		parent.add_child(preview)
+		parent.move_child(preview, label.get_index())
+		return preview
+	var box := VBoxContainer.new()
+	box.name = "Conteudo"
+	var index := label.get_index()
+	parent.remove_child(label)
+	box.add_child(preview)
+	box.add_child(label)
+	label.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	parent.add_child(box)
+	parent.move_child(box, index)
+	return preview
+
+
+func _find(test: Callable, from: Node = self) -> Node:
+	for c in from.get_children():
+		if test.call(c):
+			return c
+		var found := _find(test, c)
+		if found != null:
+			return found
+	return null
+
+
 func show_item(item: InventoryItem, lore_mode: bool) -> void:
 	if item == null:
+		if _preview != null:
+			_preview.clear()
 		_label.text = "[color=%s]Passe o mouse sobre um item.\n\nClique: história do item\nArrastar: mover / equipar\nR (arrastando): girar\nBotão direito: ações[/color]" % DIM
 		return
 	var d := item.data
@@ -57,6 +105,11 @@ func show_item(item: InventoryItem, lore_mode: bool) -> void:
 	if inventory.is_equipped(item):
 		t += "  [color=%s]· Equipado[/color]" % GOOD
 	t += "\n\n"
+	if _preview != null:
+		if lore_mode:
+			_preview.show_item(d)
+		else:
+			_preview.clear()
 	if lore_mode:
 		t += "[i]%s[/i]" % (d.lore if d.lore != "" else "Nada se sabe sobre este item.")
 		t += "\n\n[color=%s]Clique para ver os atributos.[/color]" % DIM

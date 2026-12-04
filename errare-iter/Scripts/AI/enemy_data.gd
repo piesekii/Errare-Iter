@@ -49,6 +49,18 @@ extends Resource
 @export var anim_death: StringName = &"Death"
 @export var anim_look_around: StringName = &""
 
+@export_group("Sons")
+## Sorteado a cada golpe que o inimigo leva (incluindo o que mata). Sai do corpo dele (som 3D),
+## junto com o impacto da arma. Não repete o último sorteado.
+@export var hurt_sounds: Array[AudioStream] = []
+@export var hurt_volume_db: float = 0.0
+## Variação aleatória de pitch (±).
+@export_range(0.0, 0.5) var hurt_pitch_variation: float = 0.1
+## Acerto num ponto CRÍTICO (HurtboxPart com is_critical). Toca JUNTO com o hurt_sounds.
+## Vazio = sem som extra.
+@export var critical_hurt_sounds: Array[AudioStream] = []
+@export var critical_volume_db: float = 0.0
+
 @export_group("Morte")
 ## Segundos que o corpo fica na cena antes de sumir (0 = some na hora).
 @export var corpse_time: float = 3.0

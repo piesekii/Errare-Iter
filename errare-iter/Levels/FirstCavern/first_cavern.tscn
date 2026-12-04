@@ -1,48 +1,489 @@
-[gd_scene format=3 uid="uid://c8noy80tq7kds"]
+[gd_scene format=4 uid="uid://c8noy80tq7kds"]
 
 [ext_resource type="PackedScene" uid="uid://cmtge80a24b0t" path="res://Levels/FirstCavern/FirstCavern.blend" id="1_fxqwl"]
 [ext_resource type="PackedScene" uid="uid://bxai0tougsw4o" path="res://Player/player.tscn" id="2_d5p5w"]
 [ext_resource type="Material" uid="uid://0fb206pldg5n" path="res://Shaders/Materials/PaintingShaderCave.tres" id="2_o5bvo"]
 [ext_resource type="Material" uid="uid://crip3oonni8em" path="res://Shaders/Materials/Parallax.tres" id="3_o5bvo"]
+[ext_resource type="Shader" uid="uid://c5qxnoham3l03" path="res://Shaders/Grass.gdshader" id="4_l4wva"]
+[ext_resource type="Script" uid="uid://ca5ohp274jxgb" path="res://Scripts/Classes/grass_material_applier.gd" id="4_vmtn5"]
 [ext_resource type="PackedScene" uid="uid://rm2bebvf3dh5" path="res://Enemies/ScavengerBug/Scenes/scavanger_bug.tscn" id="5_mj4oe"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fxqwl"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_d5p5w"]
-sky_material = SubResource("ProceduralSkyMaterial_fxqwl")
+[ext_resource type="Texture2D" uid="uid://ci25mpvv4ch8l" path="res://Levels/FirstCavern/FirstCavern_Branch_T_01.png" id="5_vmtn5"]
 
 [sub_resource type="Environment" id="Environment_o5bvo"]
-sky = SubResource("Sky_d5p5w")
-tonemap_mode = 4
+background_mode = 1
+background_color = Color(0.3779188, 0.37791887, 0.37791884, 1)
+ambient_light_source = 3
 tonemap_white = 87.85
-ssr_enabled = true
-ssao_enabled = true
-ssil_enabled = true
-sdfgi_enabled = true
 sdfgi_use_occlusion = true
-glow_enabled = true
 volumetric_fog_enabled = true
 volumetric_fog_density = 0.025
 volumetric_fog_albedo = Color(0.65882355, 0.64705884, 0.29411766, 1)
+volumetric_fog_emission = Color(0.21961889, 0.16478261, 0.2595194, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fdd5t"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_pikoi"]
+noise = SubResource("FastNoiseLite_fdd5t")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5haop"]
+resource_name = "Grama_Grass"
+render_priority = 0
+shader = ExtResource("4_l4wva")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("5_vmtn5")
+shader_parameter/albedo_nearest = false
+shader_parameter/alpha_cut = 0.314000014915
+shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
+shader_parameter/root_color_variation = 0.15
+shader_parameter/tip_color = Color(1, 1, 1, 1)
+shader_parameter/color_gradient_power = 4.0
+shader_parameter/blade_height = 7.6391125
+shader_parameter/bend_curve = 2.0
+shader_parameter/normal_up = 0.6
+shader_parameter/wind_direction = Vector2(1, 0.3)
+shader_parameter/wind_strength = 0.25
+shader_parameter/wind_speed = 1.2
+shader_parameter/wind_scale = 0.15
+shader_parameter/gust_contrast = 1.5
+shader_parameter/sway_strength = 0.04
+shader_parameter/sway_speed = 2.0
+shader_parameter/tramplers = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/trample_strength = 0.8
+shader_parameter/trample_flatten = 0.7
+shader_parameter/trample_height = 1.0
+shader_parameter/sss_enabled = true
+shader_parameter/sss_color = Color(0.75, 0.95, 0.35, 1)
+shader_parameter/sss_strength = 0.8
+shader_parameter/sss_power = 4.0
+shader_parameter/sss_distortion = 0.3
+shader_parameter/fade_start = 25.0
+shader_parameter/fade_end = 35.0
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_pikoi")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = true
+shader_parameter/half_lambert = true
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 1
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.20000000298023
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.10000000149012
+shader_parameter/wiggle_scale = 4.15
+shader_parameter/wiggle_speed = Vector2(0.71, 0.095)
+shader_parameter/rim_enabled = true
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = false
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vmtn5"]
+resource_name = "Grama_Grass"
+render_priority = 0
+shader = ExtResource("4_l4wva")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("5_vmtn5")
+shader_parameter/albedo_nearest = false
+shader_parameter/alpha_cut = 0.314000014915
+shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
+shader_parameter/root_color_variation = 0.15
+shader_parameter/tip_color = Color(1, 1, 1, 1)
+shader_parameter/color_gradient_power = 4.0
+shader_parameter/blade_height = 3.8645344
+shader_parameter/bend_curve = 2.0
+shader_parameter/normal_up = 0.6
+shader_parameter/wind_direction = Vector2(1, 0.3)
+shader_parameter/wind_strength = 0.25
+shader_parameter/wind_speed = 1.2
+shader_parameter/wind_scale = 0.15
+shader_parameter/gust_contrast = 1.5
+shader_parameter/sway_strength = 0.04
+shader_parameter/sway_speed = 2.0
+shader_parameter/tramplers = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/trample_strength = 0.8
+shader_parameter/trample_flatten = 0.7
+shader_parameter/trample_height = 1.0
+shader_parameter/sss_enabled = true
+shader_parameter/sss_color = Color(0.75, 0.95, 0.35, 1)
+shader_parameter/sss_strength = 0.8
+shader_parameter/sss_power = 4.0
+shader_parameter/sss_distortion = 0.3
+shader_parameter/fade_start = 25.0
+shader_parameter/fade_end = 35.0
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_pikoi")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = true
+shader_parameter/half_lambert = true
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 1
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.20000000298023
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.10000000149012
+shader_parameter/wiggle_scale = 4.15
+shader_parameter/wiggle_speed = Vector2(0.71, 0.095)
+shader_parameter/rim_enabled = true
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = false
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jsdw0"]
+resource_name = "Grama_Grass"
+render_priority = 0
+shader = ExtResource("4_l4wva")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("5_vmtn5")
+shader_parameter/albedo_nearest = false
+shader_parameter/alpha_cut = 0.314000014915
+shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
+shader_parameter/root_color_variation = 0.15
+shader_parameter/tip_color = Color(1, 1, 1, 1)
+shader_parameter/color_gradient_power = 4.0
+shader_parameter/blade_height = 3.11151
+shader_parameter/bend_curve = 2.0
+shader_parameter/normal_up = 0.6
+shader_parameter/wind_direction = Vector2(1, 0.3)
+shader_parameter/wind_strength = 0.25
+shader_parameter/wind_speed = 1.2
+shader_parameter/wind_scale = 0.15
+shader_parameter/gust_contrast = 1.5
+shader_parameter/sway_strength = 0.04
+shader_parameter/sway_speed = 2.0
+shader_parameter/tramplers = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/trample_strength = 0.8
+shader_parameter/trample_flatten = 0.7
+shader_parameter/trample_height = 1.0
+shader_parameter/sss_enabled = true
+shader_parameter/sss_color = Color(0.75, 0.95, 0.35, 1)
+shader_parameter/sss_strength = 0.8
+shader_parameter/sss_power = 4.0
+shader_parameter/sss_distortion = 0.3
+shader_parameter/fade_start = 25.0
+shader_parameter/fade_end = 35.0
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_pikoi")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = true
+shader_parameter/half_lambert = true
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 1
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.20000000298023
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.10000000149012
+shader_parameter/wiggle_scale = 4.15
+shader_parameter/wiggle_speed = Vector2(0.71, 0.095)
+shader_parameter/rim_enabled = true
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = false
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2fcjs"]
+resource_name = "Grama_Grass"
+render_priority = 0
+shader = ExtResource("4_l4wva")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("5_vmtn5")
+shader_parameter/albedo_nearest = false
+shader_parameter/alpha_cut = 0.314000014915
+shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
+shader_parameter/root_color_variation = 0.15
+shader_parameter/tip_color = Color(1, 1, 1, 1)
+shader_parameter/color_gradient_power = 4.0
+shader_parameter/blade_height = 4.260169
+shader_parameter/bend_curve = 2.0
+shader_parameter/normal_up = 0.6
+shader_parameter/wind_direction = Vector2(1, 0.3)
+shader_parameter/wind_strength = 0.25
+shader_parameter/wind_speed = 1.2
+shader_parameter/wind_scale = 0.15
+shader_parameter/gust_contrast = 1.5
+shader_parameter/sway_strength = 0.04
+shader_parameter/sway_speed = 2.0
+shader_parameter/tramplers = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/trample_strength = 0.8
+shader_parameter/trample_flatten = 0.7
+shader_parameter/trample_height = 1.0
+shader_parameter/sss_enabled = true
+shader_parameter/sss_color = Color(0.75, 0.95, 0.35, 1)
+shader_parameter/sss_strength = 0.8
+shader_parameter/sss_power = 4.0
+shader_parameter/sss_distortion = 0.3
+shader_parameter/fade_start = 25.0
+shader_parameter/fade_end = 35.0
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_pikoi")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = true
+shader_parameter/half_lambert = true
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 1
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.20000000298023
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.10000000149012
+shader_parameter/wiggle_scale = 4.15
+shader_parameter/wiggle_speed = Vector2(0.71, 0.095)
+shader_parameter/rim_enabled = true
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = false
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
 
 [node name="FirstCavern" type="Node3D" unique_id=1008649936]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1988901441]
 environment = SubResource("Environment_o5bvo")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=725983183]
-transform = Transform3D(-0.851839, -0.5181573, -0.076702766, -0.17189841, 0.13821313, 0.9753707, -0.49479422, 0.8440439, -0.20680574, -0.8757609, 0, 0)
-shadow_enabled = true
-
 [node name="FirstCavern" parent="." unique_id=1145575652 instance=ExtResource("1_fxqwl")]
 
-[node name="SM_CavernMesh" parent="FirstCavern" index="4" unique_id=564150184]
+[node name="Skeleton3D" parent="FirstCavern/rig-deadbody_001" parent_id_path=PackedInt32Array(1145575652, 1452725048) index="0" unique_id=1668036897]
+bones/0/position = Vector3(1.0042369, -3.4272423, 6.12146)
+bones/0/rotation = Quaternion(0.45542082, 0.023993108, 0.073154576, 0.8869412)
+bones/1/position = Vector3(-3.0980577, -2.9076445, 5.2079563)
+bones/1/rotation = Quaternion(0.45401046, -0.2704485, -0.08145103, 0.8450431)
+bones/2/position = Vector3(1.099833, -5.076105, 0.6060844)
+bones/2/rotation = Quaternion(-0.25566706, 0.27964503, 0.9090954, -0.17314373)
+bones/8/rotation = Quaternion(-0.011238133, 0.99820435, -0.058806177, -0.001893507)
+bones/13/position = Vector3(4.739493e-05, 3.7774833e-05, -0.00010591678)
+bones/13/rotation = Quaternion(-0.48014584, -0.004336896, -0.01047287, 0.8771154)
+bones/15/rotation = Quaternion(-0.049583785, 0.7045642, -0.03377958, 0.7070995)
+bones/16/position = Vector3(1.1647201e-05, -8.719319e-05, -3.3434374e-06)
+bones/16/rotation = Quaternion(-1.6484875e-05, 0.7070385, 3.0213676e-05, 0.707175)
+bones/19/rotation = Quaternion(1, -1.67638e-08, -2.881023e-08, -1.8626451e-08)
+bones/20/position = Vector3(-0.114182234, -5.119356, -0.147074)
+bones/20/rotation = Quaternion(0.026814247, 0.7193869, 0.6936104, -0.025847517)
+bones/23/position = Vector3(-0.4641684, 0.06968115, -5.1992356e-07)
+bones/25/rotation = Quaternion(-5.723298e-06, 0.8473556, -0.5310259, -8.345885e-06)
+bones/28/rotation = Quaternion(0.015438011, -2.3482835e-08, 0.99988085, -2.9623134e-08)
+bones/31/position = Vector3(0.07302744, 0.232274, 0.12695327)
+bones/31/rotation = Quaternion(-0.8042555, 0.006645791, 0.20002587, 0.55957013)
+bones/33/rotation = Quaternion(-0.008304157, 0.8173065, 0.24459785, -0.52164465)
+bones/34/position = Vector3(-0.034697212, 0.11363455, 0.050499376)
+bones/34/rotation = Quaternion(-0.18478127, -0.43342483, -0.026997782, 0.88162917)
+bones/38/position = Vector3(0.92232955, -3.4786396, 3.6908152)
+bones/38/rotation = Quaternion(0.83404225, 0.20346591, 0.28430098, -0.4267881)
+bones/39/position = Vector3(-1.540699, -3.4358523, 3.7401848)
+bones/39/rotation = Quaternion(0.839789, 0.08717781, -0.0061692167, -0.5358325)
+bones/40/position = Vector3(0.84971, -2.693819, 0.6029806)
+bones/40/rotation = Quaternion(0.100326076, 0.55311537, 0.52912414, 0.63563025)
+bones/41/position = Vector3(-0.11220357, -3.2270813, -2.153485)
+bones/41/rotation = Quaternion(-0.013368489, -0.6801677, 0.012407801, 0.73282963)
+bones/43/rotation = Quaternion(0.5599899, -0.020628324, 0.8092477, -0.1763633)
+bones/45/rotation = Quaternion(-0.0095748305, -0.009554947, 0.99967504, -0.021607537)
+bones/48/position = Vector3(-0.3004849, 4.844448, -2.6731856)
+bones/48/rotation = Quaternion(0.80291796, -0.42189264, 0.36219168, -0.21481793)
+bones/49/position = Vector3(1.7071266, 4.663201, -2.4138925)
+bones/49/rotation = Quaternion(0.8168697, 0.328065, -0.09923251, -0.46395087)
+bones/50/position = Vector3(0.61547923, 3.676595, -3.2565386)
+bones/50/rotation = Quaternion(0.08541003, 0.9472802, 0.2949889, 0.09136071)
+bones/52/position = Vector3(-0.0150529165, 0.6076217, -0.2529417)
+bones/52/rotation = Quaternion(1, -3.7252632e-09, 3.4152208e-06, -7.916254e-09)
+bones/54/rotation = Quaternion(1, 5.5880074e-09, 3.4189459e-06, -2.1420398e-08)
+bones/55/rotation = Quaternion(1, 5.5880074e-09, 3.4189459e-06, -2.1420398e-08)
+bones/66/position = Vector3(0.3571694, 1.7435758, -0.92478156)
+bones/66/rotation = Quaternion(-0.06809734, -0.71878976, 0.3344518, 0.60567814)
+bones/68/rotation = Quaternion(-0.011173137, 0.9981988, -0.058913123, 0.0018893728)
+bones/69/rotation = Quaternion(0.618765, 0.21827717, 0.71166015, -0.25104755)
+bones/70/rotation = Quaternion(0.5141685, 0.5683364, -0.4489742, -0.45939815)
+bones/73/rotation = Quaternion(-0.121742375, -0.055957366, -0.15743947, 0.97839683)
+bones/75/rotation = Quaternion(-0.32146433, -0.007177698, 0.002436489, 0.9468914)
+bones/75/scale = Vector3(0.32537234, 9.445806, 0.32537222)
+bones/76/rotation = Quaternion(-6.730699e-08, 3.3367435e-08, 0.27978155, 0.9600637)
+bones/77/rotation = Quaternion(-0.121742375, -0.055957362, -0.15743944, 0.97839683)
+bones/78/rotation = Quaternion(-2.158048e-08, 6.950053e-08, 0.2797819, 0.9600637)
+bones/79/rotation = Quaternion(-0.12174238, -0.055957332, -0.15743943, 0.9783969)
+bones/80/rotation = Quaternion(1.6579818e-08, 4.587826e-08, 0.27978182, 0.96006364)
+bones/81/rotation = Quaternion(-0.11255398, 1.6155662e-08, -0.1641324, 0.979996)
+bones/89/rotation = Quaternion(0.011238391, 0.9982044, -0.05880555, -0.0018935245)
+bones/91/position = Vector3(-0.5039655, 1.9845126, 0.18795542)
+bones/91/rotation = Quaternion(0.1949516, 0.38470486, -0.1407584, 0.8911696)
+bones/93/rotation = Quaternion(0.17301811, 0.9012336, 0.38435012, -0.10058746)
+bones/98/rotation = Quaternion(0.028081974, -0.1569845, 0.020870427, 0.9869811)
+bones/100/rotation = Quaternion(-0.38243908, 0.00625614, -0.0025896125, 0.923956)
+bones/100/scale = Vector3(0.20606941, 23.549025, 0.20606941)
+bones/101/rotation = Quaternion(3.630358e-08, -5.7317312e-08, -0.0026844668, 0.9999965)
+bones/102/rotation = Quaternion(0.028081998, -0.15698446, 0.020870375, 0.9869811)
+bones/103/rotation = Quaternion(2.352273e-09, -3.6763126e-08, -0.002684601, 0.9999965)
+bones/104/rotation = Quaternion(0.028082019, -0.15698446, 0.020870429, 0.9869811)
+bones/105/rotation = Quaternion(-1.45209675e-08, -3.680374e-08, -0.002684571, 0.9999965)
+bones/106/rotation = Quaternion(0.024455264, -1.9424146e-08, 0.02502098, 0.9993878)
+bones/107/position = Vector3(-0.00994851, 0.4473779, -0.20283923)
+bones/107/rotation = Quaternion(-0.10388046, 4.1602167e-08, 3.6042809e-09, 0.99458987)
+bones/108/rotation = Quaternion(0.12209821, -0.030451879, -0.045110997, 0.99102455)
+bones/109/rotation = Quaternion(-0.014437565, 0.7772463, 0.62877756, -0.017846601)
+bones/110/position = Vector3(5.9604645e-08, 0.57222915, 0.114014514)
+bones/110/rotation = Quaternion(-0.013716221, -0.0054261703, 0.0016044633, 0.9998899)
+bones/114/rotation = Quaternion(-0.45240483, 0.834535, -0.14985932, -0.276448)
+bones/118/rotation = Quaternion(0.029342242, 0.9897681, -0.02336276, -0.13766748)
+bones/128/rotation = Quaternion(-0.1985059, -4.5269397e-09, -2.7061435e-09, 0.98009974)
+bones/133/rotation = Quaternion(0.5630847, 0.5630847, 0.4277098, -0.4277098)
+bones/134/rotation = Quaternion(-0.22980662, 0.8331426, -0.41875648, 0.27875698)
+bones/135/rotation = Quaternion(-0.52953875, -0.46860293, 0.5295387, -0.46860301)
+bones/136/rotation = Quaternion(-0.12379351, 0.18203034, 0.9751955, -0.02310722)
+bones/136/scale = Vector3(0.2590626, 14.900159, 0.25906253)
+bones/137/rotation = Quaternion(1.235788e-08, -7.8022744e-08, -0.20432629, 0.9789029)
+bones/138/rotation = Quaternion(-0.18583372, 0.9254649, 0.006465787, 0.3300589)
+bones/141/rotation = Quaternion(0.20052145, -0.09757005, 0.013923816, 0.9747191)
+bones/144/rotation = Quaternion(-0.326234, 0.014341788, -0.010685529, 0.94511986)
+bones/146/rotation = Quaternion(0.15606001, -0.009563654, -0.0006913367, 0.98770106)
+bones/150/rotation = Quaternion(0.11067181, -0.01010614, 0.0055062133, 0.9937904)
+bones/153/rotation = Quaternion(-0.16383779, 0.008183486, -0.0023120106, 0.9864507)
+bones/155/rotation = Quaternion(0.15588534, -0.01197825, -0.0017184702, 0.98770106)
+bones/158/rotation = Quaternion(0.9900738, 0.107641175, 0.03158972, -0.08467205)
+bones/162/rotation = Quaternion(-0.0030133256, -0.045974605, 0.055293944, 0.99740654)
+bones/165/rotation = Quaternion(0.9900738, 0.107641175, 0.03158972, -0.08467205)
+bones/168/rotation = Quaternion(0.13223892, -0.022205489, 0.007082948, 0.99094385)
+bones/171/rotation = Quaternion(-0.3262239, 0.016612798, -0.0071028885, 0.94511986)
+bones/173/rotation = Quaternion(0.15549608, -0.01634496, -0.00069205905, 0.98770106)
+bones/180/rotation = Quaternion(-0.019979589, 0.036518503, 0.12766208, 0.9909438)
+bones/182/rotation = Quaternion(0.042743027, -0.0058016884, -0.22918406, 0.9724269)
+bones/185/rotation = Quaternion(-0.22980666, 0.8331426, -0.41875648, 0.27875698)
+bones/186/rotation = Quaternion(-3.3098882e-08, 9.6564904e-08, -0.20432632, 0.9789029)
+bones/188/rotation = Quaternion(0.24813241, -0.16437423, -0.19676933, 0.93418056)
+bones/189/rotation = Quaternion(-3.444672e-08, 7.313945e-08, -0.2043263, 0.9789028)
+bones/190/rotation = Quaternion(-0.17549527, 0.8615162, -0.44426286, 0.17210989)
+bones/195/rotation = Quaternion(-0.13752662, 0.8879489, -0.41080147, 0.15451668)
+bones/197/rotation = Quaternion(0.56308466, -0.56308466, -0.42770976, -0.4277098)
+bones/198/rotation = Quaternion(0.094374254, 0.674746, -0.5843223, -0.44088426)
+bones/200/rotation = Quaternion(0.13368183, -0.03667247, 0.99033326, -0.004949293)
+bones/200/scale = Vector3(0.28818804, 12.040604, 0.28818792)
+bones/201/rotation = Quaternion(2.8832216e-07, 1.9889161e-07, 0.4862735, 0.87380666)
+bones/202/rotation = Quaternion(0.101067595, 0.9531933, -0.14910944, -0.24284652)
+bones/205/rotation = Quaternion(0.20052145, 0.097570024, -0.013923901, 0.9747191)
+bones/208/rotation = Quaternion(-0.32623398, -0.014341792, 0.010685513, 0.94511986)
+bones/210/rotation = Quaternion(0.15605998, 0.00956363, 0.00069135707, 0.98770106)
+bones/214/rotation = Quaternion(0.110671826, 0.010106132, -0.0055061644, 0.9937904)
+bones/217/rotation = Quaternion(-0.16383775, -0.008183464, 0.0023119682, 0.9864507)
+bones/219/rotation = Quaternion(0.15588535, 0.011978237, 0.0017184605, 0.98770106)
+bones/222/rotation = Quaternion(0.99007374, -0.10764126, -0.03159072, -0.084671885)
+bones/226/rotation = Quaternion(-0.0030133852, 0.045975894, -0.055293977, 0.99740654)
+bones/229/rotation = Quaternion(0.99007374, -0.10764126, -0.03159072, -0.084671885)
+bones/232/rotation = Quaternion(0.1322389, 0.022205485, -0.007082964, 0.99094385)
+bones/235/rotation = Quaternion(-0.32622394, -0.016612807, 0.0071028583, 0.94511986)
+bones/237/rotation = Quaternion(0.15549608, 0.016344966, 0.000692062, 0.98770106)
+bones/244/rotation = Quaternion(-0.019979617, -0.036518537, -0.12766202, 0.99094385)
+bones/246/rotation = Quaternion(0.042743035, 0.005801664, 0.2291841, 0.9724269)
+bones/249/rotation = Quaternion(0.094374284, 0.6747461, -0.58432215, -0.44088414)
+bones/250/rotation = Quaternion(-9.298984e-09, -3.3552155e-08, 0.48627365, 0.8738067)
+bones/251/rotation = Quaternion(0.051079884, 0.97325194, -0.16738805, -0.14883822)
+bones/252/rotation = Quaternion(0.46422195, 0.3146133, 0.070554785, 0.82494754)
+bones/253/rotation = Quaternion(-1.844589e-08, -6.055634e-09, 0.48627362, 0.8738066)
+bones/254/rotation = Quaternion(-0.13891041, 0.7927401, -0.5753638, -0.1456827)
+bones/256/rotation = Quaternion(0.051079895, 0.97325194, -0.16738805, -0.14883822)
+bones/258/rotation = Quaternion(0.051079933, 0.973252, -0.16738814, -0.1488382)
+bones/259/rotation = Quaternion(-0.06952402, 0.8293385, -0.5204097, -0.1911488)
+bones/265/position = Vector3(-0.59566927, 4.532385, -3.0411603)
+bones/265/rotation = Quaternion(0.8721811, -0.2489349, 0.39844486, -0.13628364)
+bones/266/rotation = Quaternion(1.3441681e-06, 0.9353559, -2.2620532e-06, 0.35370806)
+bones/267/position = Vector3(1.958202, 4.4628315, -2.8794456)
+bones/267/rotation = Quaternion(0.8733152, -0.11055778, -0.31231782, -0.3571487)
+bones/268/rotation = Quaternion(-1.2656982e-06, 0.97463685, -2.2894428e-06, -0.22379215)
+bones/269/position = Vector3(0.70299613, 5.507648, -1.6266537)
+bones/269/rotation = Quaternion(0.04631374, 0.91833293, 0.36528802, 0.14520462)
+bones/272/position = Vector3(-0.4608757, 1.8916211, -3.6147614)
+bones/272/rotation = Quaternion(-0.6198572, 0.40606207, -0.65539974, 0.14608862)
+bones/273/rotation = Quaternion(-3.0006734e-07, -0.18429601, -9.4027524e-07, 0.9828708)
+bones/274/position = Vector3(0.5842251, 1.8161883, -3.9695585)
+bones/274/rotation = Quaternion(-0.6393967, -0.12220591, 0.71669036, 0.2501849)
+bones/275/rotation = Quaternion(4.432303e-07, -0.14102334, 1.36512e-06, 0.99000627)
+bones/276/position = Vector3(-0.14616498, 2.6708474, -3.4171216)
+bones/276/rotation = Quaternion(-0.7087113, 0.21642032, -0.6700984, -0.043114718)
+bones/277/position = Vector3(0.7586336, 2.5480113, -3.5461044)
+bones/277/rotation = Quaternion(-0.6397225, -0.12048969, 0.7173591, 0.24826051)
+bones/284/rotation = Quaternion(0.56308466, 0.5630847, 0.4277097, -0.42770976)
+bones/287/rotation = Quaternion(0.02934219, 0.9897681, -0.023362774, -0.13766748)
+bones/297/rotation = Quaternion(0.9900738, 0.107641175, 0.031589646, -0.08467203)
+bones/307/rotation = Quaternion(0.56308466, -0.5630847, -0.4277097, -0.42770976)
+bones/308/rotation = Quaternion(0.051079907, 0.973252, -0.16738807, -0.14883822)
+bones/320/rotation = Quaternion(0.99007386, -0.10764126, -0.031589877, -0.08467197)
+bones/337/rotation = Quaternion(0.69158024, -0.014394767, 0.72156733, -0.029157583)
+
+[node name="SM_CavernMesh" parent="FirstCavern" index="1" unique_id=875338064]
 surface_material_override/0 = ExtResource("2_o5bvo")
 
-[node name="SM_Tubo_001" parent="FirstCavern" index="8" unique_id=1103035335]
+[node name="SM_Tubo_001" parent="FirstCavern" index="5" unique_id=1814878267]
 surface_material_override/1 = ExtResource("3_o5bvo")
+
+[node name="AnimationPlayer" parent="FirstCavern" index="6" unique_id=1012732771]
+autoplay = &"Dead"
+
+[node name="Grass" parent="FirstCavern" index="7" unique_id=621182991]
+script = ExtResource("4_vmtn5")
+material = SubResource("ShaderMaterial_5haop")
+
+[node name="Grass_Yellow_-1_0" parent="FirstCavern/Grass" index="0" unique_id=1946485771]
+material_override = SubResource("ShaderMaterial_vmtn5")
+
+[node name="Grass_Yellow_0_0" parent="FirstCavern/Grass" index="1" unique_id=1101690398]
+material_override = SubResource("ShaderMaterial_jsdw0")
+
+[node name="Grass_Yellow_-1_0_2" parent="FirstCavern/Grass" index="2" unique_id=1213073536]
+material_override = SubResource("ShaderMaterial_2fcjs")
 
 [node name="Player" parent="." unique_id=1380664325 instance=ExtResource("2_d5p5w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4390154, -8.38377, -4.778664)
@@ -51,11 +492,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4390154, -8.38377, -4.7786
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8254788, -5.9706364, 6.924796)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1268754708]
-transform = Transform3D(1, 0, 0, 0, 0.01827699, 0.999833, 0, -0.99983305, 0.018276988, -2.9080164, -1.8584937, 3.5309448)
+transform = Transform3D(1, 0, 0, 0, 0.01827699, 0.999833, 0, -0.99983305, 0.018276988, -2.9080164, 2.732782, 3.5309448)
 light_energy = 2.223
 shadow_enabled = true
-spot_range = 13.303
+spot_range = 16.038198
 spot_attenuation = -0.57
 spot_angle = 48.53
+
+[node name="HandPlaceAssets" type="Node3D" parent="." unique_id=1296390303]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=68358266]
+light_color = Color(0.6005666, 0.5868161, 0, 1)
+light_volumetric_fog_energy = 2.655
+light_bake_mode = 1
+shadow_enabled = true
+directional_shadow_blend_splits = true
 
 [editable path="FirstCavern"]

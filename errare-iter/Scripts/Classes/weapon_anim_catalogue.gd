@@ -26,6 +26,7 @@ const ALL := "(todas)"
 const WEAPON_TYPES := {
 	"Unarmed": ["Punch", "Idle-loop", "DownHand", "Interact"],
 	"Sword": ["Sword"],
+	"Mace": ["Mace"]
 }
 
 ## Só para testes: permite montar os dropdowns fora do editor.

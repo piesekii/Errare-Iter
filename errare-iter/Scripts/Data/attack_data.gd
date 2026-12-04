@@ -13,6 +13,12 @@ class_name AttackData extends Resource
 ## Animação da mão (dropdown filtrado pelo tipo da arma; veja WeaponAnimCatalog).
 @export var animation: StringName = &""
 @export var speed: float = 1.0
+## Mistura com a animação anterior ao começar este golpe (segundos reais). Evita o "corte seco"
+## entre golpes do combo. Deixe menor que o tempo até o hit_start, senão o golpe acerta antes
+## da pose chegar (o WeaponData avisa).
+@export_range(0.0, 0.5, 0.01, "suffix:s") var blend_in: float = 0.12
+## Mistura de volta para o idle quando o combo termina neste golpe (segundos reais).
+@export_range(0.0, 1.0, 0.01, "suffix:s") var blend_out: float = 0.2
 
 @export_group("Timing (segundos da ANIMAÇÃO, não afetados por speed)")
 ## Quando a hitbox liga / desliga.
@@ -35,7 +41,7 @@ class_name AttackData extends Resource
 ## Jab reto = (0,0,-1) | gancho direito→esquerda = (-1,0,-0.3) | uppercut = (0,1,-0.5)
 @export var swing_direction: Vector3 = Vector3(0, 0, -1)
 ## 0 = usa só swing_direction, 1 = usa só o movimento real da mão.
-@export_range(0.0, 1.0) var motion_influence: float = 0.35
+@export_range(0.0, 1.0) var motion_influence: float = 1.0
 ## Multiplicador quando o golpe pega de raspão (ângulo ruim na superfície).
 @export_range(0.0, 1.0) var glancing_multiplier: float = 0.4
 @export var backstab_multiplier: float = 1.5

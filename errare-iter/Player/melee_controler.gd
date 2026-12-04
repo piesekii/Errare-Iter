@@ -379,7 +379,7 @@ func _begin_charge(index: int) -> void:
 	var atk := weapon.light_chain[index]
 	var anim := weapon.anim_name(atk.animation)
 	if animation_player.has_animation(anim):
-		animation_player.play(anim, 0.05, 0.0)
+		animation_player.play(anim, atk.blend_in, 0.0)
 		animation_player.seek(0.0, true)
 	charge_started.emit(atk)
 
@@ -438,7 +438,7 @@ func _start_attack_data(attack: AttackData, index: int, charged: bool, power: fl
 	_hit_phase = 0
 	_already_hit.clear()
 	_shape.radius = current_attack.hit_radius
-	animation_player.play(attack_anim, 0.05,
+	animation_player.play(attack_anim, current_attack.blend_in,
 			current_attack.speed * weapon.attack_speed)
 	attack_started.emit(current_attack)
 
@@ -464,6 +464,7 @@ func _on_animation_finished(anim_name: StringName) -> void:
 		_end_combo()
 
 func _end_combo() -> void:
+	var blend_out := current_attack.blend_out if current_attack != null else 0.1
 	state = State.IDLE
 	combo_index = -1
 	current_attack = null
@@ -471,7 +472,7 @@ func _end_combo() -> void:
 	_hit_phase = 0
 	var switching := _pending_weapon != null or _pending_holster  # troca pedida durante o golpe
 	if not switching:
-		_play_idle()
+		_play_idle(blend_out)
 	combo_ended.emit()
 	if switching:
 		_run_switch()

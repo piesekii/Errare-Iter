@@ -70,6 +70,7 @@ func _on_died(_hit: HitData) -> void:
 
 func _ready() -> void:
 	GlobalPlayerVariables.player = self
+	add_to_group(&"grass_trampler")   # amassa a grama (GrassField)
 	GlobalPlayerVariables.player_hand = %HandItem
 	%BodyMesh.hide()
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)

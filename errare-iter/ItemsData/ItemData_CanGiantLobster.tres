@@ -19,6 +19,5 @@ type_label = "Food"
 description = "Uma lata de comida."
 lore = "A Lagosta Gigante foi responsável por alimentar partes distantes do Reino, no qual a comida rapidamente estragava. "
 world_scene_path = "res://ItemsData/Scenes/CanGiantLobster.tscn"
-icon_zoom = 2.0
 use_effects = Array[ExtResource("2_1rra0")]([SubResource("Resource_6kgyo")])
 metadata/_custom_type_script = "uid://bw2e6f610qk3t"

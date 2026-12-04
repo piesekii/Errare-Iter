@@ -11,12 +11,16 @@ extends Node
 ## Emitido quando um ícone fica pronto (a UI redesenha).
 signal icon_ready(data: ItemData)
 
-## Resolução por célula do grid.
+## Resolução final por célula do grid.
 const PIXELS_PER_CELL := 128
-## Lado máximo da foto (itens grandes).
+## Lado máximo do ícone final (itens grandes).
 const MAX_PIXELS := 512
-## Folga em volta do modelo (1.0 = encostado na borda).
-const MARGIN := 1.12
+## A foto é tirada maior que o ícone e depois recortada (melhor qualidade).
+const SUPERSAMPLE := 2
+## Folga do enquadramento da câmera (grande de propósito: o recorte acerta o tamanho depois).
+const CAMERA_MARGIN := 1.4
+## Folga em volta do objeto no ícone final (1.0 = encostado na borda).
+const MARGIN := 1.1
 
 static var _instance: ItemIconRenderer
 static var _cache := {}   # ItemData -> Texture2D (null = item sem mesh / não deu para gerar)
@@ -71,6 +75,9 @@ static func instance() -> ItemIconRenderer:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS   # funciona com o jogo pausado (inventário aberto)
+	# A câmera "teleporta" a cada foto: com interpolação de física ela seria desenhada na posição
+	# antiga por 1 frame (foto errada). Desliga para este node e todos os filhos.
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_build_stage()
 	if not _queue.is_empty():
 		_render_queue()
@@ -141,22 +148,27 @@ func _render(data: ItemData) -> Texture2D:
 	var source := scene.instantiate()
 	for c in _pivot.get_children():
 		c.free()
-	_copy_meshes(source, Transform3D.IDENTITY, true)
+	copy_meshes(source, _pivot)
 	source.free()
 	if _pivot.get_child_count() == 0:
 		return null
 
 	_pivot.basis = Basis.from_euler(data.icon_rotation * (PI / 180.0))
-	var bounds := _view_bounds()
+	var bounds := meshes_bounds(_pivot, _pivot.transform)
 	var px := _photo_size(data.size)
+	var shot := px * SUPERSAMPLE
 	var aspect := float(px.x) / float(px.y)
 	var center := bounds.get_center()
-	_camera.size = maxf(bounds.size.y, bounds.size.x / aspect) * MARGIN / maxf(data.icon_zoom, 0.01)
+	# Enquadramento folgado; o tamanho certo vem do recorte em _crop_to_object.
+	_camera.size = maxf(bounds.size.y, bounds.size.x / aspect) * CAMERA_MARGIN
 	_camera.position = Vector3(center.x, center.y, bounds.end.z + 1.0)
 	_camera.near = 0.01
 	_camera.far = bounds.size.z + 2.0
+	_camera.reset_physics_interpolation()
+	_pivot.reset_physics_interpolation()
 
-	_viewport.size = px
+	_viewport.size = shot
+	await get_tree().process_frame   # deixa tamanho/câmera serem aplicados antes da foto
 	_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	await RenderingServer.frame_post_draw
 	var img := _viewport.get_texture().get_image()
@@ -164,11 +176,49 @@ func _render(data: ItemData) -> Texture2D:
 		c.free()
 	if img == null or img.is_empty():
 		return null   # ex.: rodando sem tela (headless)
-	return ImageTexture.create_from_image(img)
+	img = _crop_to_object(img, px, data.icon_zoom)
+	return ImageTexture.create_from_image(img) if img != null else null
 
 
-## Recria as MeshInstance3D da cena dentro do pivô, já com a transformação acumulada.
-func _copy_meshes(node: Node, xf: Transform3D, is_root: bool) -> void:
+## Recorta a foto nos pixels visíveis do objeto e encaixa no formato do item, centralizado.
+## Assim o objeto sempre preenche o ícone, não importa como a câmera enquadrou.
+func _crop_to_object(img: Image, px: Vector2i, zoom: float) -> Image:
+	img.convert(Image.FORMAT_RGBA8)
+	var used := img.get_used_rect()   # retângulo dos pixels não transparentes
+	if used.size.x <= 0 or used.size.y <= 0:
+		return null
+	var aspect := float(px.x) / float(px.y)
+	var box := Vector2(used.size)
+	if box.x / box.y > aspect:
+		box.y = box.x / aspect
+	else:
+		box.x = box.y * aspect
+	box *= MARGIN / maxf(zoom, 0.01)
+	var out_size := Vector2i(box.ceil()).max(Vector2i.ONE)
+	var out := Image.create_empty(out_size.x, out_size.y, false, Image.FORMAT_RGBA8)
+	# Centraliza o objeto. Com zoom > 1 o destino pode ficar negativo: recorta a sobra.
+	var dst := Vector2i(((Vector2(out_size) - Vector2(used.size)) * 0.5).round())
+	var src := used
+	if dst.x < 0:
+		src.position.x -= dst.x
+		src.size.x += 2 * dst.x
+		dst.x = 0
+	if dst.y < 0:
+		src.position.y -= dst.y
+		src.size.y += 2 * dst.y
+		dst.y = 0
+	out.blit_rect(img, src, dst)
+	out.resize(px.x, px.y, Image.INTERPOLATE_LANCZOS)
+	return out
+
+
+## Recria as MeshInstance3D de `source` dentro de `into` (só o visual: sem física nem scripts).
+## Usado também pelo ItemModelPreview (modelo girando na lore).
+static func copy_meshes(source: Node, into: Node3D) -> void:
+	_copy_meshes_rec(source, Transform3D.IDENTITY, true, into)
+
+
+static func _copy_meshes_rec(node: Node, xf: Transform3D, is_root: bool, into: Node3D) -> void:
 	var here := xf
 	if node is Node3D and not is_root:
 		here = xf * (node as Node3D).transform
@@ -180,18 +230,21 @@ func _copy_meshes(node: Node, xf: Transform3D, is_root: bool) -> void:
 		for i in src.get_surface_override_material_count():
 			mi.set_surface_override_material(i, src.get_surface_override_material(i))
 		mi.transform = here
-		_pivot.add_child(mi)
+		into.add_child(mi)
 	for c in node.get_children():
-		_copy_meshes(c, here, false)
+		_copy_meshes_rec(c, here, false, into)
 
 
-## Caixa que envolve todas as meshes, no espaço da câmera (que olha para -Z).
-func _view_bounds() -> AABB:
+## Caixa que envolve as meshes filhas de `holder`, vista através de `view` (a transformação
+## aplicada a elas). Para a câmera do ícone, `view` = transformação do pivô.
+static func meshes_bounds(holder: Node3D, view: Transform3D = Transform3D.IDENTITY) -> AABB:
 	var first := true
 	var box := AABB()
-	for mi: MeshInstance3D in _pivot.get_children():
-		var aabb := mi.mesh.get_aabb()
-		var to_view := _pivot.transform * mi.transform
+	for mi in holder.get_children():
+		if not mi is MeshInstance3D:
+			continue
+		var aabb: AABB = mi.mesh.get_aabb()
+		var to_view: Transform3D = view * mi.transform
 		for i in 8:
 			var p := to_view * aabb.get_endpoint(i)
 			if first:

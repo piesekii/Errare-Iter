@@ -6,6 +6,7 @@ var attacker: Node3D
 var attack: AttackData
 var collider: Node
 var hit_bone: StringName = &""          # osso da HurtboxPart atingida (vazio = alvo sem hurtboxes por osso)
+var critical: bool = false              # acertou uma HurtboxPart marcada como is_critical
 
 var damage: float = 0.0
 var knockback: Vector3 = Vector3.ZERO   # velocidade a aplicar no alvo (mundo)

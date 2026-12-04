@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://co888fgpbynpm" path="res://Scripts/AI/Tasks/enemy_check_staggered.gd" id="1_6kgyo"]
 [ext_resource type="Script" uid="uid://dynlm8g0vb37d" path="res://Scripts/AI/Tasks/enemy_idle.gd" id="2_4tlhn"]
 [ext_resource type="Script" uid="uid://cvrcuan3dch25" path="res://Scripts/AI/Tasks/enemy_check_awareness.gd" id="3_6i252"]
-[ext_resource type="BehaviorTree" uid="uid://dekb7yelb6j0k" path="res://Enemies/Data/Brains/sub_combat_aggressive.tres" id="4_i3pvf"]
+[ext_resource type="Script" uid="uid://6rx7cb8vx8t0" path="res://Scripts/AI/Tasks/enemy_check_attack.gd" id="4_4tlhn"]
+[ext_resource type="Script" uid="uid://bxo40jx58u5s8" path="res://Scripts/AI/Tasks/enemy_attack.gd" id="5_6i252"]
 [ext_resource type="BehaviorTree" uid="uid://5njv56jlwqi1" path="res://Enemies/Data/Brains/sub_search.tres" id="5_l44qu"]
+[ext_resource type="Script" uid="uid://cusvo5xcqnbrn" path="res://Scripts/AI/Tasks/enemy_move_to.gd" id="6_6i252"]
 [ext_resource type="BehaviorTree" uid="uid://dy5yjj3purfdo" path="res://Enemies/Data/Brains/sub_investigate.tres" id="6_11sbe"]
 [ext_resource type="BehaviorTree" uid="uid://coxgoxl2l8of8" path="res://Enemies/Data/Brains/sub_patrol.tres" id="7_qcpuf"]
 
@@ -27,8 +29,33 @@ script = ExtResource("3_6i252")
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_hwmxi"]
 
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_mypt0"]
+
+[sub_resource type="BTCondition" id="BTCondition_i3pvf"]
+script = ExtResource("4_4tlhn")
+
+[sub_resource type="BTAction" id="BTAction_l44qu"]
+script = ExtResource("5_6i252")
+
+[sub_resource type="BTSequence" id="BTSequence_6kgyo"]
+children = [SubResource("BTCondition_i3pvf"), SubResource("BTAction_l44qu")]
+
+[sub_resource type="BTAction" id="BTAction_i3pvf"]
+script = ExtResource("6_6i252")
+speed = 1
+
+[sub_resource type="BTSequence" id="BTSequence_qcpuf"]
+children = [SubResource("BTAction_i3pvf")]
+
+[sub_resource type="BTDynamicSelector" id="BTDynamicSelector_4tlhn"]
+children = [SubResource("BTSequence_6kgyo"), SubResource("BTSequence_qcpuf")]
+
+[sub_resource type="BehaviorTree" id="BehaviorTree_uud5k"]
+blackboard_plan = SubResource("BlackboardPlan_mypt0")
+root_task = SubResource("BTDynamicSelector_4tlhn")
+
 [sub_resource type="BTSubtree" id="BTSubtree_rfe8e"]
-subtree = ExtResource("4_i3pvf")
+subtree = SubResource("BehaviorTree_uud5k")
 blackboard_plan = SubResource("BlackboardPlan_hwmxi")
 
 [sub_resource type="BTSequence" id="BTSequence_7gxi3"]

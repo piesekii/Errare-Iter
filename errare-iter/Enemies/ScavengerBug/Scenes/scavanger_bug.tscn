@@ -4,8 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://dsq4t58kkhb3n" path="res://Enemies/ScavengerBug/GLB/ScavangerBug.glb" id="1_nnpm7"]
 [ext_resource type="Shader" uid="uid://bs4ckdatgnqy3" path="res://Shaders/Painting.gdshader" id="2_0whve"]
 [ext_resource type="Script" uid="uid://dp43gas8b7wn" path="res://Scripts/AI/enemy_attack_data.gd" id="2_8iw0c"]
+[ext_resource type="AudioStream" uid="uid://b2mkot12m05wv" path="res://Sounds/BoneSnap4.wav" id="3_4jp8f"]
+[ext_resource type="AudioStream" uid="uid://se4rp6fc80le" path="res://Sounds/InsectCall2(1).wav" id="3_fl2pf"]
 [ext_resource type="Texture2D" uid="uid://dh3ktkg75ulrw" path="res://Textures/T_ScavangeBug Color.png" id="3_t7fnc"]
 [ext_resource type="Script" uid="uid://b0f6q0soa6qgj" path="res://Scripts/AI/enemy_data.gd" id="3_uoe76"]
+[ext_resource type="AudioStream" uid="uid://c1ogfy5jt6nsu" path="res://Sounds/InsectCall2.wav" id="4_4jp8f"]
 [ext_resource type="Script" uid="uid://bdhk4bmwao6xe" path="res://Scripts/Classes/hurtbox_part.gd" id="4_t7fnc"]
 [ext_resource type="Script" uid="uid://d1jybwug0df3x" path="res://Scripts/AI/insect_leg_ik.gd" id="5_pvgsp"]
 [ext_resource type="Script" uid="uid://dp44iselawyo1" path="res://Scripts/Components/hit_receiver_component.gd" id="5_tw6mk"]
@@ -26,6 +29,9 @@ metadata/_custom_type_script = "uid://dp43gas8b7wn"
 script = ExtResource("3_uoe76")
 id = &"Scavanger_Bug"
 attacks = Array[ExtResource("2_8iw0c")]([SubResource("Resource_4tlhn")])
+hurt_sounds = Array[AudioStream]([ExtResource("3_fl2pf"), ExtResource("4_4jp8f")])
+hurt_pitch_variation = 0.265
+critical_hurt_sounds = Array[AudioStream]([ExtResource("3_4jp8f")])
 metadata/_custom_type_script = "uid://b0f6q0soa6qgj"
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6jebe"]
@@ -35,11 +41,13 @@ render_priority = 0
 shader = ExtResource("2_0whve")
 shader_parameter/albedo_color = Color(1, 1, 1, 1)
 shader_parameter/albedo_texture = ExtResource("3_t7fnc")
+shader_parameter/albedo_nearest = false
 shader_parameter/brush_texture = SubResource("NoiseTexture2D_6jebe")
 shader_parameter/brush_triplanar = true
 shader_parameter/brush_scale = 1.0
 shader_parameter/brush_speed = Vector2(0.02, 0.01)
 shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = false
 shader_parameter/half_lambert = true
 shader_parameter/brush_light_strength = 0.25
 shader_parameter/band_count = 2
@@ -242,6 +250,9 @@ monitoring = false
 script = ExtResource("4_t7fnc")
 hit_receiver = NodePath("../../../../../HitReceiver")
 bone_name = &"Bunda"
+damage_multiplier = 1.5
+bonus_stun_chance = 0.1
+is_critical = true
 metadata/_custom_type_script = "uid://bdhk4bmwao6xe"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/BA_Bunda/HB_Bunda" unique_id=1689335630]
@@ -353,7 +364,7 @@ body_offset = Transform3D(4, -4.8123377e-07, 2.2860968e-07, 0, 4.000001, -1.1920
 mass = 16.525642
 bone_name = "BasePernaAtras_L"
 joint_constraints/swing_span = 30.0
-joint_constraints/twist_span = 9.999998
+joint_constraints/twist_span = 9.999996
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -370,7 +381,7 @@ body_offset = Transform3D(4.0000005, 2.682209e-07, -1.7675166e-07, 0, 4.000001, 
 mass = 16.525642
 bone_name = "BasePernaMeio_L"
 joint_constraints/swing_span = 30.0
-joint_constraints/twist_span = 9.999998
+joint_constraints/twist_span = 9.999996
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -387,7 +398,7 @@ body_offset = Transform3D(4.000002, 1.7881393e-07, 2.5425106e-07, 2.9802322e-08,
 mass = 16.525642
 bone_name = "BasePernaFronte_L"
 joint_constraints/swing_span = 30.0
-joint_constraints/twist_span = 9.999998
+joint_constraints/twist_span = 9.999996
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -397,14 +408,14 @@ transform = Transform3D(1.0000001, -2.6077032e-07, 4.0978193e-08, 2.5331974e-07,
 shape = SubResource("CapsuleShape3D_fl2pf")
 
 [node name="PB_Cabeca" type="PhysicalBone3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" unique_id=736060996]
-transform = Transform3D(-1.7469453e-07, 8.936796e-07, 4, -4, 2.145767e-06, -1.7469502e-07, -2.145767e-06, -4, 8.936795e-07, 1.5806155e-06, 0.07606579, -4.582955)
+transform = Transform3D(-1.7434769e-07, 8.95067e-07, 4, -4, 2.145767e-06, -1.7434817e-07, -2.145767e-06, -4, 8.950669e-07, 1.5806155e-06, 0.07606579, -4.582955)
 collision_layer = 16
 joint_type = 2
-body_offset = Transform3D(4.0000005, 4.5474735e-13, -1.5073078e-10, 0, 4.000001, -6.0271077e-10, 1.5068177e-10, 6.0271077e-10, 4.0000005, 0, 0, 0)
+body_offset = Transform3D(4.0000005, 4.5474735e-13, -4.9757587e-10, 0, 4.000001, -1.990088e-09, 4.9752613e-10, 1.990088e-09, 4.0000005, 0, 0, 0)
 mass = 97.2946
 bone_name = "Cabeca"
 joint_constraints/swing_span = 30.0
-joint_constraints/twist_span = 9.999998
+joint_constraints/twist_span = 9.999996
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -414,9 +425,9 @@ transform = Transform3D(1, 0, -2.5313952e-15, 0, 1, -1.4210855e-14, 4.5740592e-1
 shape = SubResource("SphereShape3D_4jp8f")
 
 [node name="PB_Bunda" type="PhysicalBone3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" unique_id=483981919]
-transform = Transform3D(-1.746945e-07, 8.9367893e-07, 4, -4, 2.145767e-06, -1.7469499e-07, -2.145767e-06, -4, 8.936788e-07, 1.7566953e-07, 0.20867682, -0.60462)
+transform = Transform3D(-1.7434766e-07, 8.950663e-07, 4, -4, 2.145767e-06, -1.7434814e-07, -2.145767e-06, -4, 8.950662e-07, 1.7566953e-07, 0.20867682, -0.60462)
 collision_layer = 16
-body_offset = Transform3D(4.0000005, 4.5474735e-13, -1.5073078e-10, 0, 4.000001, -6.0271077e-10, 1.5068177e-10, 6.0271077e-10, 4.0000005, 0, 0, 0)
+body_offset = Transform3D(4.0000005, 4.5474735e-13, -4.9757587e-10, 0, 4.000001, -1.990088e-09, 4.9752613e-10, 1.990088e-09, 4.0000005, 0, 0, 0)
 mass = 97.2946
 bone_name = "Bunda"
 
@@ -425,14 +436,14 @@ transform = Transform3D(1, 0, -2.5313004e-15, 0, 1, -1.4210855e-14, 4.574154e-15
 shape = SubResource("SphereShape3D_w62at")
 
 [node name="PB_Meio" type="PhysicalBone3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" unique_id=136532898]
-transform = Transform3D(-1.7469453e-07, 8.936794e-07, 4, -4, 2.145767e-06, -1.7469502e-07, -2.145767e-06, -4, 8.9367927e-07, 9.3297007e-07, 0.10921849, -2.7595515)
+transform = Transform3D(-1.7434769e-07, 8.9506676e-07, 4, -4, 2.145767e-06, -1.7434817e-07, -2.145767e-06, -4, 8.9506665e-07, 9.3297007e-07, 0.10921849, -2.7595515)
 collision_layer = 16
 joint_type = 2
-body_offset = Transform3D(4.0000005, 4.5474735e-13, -1.5073078e-10, 0, 4.000001, -6.0271077e-10, 1.5068177e-10, 6.0271077e-10, 4.0000005, 0, 0, 0)
+body_offset = Transform3D(4.0000005, 4.5474735e-13, -4.9757587e-10, 0, 4.000001, -1.990088e-09, 4.9752613e-10, 1.990088e-09, 4.0000005, 0, 0, 0)
 mass = 97.2946
 bone_name = "Meio"
 joint_constraints/swing_span = 30.0
-joint_constraints/twist_span = 9.999998
+joint_constraints/twist_span = 9.999996
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -449,7 +460,7 @@ body_offset = Transform3D(4.0000014, 1.2496207e-07, -2.6163707e-07, -2.7398528e-
 mass = 16.525642
 bone_name = "BasePernaAtras_R"
 joint_constraints/swing_span = 30.0
-joint_constraints/twist_span = 9.999998
+joint_constraints/twist_span = 9.999996
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -459,14 +470,14 @@ transform = Transform3D(1.0000002, 2.7330148e-07, 3.372861e-07, -2.4371764e-07, 
 shape = SubResource("CapsuleShape3D_41w64")
 
 [node name="PB_BasePernaMeio_R" type="PhysicalBone3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1964671027]
-transform = Transform3D(0.06968736, 3.7556622, 1.3748262, 0.025499599, 1.3745897, -3.7563086, -3.9993117, 0.07420619, 5.911019e-06, 1.0528297, 0.17970836, -2.6013305)
+transform = Transform3D(0.06968736, 3.7556617, 1.3748262, 0.025499599, 1.3745896, -3.7563083, -3.9993117, 0.07420618, 5.9128797e-06, 1.0528297, 0.17970836, -2.6013305)
 collision_layer = 16
 joint_type = 2
-body_offset = Transform3D(4.000001, -1.7881393e-07, 6.5364475e-08, 4.4703484e-08, 4.0000005, 9.527227e-06, -4.602498e-09, -9.311001e-06, 4.0000005, 0, 0, 0)
+body_offset = Transform3D(4.000001, -1.7136335e-07, 6.5362656e-08, 4.4703484e-08, 4.000001, 9.527193e-06, -4.602498e-09, -9.311001e-06, 4.000001, 0, 0, 0)
 mass = 16.525642
 bone_name = "BasePernaMeio_R"
 joint_constraints/swing_span = 30.0
-joint_constraints/twist_span = 9.999998
+joint_constraints/twist_span = 9.999996
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -483,7 +494,7 @@ body_offset = Transform3D(4.000002, 2.3841858e-07, -1.0570511e-07, 0, 4.000002, 
 mass = 16.525642
 bone_name = "BasePernaFronte_R"
 joint_constraints/swing_span = 30.0
-joint_constraints/twist_span = 9.999998
+joint_constraints/twist_span = 9.999996
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -494,6 +505,7 @@ shape = SubResource("CapsuleShape3D_4uqa6")
 
 [node name="HitReceiver" type="Node" parent="." unique_id=639699775 node_paths=PackedStringArray("health")]
 script = ExtResource("5_tw6mk")
+knockback_resistance = 0.25
 health = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://dp44iselawyo1"
 metadata/has_hurtboxes = true
@@ -520,8 +532,9 @@ blackboard_plan = SubResource("BlackboardPlan_sw56x")
 
 [node name="DetectionComponent" type="Node3D" parent="." unique_id=1117176357]
 script = ExtResource("12_hgg0y")
-vision_range = 3.99
+vision_range = 4.01
 vision_angle = 27.671
+show_debug_ranges = true
 metadata/_custom_type_script = "uid://cirjb7b5fvyg5"
 
 [node name="RagdollComponent" type="Node" parent="." unique_id=1455158525 node_paths=PackedStringArray("skeleton")]

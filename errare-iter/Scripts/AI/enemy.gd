@@ -41,6 +41,9 @@ var suspect_position: Vector3
 var has_suspect := false
 var patrol_position: Vector3
 var has_patrol_point := false
+var _hurt_player: AudioStreamPlayer3D
+var _critical_player: AudioStreamPlayer3D
+var _last_index := {}   # lista de sons -> último índice sorteado
 var stagger: float = 0.0
 var is_dead := false
 
@@ -81,6 +84,7 @@ func _ready() -> void:
 	if attacker == null:
 		attacker = _first(self, "EnemyAttacker") as EnemyAttacker
 	home_position = global_position
+	add_to_group(&"grass_trampler")   # amassa a grama (GrassField)
 	if nav != null:
 		nav.path_desired_distance = 0.4
 		nav.target_desired_distance = 0.4
@@ -90,6 +94,12 @@ func _ready() -> void:
 		detection.spotted.connect(_on_spotted)
 	if health != null:
 		health.died.connect(_on_died)
+	_hurt_player = AudioStreamPlayer3D.new()
+	_hurt_player.name = "HurtSound"
+	add_child(_hurt_player)
+	_critical_player = AudioStreamPlayer3D.new()   # separado: toca junto com o hurt
+	_critical_player.name = "CriticalSound"
+	add_child(_critical_player)
 
 
 func _first(root: Node, type_name: String) -> Node:
@@ -333,11 +343,17 @@ func is_staggered() -> bool:
 
 
 ## Chamado pelo HitReceiver.
+## Durante um golpe, o EnemyAttackData decide: hyper_armor = não é empurrado;
+## uninterruptible = não cambaleia (o golpe continua até o fim).
 func apply_knockback(vel: Vector3, stagger_time: float) -> void:
 	if is_dead:
 		return
-	_knock = Vector3(vel.x, 0.0, vel.z)
-	velocity.y = maxf(vel.y, velocity.y)
+	var atk: EnemyAttackData = attacker.current if attacker != null else null
+	if atk == null or not atk.hyper_armor:
+		_knock = Vector3(vel.x, 0.0, vel.z)
+		velocity.y = maxf(vel.y, velocity.y)
+	if atk != null and atk.uninterruptible:
+		return
 	var st := stagger_time * data.stagger_multiplier
 	if st > 0.0:
 		stagger = maxf(stagger, st)
@@ -349,6 +365,10 @@ func apply_knockback(vel: Vector3, stagger_time: float) -> void:
 
 ## Chamado pelo HitReceiver depois do HealthComponent (hit.killed já está certo).
 func take_hit(hit: HitData) -> void:
+	if hit.killed or not is_dead:
+		_play_random(_hurt_player, data.hurt_sounds, data.hurt_volume_db)
+		if hit.critical:
+			_play_random(_critical_player, data.critical_hurt_sounds, data.critical_volume_db)
 	if is_dead:
 		return
 	if detection != null and not hit.killed:
@@ -356,6 +376,21 @@ func take_hit(hit: HitData) -> void:
 		if hit.attacker != null:
 			last_known_position = hit.attacker.global_position
 			has_last_known = true
+
+
+## Sorteia um som da lista (sem repetir o anterior) e toca no corpo do inimigo.
+func _play_random(player: AudioStreamPlayer3D, list: Array[AudioStream], volume_db: float) -> void:
+	if list.is_empty() or player == null:
+		return
+	var key := list.hash()
+	var i := randi() % list.size()
+	if list.size() > 1 and i == int(_last_index.get(key, -1)):
+		i = (i + 1 + randi() % (list.size() - 1)) % list.size()
+	_last_index[key] = i
+	player.stream = list[i]
+	player.volume_db = volume_db
+	player.pitch_scale = randf_range(1.0 - data.hurt_pitch_variation, 1.0 + data.hurt_pitch_variation)
+	player.play()
 
 
 func _on_died(hit: HitData) -> void:

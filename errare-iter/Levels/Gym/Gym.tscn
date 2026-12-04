@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://lrnqed57q24b" path="res://Levels/Gym/Gym.blend" id="6_8lrei"]
 [ext_resource type="PackedScene" uid="uid://rm2bebvf3dh5" path="res://Enemies/ScavengerBug/Scenes/scavanger_bug.tscn" id="7_5qw6x"]
 [ext_resource type="PackedScene" uid="uid://mx7tgknua6im" path="res://Enemies/Dummy/Scenes/EnemyAggressive.tscn" id="7_jk8py"]
+[ext_resource type="PackedScene" uid="uid://ylaltplkb27" path="res://Player/Weapons/RustedMace/pickable_rusted_mace.tscn" id="8_jk8py"]
 [ext_resource type="Script" uid="uid://b4cjsfopskgkl" path="res://Enemies/Dummy/dummy_enemy.gd" id="dummy_enemy"]
 [ext_resource type="Script" uid="uid://dda82qjibrxv8" path="res://Scripts/Components/HealthComponent.gd" id="hc_health"]
 
@@ -202,19 +203,19 @@ joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00019407262, 0.000138044
 body_offset = Transform3D(4.000002, 2.0861626e-07, 4.172325e-07, 0, 4.000002, 2.5640475e-08, -1.9185245e-07, -1.0614167e-07, 4.000002, -0.0007762909, -0.00055217743, -0.00043976307)
 
 [node name="PB_Cabeca" parent="ScavangerBug/ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" parent_id_path=PackedInt32Array(1216769599, 1794341299) index="3" unique_id=736060996]
-transform = Transform3D(-1.7292864e-07, 9.007432e-07, 4, -4, 2.145767e-06, -1.7292912e-07, -2.145767e-06, -4, 9.007431e-07, 1.9073486e-06, 0.07606578, -4.582962)
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7252899e-09, -1.9073482e-06, -1.1920927e-07)
-body_offset = Transform3D(4.0000005, 4.5474735e-13, -1.9166322e-09, 0, 4.000001, -7.666301e-09, 1.9165793e-09, 7.666301e-09, 4.0000005, 1.4901161e-08, 7.6293945e-06, 4.7683716e-07)
+transform = Transform3D(-1.7077043e-07, 9.09376e-07, 4, -4, 2.145767e-06, -1.7077092e-07, -2.145767e-06, -4, 9.093759e-07, 1.9073486e-06, 0.07606578, -4.582962)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.72529e-09, -1.9073482e-06, -1.1920927e-07)
+body_offset = Transform3D(4.0000005, 4.5474735e-13, -4.074839e-09, 0, 4.000001, -1.6299111e-08, 4.074782e-09, 1.6299111e-08, 4.0000005, 1.4901161e-08, 7.6293945e-06, 4.7683716e-07)
 
 [node name="PB_Bunda" parent="ScavangerBug/ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" parent_id_path=PackedInt32Array(1216769599, 1794341299) index="4" unique_id=483981919]
-transform = Transform3D(-1.7292759e-07, 9.007466e-07, 4, -4, 2.145767e-06, -1.7292807e-07, -2.145767e-06, -4, 9.007465e-07, 0, 0.20867682, -0.6046219)
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.421053e-20, -4.7683704e-07, 9.143819e-16)
-body_offset = Transform3D(4.0000005, 4.5474735e-13, -1.9176554e-09, 0, 4.000001, -7.670394e-09, 1.9176025e-09, 7.670394e-09, 4.0000005, 0, 1.9073486e-06, 0)
+transform = Transform3D(-1.7076938e-07, 9.093794e-07, 4, -4, 2.145767e-06, -1.7076987e-07, -2.145767e-06, -4, 9.093793e-07, 0, 0.20867682, -0.6046219)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4212067e-20, -4.7683704e-07, 1.9434927e-15)
+body_offset = Transform3D(4.0000005, 4.5474735e-13, -4.0758623e-09, 0, 4.000001, -1.6303204e-08, 4.075805e-09, 1.6303204e-08, 4.0000005, 0, 1.9073486e-06, 0)
 
 [node name="PB_Meio" parent="ScavangerBug/ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" parent_id_path=PackedInt32Array(1216769599, 1794341299) index="5" unique_id=136532898]
-transform = Transform3D(-1.7292761e-07, 9.0074707e-07, 4, -4, 2.145767e-06, -1.729281e-07, -2.145767e-06, -4, 9.0074695e-07, 0, 0.10921836, -2.759552)
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.352761e-08, 4.5719096e-16, 2.3841855e-07)
-body_offset = Transform3D(4.0000005, 4.5474735e-13, -1.9176554e-09, 0, 4.000001, -7.670394e-09, 1.9176025e-09, 7.670394e-09, 4.0000005, 1.3411045e-07, 0, -9.536743e-07)
+transform = Transform3D(-1.7076941e-07, 9.093799e-07, 4, -4, 2.145767e-06, -1.707699e-07, -2.145767e-06, -4, 9.0937976e-07, 0, 0.10921836, -2.759552)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.352761e-08, 9.717464e-16, 2.3841855e-07)
+body_offset = Transform3D(4.0000005, 4.5474735e-13, -4.0758623e-09, 0, 4.000001, -1.6303204e-08, 4.075805e-09, 1.6303204e-08, 4.0000005, 1.3411045e-07, 0, -9.536743e-07)
 
 [node name="PB_BasePernaAtras_R" parent="ScavangerBug/ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" parent_id_path=PackedInt32Array(1216769599, 1794341299) index="6" unique_id=923387735]
 transform = Transform3D(5.423009e-06, 3.7563992, 1.3745786, -1.2636216e-05, 1.3745786, -3.7563992, -4, 7.503786e-07, 1.3730256e-05, 1.4392614, 0.17967372, -0.78966904)
@@ -236,6 +237,9 @@ neutral_animation = &""
 
 [node name="EnemyAggressive" parent="." unique_id=1 instance=ExtResource("7_jk8py")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16644314, -0.17492056, -2.2582755)
+
+[node name="PickableRustedMace" parent="." unique_id=1597323609 instance=ExtResource("8_jk8py")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.164194, 0.69763935, 8.75034)
 
 [editable path="NavigationRegion3D/Gym1"]
 [editable path="ScavangerBug"]

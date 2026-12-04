@@ -6,6 +6,8 @@ render_mode ambient_light_disabled;
 group_uniforms Base;
 uniform vec4 albedo_color : source_color = vec4(1.0);
 uniform sampler2D albedo_texture : source_color, filter_linear_mipmap, repeat_enable, hint_default_white;
+// Extra: textura pixelizada (efeito "nearest"). Liga/desliga sem trocar o filtro da textura.
+uniform bool albedo_nearest = false;
 
 group_uniforms Brush; // passos 4, 5 e 6
 uniform sampler2D brush_texture : filter_linear_mipmap, repeat_enable, hint_default_white;
@@ -13,6 +15,7 @@ uniform bool brush_triplanar = false;       // extra: ignora a UV (bom p/ modelo
 uniform float brush_scale = 1.0;
 uniform vec2 brush_speed = vec2(0.02, 0.01);
 uniform float brush_fps : hint_range(0.0, 30.0) = 0.0; // extra: 0 = contínuo; >0 = "boil" em saltos
+uniform bool brush_nearest = false;          // extra: pincel pixelizado (sombras em "blocos")
 
 group_uniforms Lighting; // passos 2, 3 e 5
 uniform bool half_lambert = false;           // extra: sombra mais aberta
@@ -57,6 +60,17 @@ uniform float ambient_softness : hint_range(0.01, 1.0) = 1.0; // 1 = degradê; p
 varying vec3 v_world_pos;
 varying vec3 v_world_normal;
 
+// "Nearest" feito à mão: o filtro do sampler só pode ser escolhido na compilação, então
+// prendemos a UV no CENTRO do texel. Ler o centro com filtro linear devolve a cor exata daquele
+// texel = pixelizado. textureLod(0) evita que o mipmap borre os pixels de longe.
+vec4 sample_tex(sampler2D tex, vec2 uv, bool nearest) {
+	if (nearest) {
+		vec2 size = vec2(textureSize(tex, 0));
+		return textureLod(tex, (floor(uv * size) + 0.5) / size, 0.0);
+	}
+	return texture(tex, uv);
+}
+
 float anim_time() {
 	return brush_fps > 0.0 ? floor(TIME * brush_fps) / brush_fps : TIME;
 }
@@ -66,11 +80,11 @@ float brush_value(vec2 uv, vec3 wpos, vec3 wnrm, vec2 offset) {
 		vec3 w = pow(abs(wnrm), vec3(4.0));
 		w /= (w.x + w.y + w.z);
 		vec3 p = wpos * brush_scale;
-		return texture(brush_texture, p.zy + offset).r * w.x
-			+ texture(brush_texture, p.xz + offset).r * w.y
-			+ texture(brush_texture, p.xy + offset).r * w.z;
+		return sample_tex(brush_texture, p.zy + offset, brush_nearest).r * w.x
+			+ sample_tex(brush_texture, p.xz + offset, brush_nearest).r * w.y
+			+ sample_tex(brush_texture, p.xy + offset, brush_nearest).r * w.z;
 	}
-	return texture(brush_texture, uv * brush_scale + offset).r;
+	return sample_tex(brush_texture, uv * brush_scale + offset, brush_nearest).r;
 }
 
 void vertex() {
@@ -82,10 +96,10 @@ void fragment() {
 	float t = anim_time();
 	// 9-10: a textura do objeto "mexe" com o pincel.
 	vec2 wig_uv = UV * wiggle_scale + wiggle_speed * t;
-	vec2 wig = vec2(texture(brush_texture, wig_uv).r,
-			texture(brush_texture, wig_uv + vec2(0.37, 0.61)).r) - 0.5;
+	vec2 wig = vec2(sample_tex(brush_texture, wig_uv, brush_nearest).r,
+			sample_tex(brush_texture, wig_uv + vec2(0.37, 0.61), brush_nearest).r) - 0.5;
 	// 8: cor do objeto (o Godot multiplica a luz por ALBEDO depois).
-	vec3 base = texture(albedo_texture, UV + wig * wiggle_strength).rgb * albedo_color.rgb;
+	vec3 base = sample_tex(albedo_texture, UV + wig * wiggle_strength, albedo_nearest).rgb * albedo_color.rgb;
 	ALBEDO = base;
 
 	// 12: ambiente céu/chão pela normal em espaço de mundo.

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://ylaltplkb27"]
+
+[ext_resource type="Script" uid="uid://dkcp53becr3ti" path="res://Scripts/Classes/PickableItem.gd" id="1_mje35"]
+[ext_resource type="Resource" uid="uid://t45u64p8m6qf" path="res://Player/Weapons/RustedMace/ItemData_Mace_RustedMace.tres" id="2_sd6ef"]
+[ext_resource type="Script" uid="uid://cskapoa1o852u" path="res://Scripts/Components/InteractableComponent.gd" id="4_qqnkl"]
+[ext_resource type="PackedScene" uid="uid://cb4shxoom2ysx" path="res://Player/Weapons/RustedMace/rusted_mace.tscn" id="5_ajf70"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uud5k"]
+radius = 0.08935547
+height = 0.6307251
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y6ijd"]
+radius = 0.080566406
+height = 1.3076813
+
+[node name="PickableRustedMace" type="RigidBody3D" unique_id=1597323609]
+mass = 20.0
+script = ExtResource("1_mje35")
+has_item_id = true
+id_item = ExtResource("2_sd6ef")
+metadata/_custom_type_script = "uid://dkcp53becr3ti"
+
+[node name="RustedMace" parent="." unique_id=45254500 instance=ExtResource("5_ajf70")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, -0.3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1421018155]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.79844356, 0)
+shape = SubResource("CapsuleShape3D_uud5k")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1995749473]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, -0.06307837, 0)
+shape = SubResource("CapsuleShape3D_y6ijd")
+
+[node name="InteractableComponent" type="Node" parent="." unique_id=2098397008]
+script = ExtResource("4_qqnkl")
+metadata/_custom_type_script = "uid://cskapoa1o852u"

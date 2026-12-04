@@ -36,6 +36,14 @@ extends Resource
 @export var launch_force: float = 0.0
 @export var stagger_time: float = 0.4
 
+@export_group("Interrupção")
+## Depois de começar, o golpe vai até o fim mesmo se o inimigo for acertado: ele não cambaleia
+## nem toca a animação de dano (o dano em si continua valendo).
+@export var uninterruptible: bool = true
+## Enquanto este golpe acontece, o inimigo não é empurrado pelos acertos ("hyper armor").
+## Desligado = é empurrado, mas (com uninterruptible) o golpe continua.
+@export var hyper_armor: bool = true
+
 @export_group("Quando o cérebro pode usar")
 ## Distância (até o alvo) mínima e máxima em que este golpe é uma opção.
 @export var min_range: float = 0.0

@@ -16,7 +16,7 @@ class_name WeaponEditorPreview extends Node
 ## AnimationPlayer e posicione o cursor da animação de idle no painel de animação.
 
 ## O MeleeControler. Vazio = procura sozinho entre os irmãos.
-@export var melee: Node
+@export var melee: MeleeController
 ## Opcional: pré-visualizar outra arma sem mexer no MeleeControler (ex.: arrastar o .tres da espada aqui).
 @export var weapon_override: WeaponData
 @export var enabled: bool = true

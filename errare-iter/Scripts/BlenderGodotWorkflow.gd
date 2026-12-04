@@ -96,6 +96,18 @@ const KEEP_ORIGINAL_HIDDEN := false
 # Custom property do Blender que guarda o nome da collection de cada objeto
 const COLLECTION_PROP := "collection"
 
+# --- Grama: mesh com nome começando em "Grass" (ex.: "Grass_Yellow.001") ou na collection "Grass".
+# Recebe o Grass.gdshader e cópias da MESMA mesh viram um MultiMesh por pedaço do mapa (bem mais leve).
+# Dica: duplique no Blender com Alt+D (cópia ligada): todas as cópias usam a mesma mesh -> 1 MultiMesh.
+const GRASS_PREFIX := "Grass"
+const GRASS_COLLECTION := "Grass"
+const GRASS_SHADER := "res://Shaders/Grass.gdshader"
+const GRASS_SCRIPT := "res://Scripts/Classes/grass_field.gd"
+## Lado (m) de cada pedaço: pedaços longe da câmera nem são desenhados.
+const GRASS_CHUNK_SIZE := 16.0
+## Distância em que um pedaço some (maior que o fade_end do shader + meio pedaço).
+const GRASS_VISIBILITY_RANGE := 50.0
+
 var _sounds_created := 0
 var _sounds_loaded := 0
 
@@ -107,6 +119,7 @@ var _shaded_count := 0
 var _item_index := {}          # nome do .tres em minúsculas -> caminho (montado 1x por import)
 var _item_scenes_saved := {}   # caminho da cena -> true (cada item gera a cena 1x por import)
 var _items_linked := 0
+var _grass_meshes := {}        # id da mesh original -> cópia com o material de grama
 
 func _post_import(scene: Node) -> Object:
 	_sounds_created = 0
@@ -119,6 +132,7 @@ func _post_import(scene: Node) -> Object:
 	if !anim_player:
 		push_error("Não foi encontrado um animation player na cena.")
 	_organize(scene)
+	_build_grass(scene)
 
 	var pickables: Array[MeshInstance3D] = []
 	var statics: Array[MeshInstance3D] = []
@@ -911,6 +925,8 @@ func _get_tag_regex(tag: String) -> RegEx:
 		_tag_regex[tag] = re
 	return _tag_regex[tag]
 
+var _brush_noise: NoiseTexture2D   # junto das outras variáveis do script
+
 func _apply_shader(mesh_node: MeshInstance3D, shader_path: String) -> void:
 	if mesh_node.mesh == null:
 		return
@@ -926,9 +942,21 @@ func _apply_shader(mesh_node: MeshInstance3D, shader_path: String) -> void:
 			mat.shader = shader
 			mat.resource_name = "%s_%s" % [src.resource_name if src else "Default", shader_path.get_file().get_basename()]
 			_copy_material_params(src, mat, shader_path, mesh_node.name)
+			if shader_path.get_file().get_basename() == "Painting":
+				mat.set_shader_parameter("albedo_nearest", true)
+				mat.set_shader_parameter("brush_texture", _get_brush_noise())
 			_material_cache[key] = mat
 		mesh_node.set_surface_override_material(i, mat)
 	_shaded_count += 1
+
+
+## Um noise só, compartilhado por todos os materiais Painting deste import.
+func _get_brush_noise() -> NoiseTexture2D:
+	if _brush_noise == null:
+		_brush_noise = NoiseTexture2D.new()
+		_brush_noise.seamless = true
+		_brush_noise.noise = FastNoiseLite.new()
+	return _brush_noise
 
 
 func _get_shader(path: String) -> Shader:
@@ -959,6 +987,127 @@ func _copy_material_params(src: Material, mat: ShaderMaterial, shader_path: Stri
 			if uniforms.has(uniform_name):
 				mat.set_shader_parameter(uniform_name, base.get(prop))
 				break
+
+# =====================================================================
+# GRAMA ("Grass..." -> MultiMesh com Grass.gdshader)
+# =====================================================================
+func _build_grass(scene: Node) -> void:
+	var found: Array[MeshInstance3D] = []
+	_find_grass(scene, found, false)
+	if found.is_empty():
+		return
+	var shader := _get_shader(GRASS_SHADER)
+	if shader == null:
+		return
+	_grass_meshes.clear()
+	var groups := {}   # "mesh|x|z" -> {mesh, name, xforms}
+	for mi in found:
+		if mi.mesh == null:
+			continue
+		if mi.get_child_count() > 0:
+			push_warning("[PostImport] %s: grama com filhos; os filhos serão descartados." % mi.name)
+		var xf := _scene_transform(mi, scene)
+		var cell := Vector2i(floori(xf.origin.x / GRASS_CHUNK_SIZE), floori(xf.origin.z / GRASS_CHUNK_SIZE))
+		var key := "%d|%d|%d" % [mi.mesh.get_instance_id(), cell.x, cell.y]
+		if not groups.has(key):
+			groups[key] = {
+				"mesh": _grass_mesh(mi, shader),
+				"name": "%s_%d_%d" % [_grass_base_name(mi.name), cell.x, cell.y],
+				"xforms": [],
+			}
+		groups[key].xforms.append(xf)
+
+	var root := scene.get_node_or_null(GRASS_COLLECTION) as Node3D
+	if root == null:
+		root = Node3D.new()
+		root.name = GRASS_COLLECTION
+		scene.add_child(root)
+		root.owner = scene
+	var root_inv := _scene_transform(root, scene).affine_inverse() if root != scene else Transform3D.IDENTITY
+	var script: Script = load(GRASS_SCRIPT) if ResourceLoader.exists(GRASS_SCRIPT) else null
+
+	var instances := 0
+	for key in groups:
+		var g: Dictionary = groups[key]
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = g.mesh
+		mm.instance_count = g.xforms.size()
+		for i in g.xforms.size():
+			mm.set_instance_transform(i, root_inv * g.xforms[i])
+		var mmi := MultiMeshInstance3D.new()
+		var unique_name: String = g.name   # dois tipos de grama no mesmo pedaço: Grass_0_0, Grass_0_0_2...
+		var k := 2
+		while root.has_node(NodePath(unique_name)):
+			unique_name = "%s_%d" % [g.name, k]
+			k += 1
+		mmi.name = unique_name
+		mmi.multimesh = mm
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mmi.visibility_range_end = GRASS_VISIBILITY_RANGE
+		if script != null:
+			mmi.set_script(script)
+		root.add_child(mmi)
+		mmi.owner = scene
+		instances += mm.instance_count
+
+	for mi in found:
+		mi.get_parent().remove_child(mi)
+		mi.free()
+	print("[PostImport] Grama: %d objeto(s) -> %d MultiMesh (%d tipo(s) de mesh)." % [instances, groups.size(), _grass_meshes.size()])
+
+
+## Grama = MeshInstance3D com nome "Grass..." ou dentro da collection "Grass".
+func _find_grass(node: Node, out: Array[MeshInstance3D], in_collection: bool) -> void:
+	var inside := in_collection or _get_collection(node) == GRASS_COLLECTION \
+			or (node.get_parent() != null and node.get_parent().get_parent() == null and String(node.name) == GRASS_COLLECTION)
+	if node is MeshInstance3D and (inside or String(node.name).begins_with(GRASS_PREFIX)):
+		out.append(node)
+		return
+	for c in node.get_children():
+		_find_grass(c, out, inside)
+
+
+## Cópia da mesh com o material de grama em cada superfície (uma por mesh original).
+func _grass_mesh(mi: MeshInstance3D, shader: Shader) -> Mesh:
+	var id := mi.mesh.get_instance_id()
+	if _grass_meshes.has(id):
+		return _grass_meshes[id]
+	var mesh := mi.mesh.duplicate() as Mesh
+	var aabb := mi.mesh.get_aabb()
+	if aabb.position.y < -0.05 or aabb.position.y > aabb.end.y * 0.25:
+		push_warning("[PostImport] %s: a origem não parece estar no pé da grama (Y de %.2f a %.2f). O vento/pisoteio usa Y = 0 como base." % [mi.name, aabb.position.y, aabb.end.y])
+	for s in mesh.get_surface_count():
+		var src := mi.get_active_material(s)
+		var mat := ShaderMaterial.new()
+		mat.shader = shader
+		mat.resource_name = "%s_Grass" % (src.resource_name if src else "Default")
+		_copy_material_params(src, mat, GRASS_SHADER, mi.name)
+		mat.set_shader_parameter("blade_height", maxf(aabb.end.y, 0.01))
+		mat.set_shader_parameter("albedo_nearest", true)
+		mat.set_shader_parameter("brush_texture", _get_brush_noise())
+		if mesh is ArrayMesh:
+			(mesh as ArrayMesh).surface_set_material(s, mat)
+	_grass_meshes[id] = mesh
+	return mesh
+
+
+## "Grass_Yellow.001" / "Grass_Yellow_001" -> "Grass_Yellow".
+func _grass_base_name(n: String) -> String:
+	var re := RegEx.create_from_string("[-_. ]*\\d+$")
+	return re.sub(n, "").strip_edges()
+
+
+## Transformação do node em relação à raiz da cena (funciona fora da árvore, durante o import).
+func _scene_transform(node: Node, scene: Node) -> Transform3D:
+	var xf := Transform3D.IDENTITY
+	var n := node
+	while n != null and n != scene:
+		if n is Node3D:
+			xf = (n as Node3D).transform * xf
+		n = n.get_parent()
+	return xf
+
 
 func _set_owner_recursive(node: Node, owner_node: Node) -> void:
 	node.owner = owner_node

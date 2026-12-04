@@ -329,7 +329,11 @@ func _build() -> void:
 	var info := ItemInfoPanel.new()
 	info.name = "Informacoes"
 	info.custom_minimum_size = Vector2(340, 0)
-	info.add_child(ItemInfoPanel.create_text_label())
+	var info_box := VBoxContainer.new()
+	info_box.name = "Conteudo"
+	info_box.add_child(ItemInfoPanel.create_model_preview())   # modelo girando (lore)
+	info_box.add_child(ItemInfoPanel.create_text_label())
+	info.add_child(info_box)
 	columns.add_child(info)
 
 	var menu := PopupMenu.new()
