@@ -363,6 +363,23 @@ func apply_knockback(vel: Vector3, stagger_time: float) -> void:
 		staggered.emit(st)
 
 
+## Golpe aparado (parry do escudo): interrompe o ataque mesmo com hyper armor/uninterruptible e cambaleia.
+func parried(stagger_time: float) -> void:
+	if is_dead:
+		return
+	if attacker != null:
+		attacker.cancel()
+	var st := stagger_time * data.stagger_multiplier
+	stagger = maxf(stagger, st)
+	_play(data.anim_parried if data.anim_parried != &"" else data.anim_hit, true)
+	staggered.emit(st)
+
+
+## O golpe atual pode ser aparado?
+func can_be_parried() -> bool:
+	return attacker != null and attacker.current != null and attacker.current.parryable
+
+
 ## Chamado pelo HitReceiver depois do HealthComponent (hit.killed já está certo).
 func take_hit(hit: HitData) -> void:
 	if hit.killed or not is_dead:

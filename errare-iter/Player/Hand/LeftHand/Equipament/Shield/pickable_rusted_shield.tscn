@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://ey16ir00jno7"]
+
+[ext_resource type="Script" uid="uid://dkcp53becr3ti" path="res://Scripts/Classes/PickableItem.gd" id="1_upjb0"]
+[ext_resource type="PackedScene" uid="uid://bodv6h7a6o6ju" path="res://Player/Hand/LeftHand/Equipament/Shield/rusted_shield.tscn" id="2_67ber"]
+[ext_resource type="Script" uid="uid://hvqqin4ruwsm" path="res://Scripts/Inventory/Effects/item_effect.gd" id="2_stosv"]
+[ext_resource type="Script" uid="uid://6wmfyb6f48vg" path="res://Scripts/Inventory/Stats/stat_modifier.gd" id="3_6qlfl"]
+[ext_resource type="Script" uid="uid://bdhleskup6rhf" path="res://Scripts/Inventory/Data/weapon_item_data.gd" id="4_cpgmw"]
+[ext_resource type="Script" uid="uid://bbe766jy8yavj" path="res://Scripts/Data/attack_data.gd" id="5_md6c3"]
+[ext_resource type="Script" uid="uid://ctyly02cesqfa" path="res://Scripts/Data/weapon_data.gd" id="7_sdx3i"]
+
+[sub_resource type="Resource" id="Resource_stosv"]
+script = ExtResource("7_sdx3i")
+scene = ExtResource("2_67ber")
+weapon_type = "LeftHand"
+idle_animation = &"LH_HoldingShield_Idle"
+hand_use = 1
+metadata/_custom_type_script = "uid://ctyly02cesqfa"
+
+[sub_resource type="Resource" id="Resource_k60pb"]
+script = ExtResource("4_cpgmw")
+weapon = SubResource("Resource_stosv")
+slot = 0
+metadata/_custom_type_script = "uid://bdhleskup6rhf"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uud5k"]
+size = Vector3(1.4304199, 3.099121, 0.640625)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_upjb0"]
+size = Vector3(0.2, 0.7, 0.35593262)
+
+[node name="PickableBody" type="RigidBody3D" unique_id=314719399]
+script = ExtResource("1_upjb0")
+id_item = SubResource("Resource_k60pb")
+metadata/_custom_type_script = "uid://dkcp53becr3ti"
+
+[node name="RustedShield" parent="." unique_id=1012856537 instance=ExtResource("2_67ber")]
+transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2037529326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005004883, -0.035888672, -0.3852539)
+shape = SubResource("BoxShape3D_uud5k")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1962885973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01020506, 0.06455076, -0.083532706)
+shape = SubResource("BoxShape3D_upjb0")

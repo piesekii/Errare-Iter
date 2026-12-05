@@ -636,6 +636,11 @@ func _apply_hit(col: Node, sample_pos: Vector3, motion: Vector3) -> void:
 		_hitstop(atk.hitstop)
 	hit_landed.emit(hit)
 
+## Congela o jogo por um instante (impacto). Usado também pelo escudo (parry).
+func hitstop(duration: float) -> void:
+	_hitstop(duration)
+
+
 func _hitstop(duration: float) -> void:
 	if duration <= 0.0:
 		return

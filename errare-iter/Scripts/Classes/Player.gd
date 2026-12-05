@@ -28,6 +28,8 @@ var _trauma: float = 0.0
 
 ## Multiplicador da velocidade de andar/correr (equipamentos e efeitos, via PlayerInventory).
 var speed_multiplier: float = 1.0
+## Reduções temporárias de velocidade por fonte (ex.: escudo erguido). Multiplicam junto.
+var _speed_modifiers: Dictionary = {}
 
 @onready var stamina: StaminaComponent = $StaminaComponent
 var is_sprinting: bool = false
@@ -208,11 +210,23 @@ func _update_stamina(delta: float, moving: bool) -> void:
 			is_sprinting = false
 
 func get_move_speed() -> float:
+	var mult := speed_multiplier
+	for m in _speed_modifiers.values():
+		mult *= m
 	if is_sprinting:
-		return sprint_speed * speed_multiplier
+		return sprint_speed * mult
 	elif is_crouching:
-		return walk_speed / 4.5 * speed_multiplier
-	return walk_speed * speed_multiplier
+		return walk_speed / 4.5 * mult
+	return walk_speed * mult
+
+
+## Liga uma redução de velocidade de `source` (1 = sem efeito). Chamar de novo atualiza.
+func set_speed_modifier(source: Object, multiplier: float) -> void:
+	_speed_modifiers[source.get_instance_id()] = multiplier
+
+
+func clear_speed_modifier(source: Object) -> void:
+	_speed_modifiers.erase(source.get_instance_id())
 
 
 @onready var _original_capsule_height = $CollisionShape3D.shape.height

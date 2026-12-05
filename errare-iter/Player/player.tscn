@@ -795,7 +795,7 @@ transform = Transform3D(0.9999999, 0, 0, 0, 0.99999964, 0, 0, 0, 0.9999993, 0.16
 [node name="LeftHandScene" parent="Neck/Head/SpringArm3D/HandSway/Hand" unique_id=1282151792 instance=ExtResource("lh_scene")]
 transform = Transform3D(0.00092428655, -0.000240057, 0.9999996, -0.0023948785, 0.99999714, 0.00024226996, -0.9999967, -0.0023951014, 0.00092370895, -0.6506766, -0.5361868, -0.81035984)
 
-[node name="Skeleton3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001" parent_id_path=PackedInt32Array(1282151792, 202623148, 145996659) index="0" unique_id=1296013307]
+[node name="Skeleton3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001" parent_id_path=PackedInt32Array(1282151792, 202623148, 429586620) index="0" unique_id=2130503436]
 bones/1/position = Vector3(-4.6308777e-08, 3.2732337, 3.2246792e-08)
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001/Skeleton3D" index="0" unique_id=54706165]
@@ -806,7 +806,7 @@ bone_idx = 2
 [node name="HitPoint" type="Marker3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001/Skeleton3D/BoneAttachment3D" unique_id=656308416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16872692, 1.2278194, 0.17186213)
 
-[node name="MaoDireitaMesh_001" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001/Skeleton3D" index="1" unique_id=1956625604]
+[node name="MaoDireitaMesh_001" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001/Skeleton3D" index="1" unique_id=1584226420]
 surface_material_override/0 = SubResource("StandardMaterial3D_qemgg")
 surface_material_override/1 = SubResource("StandardMaterial3D_8viyr")
 

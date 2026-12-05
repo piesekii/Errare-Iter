@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://rm2bebvf3dh5" path="res://Enemies/ScavengerBug/Scenes/scavanger_bug.tscn" id="5_mj4oe"]
 [ext_resource type="Texture2D" uid="uid://ci25mpvv4ch8l" path="res://Levels/FirstCavern/FirstCavern_Branch_T_01.png" id="5_vmtn5"]
 [ext_resource type="PackedScene" uid="uid://ylaltplkb27" path="res://Player/Hand/RightHand/Weapons/RustedMace/pickable_rusted_mace.tscn" id="9_5haop"]
-[ext_resource type="PackedScene" uid="uid://cktvq68jm2dva" path="res://Player/Hand/LeftHand/Equipament/HandCandle/pickable_handCandle.tscn" id="11_2fcjs"]
+[ext_resource type="PackedScene" uid="uid://cktvq68jm2dva" path="res://Player/Hand/LeftHand/Equipament/HandCandle/pickable_hand_candle.tscn" id="11_2fcjs"]
 [ext_resource type="PackedScene" uid="uid://dogecghwoy4sa" path="res://Player/Hand/LeftHand/Equipament/Shuriken/pickable_shuriken.tscn" id="11_m2314"]
 
 [sub_resource type="Environment" id="Environment_o5bvo"]

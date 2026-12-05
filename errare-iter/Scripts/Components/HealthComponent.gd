@@ -37,6 +37,9 @@ func _ready() -> void:
 ## Chamado pelo HitReceiver, já com os multiplicadores de parte do corpo, costas e resistência.
 func take_hit(hit: HitData) -> void:
 	_apply(hit.damage, hit.point, hit)
+	if get_parent() is Player:
+		if GlobalInventory.inventory != null:
+			GlobalInventory.inventory.notify("Took " + str(hit.damage) + " damage")
 	hit.killed = is_dead
 
 

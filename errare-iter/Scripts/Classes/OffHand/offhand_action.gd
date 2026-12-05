@@ -34,6 +34,12 @@ func process(_ctrl: OffHandController, _delta: float) -> void:
 	pass
 
 
+## A mão direita quer atacar enquanto esta ação ocupa a esquerda. Devolva true se a ação
+## se desfez para liberar o golpe (ex.: o escudo abaixa). Padrão: não cede.
+func yield_to_other_hand(_ctrl: OffHandController) -> bool:
+	return false
+
+
 ## Ocupado por causa desta ação (além de golpes/trocas do MeleeController, que já contam).
 ## Usado pela regra "usable_while_other_busy" da outra mão.
 func is_busy(_ctrl: OffHandController) -> bool:

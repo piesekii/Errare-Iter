@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://hvqqin4ruwsm" path="res://Scripts/Inventory/Effects/item_effect.gd" id="1_25n2j"]
 [ext_resource type="Script" uid="uid://6wmfyb6f48vg" path="res://Scripts/Inventory/Stats/stat_modifier.gd" id="2_hbl77"]
 [ext_resource type="Script" uid="uid://bdhleskup6rhf" path="res://Scripts/Inventory/Data/weapon_item_data.gd" id="3_gvf6c"]
-[ext_resource type="Resource" uid="uid://crorlgt3a2nr6" path="res://Player/Hand/LeftHand/Equipament/HandCandle/weaponData_HandCandle.tres" id="4_25n2j"]
+[ext_resource type="Resource" uid="uid://crorlgt3a2nr6" path="res://Player/Hand/LeftHand/Equipament/HandCandle/weaponData_hand_candle.tres" id="4_25n2j"]
 
 [resource]
 script = ExtResource("3_gvf6c")

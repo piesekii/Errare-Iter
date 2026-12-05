@@ -12,6 +12,19 @@ signal hit_received(hit: HitData)
 ## Atributos do alvo (defesa). Vazio = procura um StatsComponent irmão ou dentro de um irmão.
 @export var stats: StatsComponent
 
+## Defesas ativas (ex.: escudo erguido). Cada uma é um Callable(hit: HitData) chamado com o dano já
+## calculado; pode reduzir dano/empurrão e marcar hit.blocked / hit.parried / hit.guard_broken.
+var _guards: Array[Callable] = []
+
+
+func add_guard(guard: Callable) -> void:
+	if not _guards.has(guard):
+		_guards.append(guard)
+
+
+func remove_guard(guard: Callable) -> void:
+	_guards.erase(guard)
+
 func _ready() -> void:
 	if get_parent() == null:
 		return
@@ -85,6 +98,13 @@ func receive(hit: HitData) -> void:
 	if stats != null:
 		hit.damage = stats.mitigate_damage(hit.damage)   # defesa da armadura
 	hit.knockback *= (1.0 - knockback_resistance)
+
+	for guard in _guards.duplicate():
+		if guard.is_valid():
+			guard.call(hit)
+	if hit.parried:
+		hit_received.emit(hit)   # aparado: nem empurrão, nem dano, nem reação
+		return
 
 	if body is RigidBody3D:
 		push_rigid(body, hit, rigid_impulse_multiplier)

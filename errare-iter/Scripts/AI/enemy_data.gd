@@ -48,6 +48,8 @@ extends Resource
 @export var anim_walk: StringName = &"Walk"
 @export var anim_run: StringName = &"Run"
 @export var anim_hit: StringName = &"Hit"
+## Golpe aparado pelo escudo do jogador. Vazio = usa anim_hit.
+@export var anim_parried: StringName = &""
 @export var anim_death: StringName = &"Death"
 @export var anim_look_around: StringName = &""
 

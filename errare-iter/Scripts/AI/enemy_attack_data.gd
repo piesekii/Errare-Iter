@@ -43,6 +43,8 @@ extends Resource
 ## Enquanto este golpe acontece, o inimigo não é empurrado pelos acertos ("hyper armor").
 ## Desligado = é empurrado, mas (com uninterruptible) o golpe continua.
 @export var hyper_armor: bool = true
+## Pode ser aparado por um escudo com parry (interrompe o golpe mesmo com as opções acima).
+@export var parryable: bool = true
 
 @export_group("Quando o cérebro pode usar")
 ## Distância (até o alvo) mínima e máxima em que este golpe é uma opção.

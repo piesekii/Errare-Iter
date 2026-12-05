@@ -42,7 +42,10 @@ const TEMPLATE_NAME := "LinhaModelo"
 	&"thrown": Color(0.8, 0.8, 0.8),
 	&"hit": Color(1.0, 0.5, 0.4),
 	&"killed": Color(1.0, 0.2, 0.2),
-	&"warning": Color(1.0, 0.95, 0.4),            # "Sem espaço", "Não dá para equipar"...
+	&"warning": Color(1.0, 0.95, 0.4),
+	&"blocked": Color(0.7, 0.7, 1.0),             # escudo: bloqueou
+	&"parried": Color(1.0, 1.0, 0.5),             # escudo: parry
+	&"guard_broken": Color(1.0, 0.35, 0.1),       # escudo: guarda quebrada            # "Sem espaço", "Não dá para equipar"...
 }
 @export var default_color: Color = Color.WHITE
 

@@ -27,5 +27,11 @@ var camera_kick: Vector2 = Vector2.ZERO   # graus (pitch, yaw)
 var power: float = 1.0                    # 1 = golpe normal; >1 = golpe carregado (multiplica dano e empurrão)
 var reactive: bool = false                # true se o alvo reage (inimigo/prop físico)
 
+# Preenchidos por uma defesa (guard) do alvo, ex.: escudo erguido (veja HitReceiver.add_guard)
+var blocked: bool = false                 # defendido: dano reduzido
+var parried: bool = false                 # aparado: dano zero, nada chega ao alvo
+var guard_broken: bool = false            # a defesa quebrou neste golpe (faltou estamina)
+var blocked_damage: float = 0.0           # quanto de dano a defesa segurou
+
 # Preenchido pelo HealthComponent
 var killed: bool = false                  # true se ESTE golpe zerou a vida (escolha a animação de morte)
