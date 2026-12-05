@@ -249,7 +249,7 @@ func _mount(new_weapon: WeaponData) -> void:
 		if not animation_player.has_animation_library(lib_name):
 			animation_player.add_animation_library(lib_name, new_weapon.animations)
 		elif animation_player.get_animation_library(lib_name) != new_weapon.animations:
-			push_warning("Arma '%s': já existe outra library '%s' no AnimationPlayer; usando a existente." % [new_weapon.id, lib_name])
+			push_warning("Arma '%s': já existe outra library '%s' no AnimationPlayer; usando a existente." % [new_weapon.debug_name(), lib_name])
 	_validate_once(new_weapon)
 
 	_weapon_hit_markers.clear()
@@ -272,7 +272,7 @@ func _mount(new_weapon: WeaponData) -> void:
 		_remember_placement()
 
 		if _weapon_hit_markers.is_empty():
-			push_warning("Arma '%s': nenhum WeaponHitPoint na cena; usando o ponto do punho." % new_weapon.id)
+			push_warning("Arma '%s': nenhum WeaponHitPoint na cena; usando o ponto do punho." % new_weapon.debug_name())
 
 	weapon_changed.emit(weapon)
 
@@ -282,7 +282,7 @@ func _validate_once(w: WeaponData) -> void:
 		return
 	_validated[w] = true
 	for issue in w.validate(animation_player):
-		push_warning("Arma '%s': %s" % [w.id, issue])
+		push_warning("Arma '%s': %s" % [w.debug_name(), issue])
 
 ## Encaixa o modelo no WeaponSocket.
 ##   transform = ajuste fino (grip_* do WeaponData) * inverso da pegada (WeaponGrip)

@@ -11,13 +11,13 @@ metadata/_custom_type_script = "uid://bnejt7puhppyy"
 
 [resource]
 script = ExtResource("1_pd0vc")
-id = &"CanGiantLobster"
-display_name = "Can GiantLosbter"
+id = &"CannedLobster"
+display_name = "Canned Lobster"
 can_rotate = false
 max_stack = 4
 type_label = "Food"
-description = "Uma lata de comida."
-lore = "A Lagosta Gigante foi responsável por alimentar partes distantes do Reino, no qual a comida rapidamente estragava. "
+description = "A canned lobster can"
+lore = "Usually reserved for more wealthy travellers, canned food helped them to make it trought the Far Lands withouth having to worry to much about food spoiling."
 world_scene_path = "res://ItemsData/Scenes/CanGiantLobster.tscn"
 use_effects = Array[ExtResource("2_1rra0")]([SubResource("Resource_6kgyo")])
 metadata/_custom_type_script = "uid://bw2e6f610qk3t"

@@ -97,7 +97,7 @@ func is_blocked(slot: int) -> bool:
 
 func right_hand_is_two_handed() -> bool:
 	var right := get_item(SlotId.RIGHT_HAND)
-	return right != null and right.data is EquipmentData and (right.data as EquipmentData).two_handed
+	return right != null and right.data is EquipmentData and (right.data as EquipmentData).is_two_handed()
 
 
 ## Melhor slot para equipar `data`: o primeiro compatível e vazio; senão o primeiro compatível.

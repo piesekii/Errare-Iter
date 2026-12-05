@@ -4,8 +4,10 @@ extends RigidBody3D
 signal picked_up
 signal dropped
 
-@export var has_item_id : bool = false
+## Item que vai para o inventário ao guardar (E). Vazio = objeto que só se carrega e arremessa.
 @export var id_item : ItemData
+## Nome no histórico de ações. Vazio = nome do item (id_item) ou, sem item, o nome do nó.
+@export var display_name: String = ""
 
 @export_group("Carregar")
 @export var pull_strength := 14.0       # rigidez da puxada
@@ -33,10 +35,7 @@ func _ready() -> void:
 	if comp and not comp.interacted.is_connected(_on_interactable_component_interacted):
 		comp.interacted.connect(_on_interactable_component_interacted)
 
-	if not has_item_id:
-		return
 	if id_item == null:
-		push_error("cher vc esqueceu da 'data' (id) do item no objeto: %s" % name)
 		return
 
 	# Reserva: se o ItemData não tem cena (world_scene_path vazio), guarda uma cópia deste objeto
@@ -61,7 +60,7 @@ func _set_owner_recursive(node: Node, new_owner: Node) -> void:
 
 
 func pick_up() -> void:
-	if being_held:
+	if being_held or is_queued_for_deletion():
 		return
 	freeze = false
 	target = GlobalPlayerVariables.player_hand
@@ -89,6 +88,8 @@ func pick_up() -> void:
 
 	GlobalPlayerVariables.item_being_carried = self
 	picked_up.emit()
+	if GlobalInventory.inventory != null:
+		GlobalInventory.inventory.log_carry(self, &"holding")
 
 
 func drop() -> void:
@@ -111,6 +112,14 @@ func drop() -> void:
 	holder = null
 	target = null
 	dropped.emit()
+
+
+func get_display_name() -> String:
+	if not display_name.is_empty():
+		return display_name
+	if id_item != null:
+		return id_item.display_name
+	return String(name).trim_prefix("I_PK_").rstrip("0123456789").trim_suffix("_").capitalize()
 
 
 func throw(direction: Vector3) -> void:
@@ -174,4 +183,11 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 
 
 func _on_interactable_component_interacted() -> void:
+	if is_queued_for_deletion():
+		return   # acabou de ser guardado (E): não pega de novo
+	# Igual ao item de uma das mãos (ex.: adaga de arremesso cravada): vai direto para a pilha da mão.
+	if id_item != null and GlobalInventory.inventory != null \
+			and GlobalInventory.inventory.add_to_equipped_stack(id_item):
+		queue_free()
+		return
 	pick_up()

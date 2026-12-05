@@ -1,13 +1,16 @@
 @tool
 class_name WeaponData extends Resource
-## Uma arma (ou o punho vazio: scene = null).
+## Como algo é SEGURADO e USADO na mão: arma, tocha, vela, escudo... (ou o punho vazio: scene = null).
 ## A MÃO anima tudo (golpes, idle, sacar, guardar); a `scene` é só o modelo que gruda na mão.
+## A identidade de inventário (nome, ícone, tamanho, ID) fica no HandItemData que aponta para cá;
+## por isso aqui não tem ID: o mesmo WeaponData pode servir a vários itens (e aos punhos).
 
-## Também é o NOME da library de animações da arma no AnimationPlayer (veja `animations`).
-@export var id: StringName = &"unarmed":
-	set(value):
-		id = value
-		_anim_cache.clear()
+enum HandUse {
+	MAIN_HAND,  ## Só mão direita.
+	OFF_HAND,   ## Só mão esquerda (vela, escudo, adaga curta).
+	EITHER,     ## Qualquer mão.
+}
+
 @export var scene: PackedScene                 # modelo da arma; null = mão vazia
 ## Tipo da arma (lista em WeaponAnimCatalog.WEAPON_TYPES). Filtra as animações dos campos abaixo
 ## e as dos golpes (AttackData). "(todas)" = sem filtro.
@@ -21,6 +24,18 @@ class_name WeaponData extends Resource
 	set(value):
 		light_chain = value
 		_sync_attacks()
+
+@export_group("Mão")
+## Em que mão pode ir.
+@export var hand_use: HandUse = HandUse.MAIN_HAND
+## Ocupa as duas mãos: fica na direita e bloqueia a esquerda.
+@export var two_handed: bool = false
+## Pode ser usado enquanto a OUTRA mão está agindo (atacando, carregando, levantando a tocha...).
+## Vale para as duas mãos. Desligado = uma mão por vez (estilo Dark Souls).
+@export var usable_while_other_busy: bool = false
+## O que o botão da mão esquerda faz com isto (vazio = os golpes de `light_chain`, ex.: adaga).
+## Só vale na mão esquerda. Ex.: OffHandLightAction para tocha/vela.
+@export var offhand_action: OffHandAction
 
 @export_group("Sons da arma")
 ## Regra de prioridade de cada lista: o golpe (AttackData) > a arma (WeaponData) > o padrão do MeleeFeedback.
@@ -43,7 +58,7 @@ class_name WeaponData extends Resource
 
 @export_group("Animações da mão")
 ## Library com TODAS as animações desta arma (idle, draw, holster e as de cada golpe).
-## O controller registra a library no AnimationPlayer ao equipar, com o nome = `id`.
+## O controller registra a library no AnimationPlayer ao equipar, com o nome do arquivo deste recurso.
 ## Dentro do recurso e nos campos abaixo, os nomes são escritos SEM prefixo.
 ## Vazio = as animações já estão na library padrão ("") do AnimationPlayer (ex.: o punho).
 @export var animations: AnimationLibrary:
@@ -65,9 +80,26 @@ class_name WeaponData extends Resource
 var _anim_cache: Dictionary = {}
 
 
-## Nome da library desta arma no AnimationPlayer (o `id`, sem caracteres proibidos em nomes de library).
+## Nome da library desta arma no AnimationPlayer: o nome do arquivo (.tres), sem caracteres
+## proibidos em nomes de library. Recurso sem arquivo (embutido numa cena) usa um nome único.
 func library_name() -> StringName:
-	return StringName(String(id).replace("/", "_").replace(":", "_").replace(",", "_").replace("[", "_"))
+	var base := resource_path.get_file().get_basename() if resource_path.get_file() != "" else ""
+	if base == "" or resource_path.contains("::"):
+		base = "weapon_%d" % get_instance_id()
+	return StringName(base.replace("/", "_").replace(":", "_").replace(",", "_").replace("[", "_").replace(".", "_"))
+
+
+## Nome para mensagens de aviso (o arquivo, ou "arma sem arquivo").
+func debug_name() -> String:
+	return resource_path.get_file() if resource_path != "" else "arma sem arquivo"
+
+
+func fits_main_hand() -> bool:
+	return hand_use != HandUse.OFF_HAND
+
+
+func fits_off_hand() -> bool:
+	return not two_handed and hand_use != HandUse.MAIN_HAND
 
 
 ## "slash" -> "sword/slash" (se a arma tem library própria). Sem library, devolve o nome como está.
@@ -84,11 +116,9 @@ func anim_name(short_name: StringName) -> StringName:
 func validate(player: AnimationPlayer) -> PackedStringArray:
 	_sync_attacks()
 	var issues := PackedStringArray()
-	if id == &"":
-		issues.append("'id' vazio (ele também é o nome da library de animações).")
 	if weapon_type != WeaponAnimCatalog.ALL and not WeaponAnimCatalog.WEAPON_TYPES.has(weapon_type):
 		issues.append("'weapon_type' ('%s') não existe em WeaponAnimCatalog.WEAPON_TYPES." % weapon_type)
-	if light_chain.is_empty():
+	if light_chain.is_empty() and offhand_action == null:
 		issues.append("'light_chain' vazio: a arma não ataca.")
 
 	_check_anim(player, idle_animation, "idle_animation", true, issues)
@@ -176,6 +206,8 @@ func _set(property: StringName, value: Variant) -> bool:
 		&"animation_library_resource":   # nome antigo do campo `animations`
 			animations = value
 			return true
-		&"animation_library":            # nome antigo (texto): agora a library se chama `id`
+		&"animation_library":            # nome antigo (texto): a library usa o nome do arquivo
+			return true
+		&"id":                           # removido: o ID fica só no item (HandItemData)
 			return true
 	return false

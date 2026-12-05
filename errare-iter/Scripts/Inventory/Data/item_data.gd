@@ -1,7 +1,7 @@
 class_name ItemData
 extends Resource
 ## Um tipo de item (um .tres por item). Base de todos os itens: chaves, consumíveis, materiais...
-## Equipamentos usam EquipmentData; armas, WeaponItemData.
+## Equipamentos usam EquipmentData; itens de mão (armas, tocha, vela...), HandItemData.
 ##
 ## Criar um item novo: FileSystem > botão direito > New Resource > ItemData (ou uma subclasse),
 ## preencher e salvar. Nenhum enum ou lista central precisa ser alterado.

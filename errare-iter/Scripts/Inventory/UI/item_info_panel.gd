@@ -127,8 +127,8 @@ func _stats_text(item: InventoryItem) -> String:
 	var d := item.data
 	var t := ""
 	var current := inventory.compare_target(item)
-	if d is WeaponItemData:
-		t += _weapon_text(d as WeaponItemData, current)
+	if d is HandItemData:
+		t += _weapon_text(d as HandItemData, current)
 	if d is EquipmentData:
 		t += _modifiers_text(d as EquipmentData)
 		t += _effects_text("Efeitos", (d as EquipmentData).effects)
@@ -140,7 +140,7 @@ func _stats_text(item: InventoryItem) -> String:
 	return t
 
 
-func _weapon_text(w: WeaponItemData, current: InventoryItem) -> String:
+func _weapon_text(w: HandItemData, current: InventoryItem) -> String:
 	var damages := w.hit_damages()
 	if damages.is_empty():
 		return ""
@@ -148,11 +148,11 @@ func _weapon_text(w: WeaponItemData, current: InventoryItem) -> String:
 	for v in damages:
 		parts.append(str(roundi(v)))
 	var t := "Dano por golpe: [b]%s[/b]" % " / ".join(parts)
-	if current != null and current.data is WeaponItemData:
-		var cur := (current.data as WeaponItemData).hit_damages()
+	if current != null and current.data is HandItemData:
+		var cur := (current.data as HandItemData).hit_damages()
 		if not cur.is_empty():
 			t += "  " + _delta(damages[0] - cur[0], false, 0)
-	if w.two_handed:
+	if w.is_two_handed():
 		t += "\n[color=%s]Usa as duas mãos[/color]" % DIM
 	return t + "\n\n"
 

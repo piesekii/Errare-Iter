@@ -11,7 +11,9 @@ extends CanvasLayer
 ## Como os nodes são achados (pode mover/renomear o resto à vontade):
 ##  • "Tela"          → Control raiz do inventário (mostra/esconde ao abrir).
 ##  • "CintoHUD"      → HUD do cinto visível durante o jogo (opcional).
-##  • "Mensagem"      → Label de avisos (opcional).
+##  • "Historico"     → ActionLog: histórico de ações no canto (pegou, largou, equipou, acertou...).
+##  • "Mensagem"      → Label de avisos (opcional, em qualquer nível; só usado se não houver "Historico").
+##                      Dentro de uma moldura (PanelContainer...), a moldura aparece/some junto.
 ##  • InventoryGridView, ItemInfoPanel, PopupMenu → o primeiro de cada tipo dentro de "Tela".
 ##  • EquipmentSlotView / BeltSlotView → todos, em qualquer lugar (o slot/índice vem do Inspector).
 ##
@@ -23,6 +25,7 @@ enum Action { USE, EQUIP, UNEQUIP, BELT, ROTATE, SPLIT, DROP }
 const ROOT_NAME := "Tela"
 const HUD_NAME := "CintoHUD"
 const MESSAGE_NAME := "Mensagem"
+const LOG_NAME := "Historico"
 
 ## Vazio = procura um PlayerInventory no Player (GlobalPlayerVariables) ou nos irmãos.
 @export var inventory: PlayerInventory
@@ -34,7 +37,8 @@ const MESSAGE_NAME := "Mensagem"
 @export var show_belt_hud: bool = true
 
 @export_group("Editor")
-## Cria a árvore de nodes da UI nesta cena. Não sobrescreve: se "Tela" já existir, apague antes.
+## Cria a árvore de nodes da UI nesta cena. Não sobrescreve: se "Tela" já existir, só cria o que faltar
+## (ex.: o "Historico").
 @export_tool_button("Gerar nodes da UI", "Add") var _generate_button: Callable = _editor_generate
 
 var is_open := false
@@ -43,7 +47,9 @@ var _root: Control
 var _grid_view: InventoryGridView
 var _info: ItemInfoPanel
 var _menu: PopupMenu
+var _log: ActionLog
 var _message: Label
+var _message_box: Control          # o que aparece/some: a moldura da mensagem (ou o próprio Label)
 var _message_tween: Tween
 var _hud: Control
 var _hover_item: InventoryItem
@@ -113,7 +119,12 @@ func _set_open(value: bool) -> void:
 func _bind_nodes() -> bool:
 	_root = get_node_or_null(ROOT_NAME) as Control
 	_hud = get_node_or_null(HUD_NAME) as Control
-	_message = get_node_or_null(MESSAGE_NAME) as Label
+	_log = find_child(LOG_NAME, true, false) as ActionLog
+	_message = find_child(MESSAGE_NAME, true, false) as Label
+	_message_box = _top_control_of(_message)
+	if _log == null and _message == null:
+		_log = ActionLog.create_default()   # cena sem nenhum dos dois: histórico padrão
+		add_child(_log)
 	if _root == null:
 		push_error("InventoryUI: falta o Control \"%s\"." % ROOT_NAME)
 		return false
@@ -126,8 +137,8 @@ func _bind_nodes() -> bool:
 	if _menu == null:
 		_menu = PopupMenu.new()
 		_root.add_child(_menu)
-	if _message != null:
-		_message.modulate.a = 0.0
+	if _message_box != null:
+		_message_box.modulate.a = 0.0
 
 	_grid_view.bind(inventory)
 	_connect_item_signals(_grid_view)
@@ -241,16 +252,30 @@ func _on_menu_action(id: int) -> void:
 	_menu_item = null
 
 
-func show_message(text: String) -> void:
+## Mensagens do inventário vão para o histórico (ou, sem ele, para o Label "Mensagem").
+func show_message(text: String, key: String = "", amount: float = 0.0, category: StringName = &"") -> void:
+	if _log != null:
+		_log.add_entry(text, key, amount, category)
+		return
 	if _message == null:
 		return
-	_message.text = text
-	_message.modulate.a = 1.0
+	_message.text = text.replace("{amount}", str(roundi(amount))).replace("{count}", "")
+	_message_box.modulate.a = 1.0
 	if _message_tween != null and _message_tween.is_valid():
 		_message_tween.kill()
 	_message_tween = create_tween()
 	_message_tween.tween_interval(2.0)
-	_message_tween.tween_property(_message, "modulate:a", 0.0, 0.6)
+	_message_tween.tween_property(_message_box, "modulate:a", 0.0, 0.6)
+
+
+## Ancestral de `node` que é filho direto desta UI (a moldura inteira), ou o próprio node.
+func _top_control_of(node: Control) -> Control:
+	if node == null:
+		return null
+	var n: Node = node
+	while n.get_parent() != null and n.get_parent() != self:
+		n = n.get_parent()
+	return n as Control if n is Control and n.get_parent() == self else node
 
 
 # ================================================================ gerar no editor
@@ -260,11 +285,14 @@ func _editor_generate() -> void:
 	if scene_root == null:
 		push_warning("InventoryUI: abra a cena no editor para gerar os nodes.")
 		return
-	if get_node_or_null(ROOT_NAME) != null:
-		push_warning("InventoryUI: \"%s\" já existe. Apague-o (e CintoHUD/Mensagem) para gerar de novo." % ROOT_NAME)
-		return
 	var before := get_children()
-	_build()
+	if get_node_or_null(ROOT_NAME) != null:
+		if find_child(LOG_NAME, true, false) != null:
+			push_warning("InventoryUI: \"%s\" já existe. Apague-o (e CintoHUD/Historico) para gerar de novo." % ROOT_NAME)
+			return
+		add_child(ActionLog.create_default())   # cena antiga: só falta o histórico
+	else:
+		_build()
 	for c in get_children():
 		if not before.has(c):
 			_set_owner_recursive(c, scene_root)
@@ -340,15 +368,7 @@ func _build() -> void:
 	menu.name = "MenuAcoes"
 	root.add_child(menu)
 
-	var msg := Label.new()
-	msg.name = MESSAGE_NAME
-	msg.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	msg.offset_top = -90
-	msg.offset_bottom = -60
-	msg.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	msg.add_theme_font_size_override("font_size", 18)
-	add_child(msg)   # fora da "Tela": aparece também com o inventário fechado
+	add_child(ActionLog.create_default())   # fora da "Tela": aparece também com o inventário fechado
 
 	var hud := HBoxContainer.new()
 	hud.name = HUD_NAME

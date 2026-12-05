@@ -3,11 +3,12 @@ extends EditorScenePostImport
 
 const BUTTON_DEFAULT_PRESS_DEPTH := 0.015  # quanto o botão afunda (em metros)
 const BUTTON_DEFAULT_DURATION := 0.22      # duração total (ida e volta) em segundos
-const INTERACTABLE_SCRIPT := "res://Scripts/Components/InteractableComponent.gd"
-const PICKABLE_SCRIPT := "res://Scripts/Classes/PickableItem.gd"
-const DOOR_SCRIPT := "res://Scripts/Components/DoorComponent.gd"   # ajuste o caminho
-const LIGHT_SWITCH_SCRIPT := "res://Scripts/Classes/LightSwitch.gd"   # ajuste o caminho
-const BUTTON_SCRIPT := "res://Scripts/Components/ButtonComponent.gd"  # ajuste o caminho
+# Scripts por UID (não quebram se o arquivo for renomeado/movido no Godot).
+const INTERACTABLE_SCRIPT := "uid://cskapoa1o852u"   # InteractableComponent
+const PICKABLE_SCRIPT := "uid://dkcp53becr3ti"       # PickableBody
+const DOOR_SCRIPT := "uid://dq1tdq5pdlgka"           # DoorComponent
+const LIGHT_SWITCH_SCRIPT := "uid://bpnsh2hnrvxqp"   # LightSwitch
+const BUTTON_SCRIPT := "uid://cbeq6jxbj5lie"         # InteractiveButton
 const PREFIX := "I_PK"
 # --- Itens (I_PK): "I_PK_CanGiantLobster_01" procura "CanGiantLobster.tres" em ITEMS_DATA_DIR
 # (subpastas incluídas, maiúsculas/minúsculas tanto faz) e liga no PickableBody. A cena do item é
@@ -102,7 +103,7 @@ const COLLECTION_PROP := "collection"
 const GRASS_PREFIX := "Grass"
 const GRASS_COLLECTION := "Grass"
 const GRASS_SHADER := "res://Shaders/Grass.gdshader"
-const GRASS_SCRIPT := "res://Scripts/Classes/grass_field.gd"
+const GRASS_SCRIPT := "uid://3wotnn4ai1qu"           # GrassField
 ## Lado (m) de cada pedaço: pedaços longe da câmera nem são desenhados.
 const GRASS_CHUNK_SIZE := 16.0
 ## Distância em que um pedaço some (maior que o fade_end do shader + meio pedaço).
@@ -783,7 +784,6 @@ func _link_item_data(body: RigidBody3D, pickable_name: String) -> void:
 	if data == null:
 		push_warning("[PostImport] %s não é um ItemData." % path)
 		return
-	body.set("has_item_id", true)
 	body.set("id_item", data)
 	_items_linked += 1
 	_save_item_scene(body, data)

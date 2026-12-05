@@ -16,7 +16,6 @@ height = 1.3076813
 [node name="PickableRustedMace" type="RigidBody3D" unique_id=1597323609]
 mass = 20.0
 script = ExtResource("1_mje35")
-has_item_id = true
 id_item = ExtResource("2_sd6ef")
 metadata/_custom_type_script = "uid://dkcp53becr3ti"
 

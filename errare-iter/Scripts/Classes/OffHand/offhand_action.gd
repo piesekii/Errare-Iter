@@ -1,6 +1,6 @@
 class_name OffHandAction
 extends Resource
-## O que o botão da mão esquerda faz com um item (campo `offhand_action` do EquipmentData).
+## O que o botão da mão esquerda faz com um item (campo `offhand_action` do WeaponData do item).
 ##
 ## Esta classe base = os golpes da própria arma (ex.: adaga curta): repassa o botão para o
 ## MeleeController da mão esquerda (toque = golpe, segurar = carregar, se a arma tiver).

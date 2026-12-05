@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dogecghwoy4sa"]
+
+[ext_resource type="Script" uid="uid://dkcp53becr3ti" path="res://Scripts/Classes/PickableItem.gd" id="1_yd815"]
+[ext_resource type="Resource" uid="uid://n7omkmnyxpu0" path="res://Player/Hand/LeftHand/Equipament/Shuriken/itemData_Shuriken.tres" id="2_d3cpy"]
+[ext_resource type="PackedScene" uid="uid://b0jj3svh4ouw0" path="res://Player/Hand/LeftHand/Equipament/Shuriken/shuriken.tscn" id="2_drkoe"]
+[ext_resource type="Script" uid="uid://cskapoa1o852u" path="res://Scripts/Components/InteractableComponent.gd" id="4_d3cpy"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_uud5k"]
+height = 0.06829834
+radius = 0.18701172
+
+[node name="pickable_Shuriken" type="RigidBody3D" unique_id=816326652]
+script = ExtResource("1_yd815")
+id_item = ExtResource("2_d3cpy")
+metadata/_custom_type_script = "uid://dkcp53becr3ti"
+
+[node name="Shuriken" parent="." unique_id=101621351 instance=ExtResource("2_drkoe")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1948917215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.002447486, 0)
+shape = SubResource("CylinderShape3D_uud5k")
+
+[node name="InteractableComponent" type="Node" parent="." unique_id=1091489762]
+script = ExtResource("4_d3cpy")
+metadata/_custom_type_script = "uid://cskapoa1o852u"

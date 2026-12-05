@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="HandItemData" format=3 uid="uid://c3fl0a4rcda3u"]
+
+[ext_resource type="Script" uid="uid://hvqqin4ruwsm" path="res://Scripts/Inventory/Effects/item_effect.gd" id="1_25n2j"]
+[ext_resource type="Script" uid="uid://6wmfyb6f48vg" path="res://Scripts/Inventory/Stats/stat_modifier.gd" id="2_hbl77"]
+[ext_resource type="Script" uid="uid://bdhleskup6rhf" path="res://Scripts/Inventory/Data/weapon_item_data.gd" id="3_gvf6c"]
+[ext_resource type="Resource" uid="uid://crorlgt3a2nr6" path="res://Player/Hand/LeftHand/Equipament/HandCandle/weaponData_HandCandle.tres" id="4_25n2j"]
+
+[resource]
+script = ExtResource("3_gvf6c")
+weapon = ExtResource("4_25n2j")
+slot = 0
+id = &"HandCandle"
+display_name = "Magic Candle"
+description = "A magic, lit candle"
+lore = "After the Great Arcanaburst, there was a boom in magical research in Ciszor. One such invention was the Magic Candle, developed by Trigh. Reserved mostly for the elite due to its high manufacturing cost, it helped many apprentices and scribes avoid having to worry about fire or wax on their books and scrolls."
+world_scene_path = "uid://cktvq68jm2dva"
+metadata/_custom_type_script = "uid://bdhleskup6rhf"

@@ -12,8 +12,10 @@ signal inventory_changed
 signal equipment_changed(slot: int)
 signal belt_changed
 signal item_used(data: ItemData)
-## Mensagem curta para o jogador ("Sem espaço", "A vida já está cheia"...).
-signal message(text: String)
+## Mensagem curta para o jogador ("Sem espaço", "Pegou Adaga"...). Vai para o histórico da InventoryUI.
+## `key` agrupa repetições na mesma linha (vazio = o próprio texto); `amount` soma em {amount};
+## `category` escolhe a cor da moldura no histórico (picked, dropped, hit... vazio = aviso comum).
+signal message(text: String, key: String, amount: float, category: StringName)
 
 ## Ações de input criadas se não existirem no Input Map (troque as teclas lá depois).
 const DEFAULT_ACTIONS := {
@@ -41,6 +43,21 @@ const DEFAULT_ACTIONS := {
 ## De onde os itens largados saem. Vazio = mão do jogador (GlobalPlayerVariables.player_hand).
 @export var drop_point: Node3D
 
+@export_group("Histórico (textos)")
+## %s = nome do item/objeto/inimigo. {amount} = soma (dano). {count} = " x3" nas repetições.
+@export var text_picked: String = "Grabbed %s"
+@export var text_stored: String = "Stored %s"
+@export var text_dropped: String = "Dropped %s"
+@export var text_equipped: String = "Equiped %s"
+@export var text_unequipped: String = "Unequiped %s"
+@export var text_holding: String = "Holding %s"
+@export var text_released: String = "Released %s"
+@export var text_thrown: String = "Throwed %s"
+@export var text_hit: String = "Hit %s{count}: -{amount}"
+@export var text_killed: String = "Killed %s"
+## Mostra no histórico o dano causado a inimigos.
+@export var log_hits: bool = true
+
 @export_group("Referências (vazio = procura nos irmãos)")
 @export var melee: MeleeController
 @export var health: HealthComponent
@@ -56,6 +73,7 @@ var player: Player
 
 var _unarmed: WeaponData           # arma da mão vazia (punhos): a do MeleeController no início
 var _active: Dictionary = {}       # InventoryItem equipado -> true (bônus e efeitos ligados)
+var _enemy_hp: Dictionary = {}     # id do inimigo -> vida depois do último acerto (histórico de dano)
 
 
 func _ready() -> void:
@@ -98,7 +116,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed(&"belt_next"):
 		belt.cycle()
 	elif event.is_action_pressed(&"inventory_store"):
-		store_carried_item()
+		if store_carried_item():
+			get_viewport().set_input_as_handled()   # a mesma tecla não interage com o objeto guardado
 	elif event.is_action_pressed(&"weapon_holster"):
 		toggle_holster()
 
@@ -189,7 +208,7 @@ func equip(item: InventoryItem, slot: int = -1) -> bool:
 	var displaced: Array[InventoryItem] = []
 	if old != null and not swap_old:
 		displaced.append(old)
-	if slot == Equipment.SlotId.RIGHT_HAND and (item.data as EquipmentData).two_handed:
+	if slot == Equipment.SlotId.RIGHT_HAND and (item.data as EquipmentData).is_two_handed():
 		var off := equipment.get_item(Equipment.SlotId.LEFT_HAND)
 		if off != null and off != item:
 			displaced.append(off)
@@ -218,6 +237,7 @@ func equip(item: InventoryItem, slot: int = -1) -> bool:
 	if from_slot >= 0:
 		_set_slot(from_slot, old if swap_old else null)
 	_set_slot(slot, item)
+	notify(text_equipped % item.data.display_name, "", 0.0, &"equipped")
 	return true
 
 
@@ -236,6 +256,7 @@ func unequip(slot: int, cell: Vector2i = Vector2i(-1, -1), is_rotated: bool = fa
 			return false
 		grid.place(item, spot.cell, spot.rotated)
 	_set_slot(slot, null)
+	notify(text_unequipped % item.data.display_name, "", 0.0, &"unequipped")
 	return true
 
 
@@ -311,19 +332,45 @@ func drop_item(item: InventoryItem) -> bool:
 		var node := scene.instantiate() as Node3D
 		root.add_child(node)
 		node.global_position = origin + Vector3(randf_range(-0.1, 0.1), 0.05 * i, randf_range(-0.1, 0.1))
+	notify(_with_count(text_dropped % item.data.display_name, item.count), "", 0.0, &"dropped")
 	return true
+
+
+## Gasta `amount` do item equipado no slot (ex.: adagas de arremesso). Zerou: o slot fica vazio.
+func consume_equipped(slot: int, amount: int = 1) -> void:
+	var it := equipment.get_item(slot)
+	if it == null:
+		return
+	it.count -= amount
+	if it.count <= 0:
+		_set_slot(slot, null)
+	else:
+		equipment_changed.emit(slot)
+
+
+## Item igual ao de uma das mãos e com espaço na pilha (ex.: pegar de volta uma adaga arremessada):
+## vai direto para a pilha da mão. Devolve false se não coube (aí ele é pego normalmente).
+func add_to_equipped_stack(data: ItemData, amount: int = 1) -> bool:
+	for slot in [Equipment.SlotId.LEFT_HAND, Equipment.SlotId.RIGHT_HAND]:
+		var it := equipment.get_item(slot)
+		if it != null and it.data.is_same(data) and it.space_left() >= amount:
+			it.count += amount
+			equipment_changed.emit(slot)
+			notify(text_picked % data.display_name, "", 0.0, &"picked")
+			return true
+	return false
 
 
 ## Guarda o objeto que o jogador está segurando (PickableBody com ItemData).
 func store_carried_item() -> bool:
 	var body := GlobalPlayerVariables.item_being_carried
-	if body == null or not body.has_item_id or body.id_item == null:
+	if body == null or body.id_item == null:
 		return false
 	if add_item(body.id_item) > 0:
 		return false
 	body.drop()
 	body.queue_free()
-	notify("Guardado: %s." % body.id_item.display_name)
+	notify(text_stored % body.id_item.display_name, "", 0.0, &"stored")
 	return true
 
 
@@ -350,8 +397,19 @@ func add_timed_modifiers(modifiers: Array, seconds: float) -> void:
 	get_tree().create_timer(seconds, false).timeout.connect(func() -> void: stats.remove_modifiers(token))
 
 
-func notify(text: String) -> void:
-	message.emit(text)
+func notify(text: String, key: String = "", amount: float = 0.0, category: StringName = &"warning") -> void:
+	message.emit(text, key, amount, category)
+
+
+## Histórico de objetos carregados com as mãos: verb = "holding", "released" ou "thrown".
+func log_carry(body: PickableBody, verb: StringName) -> void:
+	if body == null:
+		return
+	var fmt: String = {&"holding": text_holding, &"released": text_released, &"thrown": text_thrown}.get(verb, "%s")
+	var category := verb
+	if verb == &"holding" and body.id_item != null:
+		category = &"holding_storable"   # dá para guardar no inventário (E): moldura de outra cor
+	notify(fmt % body.get_display_name(), "", 0.0, category)
 
 
 # ================================================================ interno
@@ -407,8 +465,8 @@ func _sync_weapon() -> void:
 		return
 	var right := equipment.get_item(Equipment.SlotId.RIGHT_HAND)
 	var weapon_data: WeaponData = _unarmed
-	if right != null and right.data is WeaponItemData and (right.data as WeaponItemData).weapon != null:
-		weapon_data = (right.data as WeaponItemData).weapon
+	if right != null and right.data is HandItemData and (right.data as HandItemData).weapon != null:
+		weapon_data = (right.data as HandItemData).weapon
 	if weapon_data != null:
 		melee.equip(weapon_data)
 	else:
@@ -416,9 +474,38 @@ func _sync_weapon() -> void:
 
 
 func _on_hit_landed(hit: HitData) -> void:
+	_log_hit(hit)
 	for item: InventoryItem in _active:
 		for effect in _effects_of(item):
 			effect.on_hit_landed(self, item, hit)
+
+
+## Dano em inimigos vai para o histórico (acertos seguidos no mesmo inimigo somam na mesma linha).
+func _log_hit(hit: HitData) -> void:
+	if not log_hits or not hit.reactive or hit.collider == null or not is_instance_valid(hit.collider):
+		return
+	var receiver := HitReceiver.find_for(hit.collider)
+	var enemy := receiver.get_parent() as Enemy if receiver != null else null
+	if enemy == null:
+		return
+	if receiver.health != null and receiver.health.is_dead and not hit.killed:
+		return   # golpe no corpo
+	var enemy_name := enemy.data.get_display_name() if enemy.data != null else String(enemy.name)
+	var id := enemy.get_instance_id()
+	var dealt := hit.damage
+	if receiver.health != null:
+		if hit.killed:   # golpe final: conta só a vida que restava (sem o excesso)
+			dealt = minf(dealt, float(_enemy_hp.get(id, receiver.health.max_health)))
+			_enemy_hp.erase(id)
+		else:
+			_enemy_hp[id] = receiver.health.health
+	notify(text_hit % enemy_name, "hit:%d" % id, dealt, &"hit")
+	if hit.killed:
+		notify(text_killed % enemy_name, "", 0.0, &"killed")
+
+
+func _with_count(text: String, count: int) -> String:
+	return text + (" (%d)" % count if count > 1 else "")
 
 
 func _on_damaged(amount: float, hit: HitData) -> void:

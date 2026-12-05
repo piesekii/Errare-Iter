@@ -91,16 +91,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-89), deg_to_rad(89))
 
 	if Input.is_action_just_pressed("drop_item"):
-		if GlobalPlayerVariables.item_being_carried:
-			GlobalPlayerVariables.item_being_carried.drop()
+		var carried := GlobalPlayerVariables.item_being_carried as PickableBody
+		if carried:
+			carried.drop()
+			_log_carry(carried, &"released")
 	elif Input.is_action_just_pressed("throw_item"):
-		if GlobalPlayerVariables.item_being_carried:
-			GlobalPlayerVariables.item_being_carried.throw(-%Camera3D.global_transform.basis.z)
-	#if Input.is_action_just_pressed("interact"):
-		#if GlobalPlayerVariables.item_being_carried:
-			#var inventory = find_child("Inventory", true)
-			#inventory.add_item(GlobalPlayerVariables.item_being_carried.id_item)
-			#GlobalPlayerVariables.item_being_carried.queue_free()
+		var carried := GlobalPlayerVariables.item_being_carried as PickableBody
+		if carried:
+			carried.throw(-%Camera3D.global_transform.basis.z)
+			_log_carry(carried, &"thrown")
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -243,3 +242,8 @@ func _handle_crouch(delta) -> void:
 func deactivate_shaders() -> void:
 	for i in %Shaders.get_children():
 		i.visible = !i.visible
+
+
+func _log_carry(body: PickableBody, verb: StringName) -> void:
+	if GlobalInventory.inventory != null:
+		GlobalInventory.inventory.log_carry(body, verb)

@@ -2,15 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://cmtge80a24b0t" path="res://Levels/FirstCavern/FirstCavern.blend" id="1_fxqwl"]
 [ext_resource type="PackedScene" uid="uid://bxai0tougsw4o" path="res://Player/player.tscn" id="2_d5p5w"]
-[ext_resource type="Material" uid="uid://0fb206pldg5n" path="res://Shaders/Materials/PaintingShaderCave.tres" id="2_o5bvo"]
-[ext_resource type="Shader" uid="uid://bs4ckdatgnqy3" path="res://Shaders/Painting.gdshader" id="3_jsdw0"]
+[ext_resource type="Material" uid="uid://0fb206pldg5n" path="res://Assets/Shaders/Materials/PaintingShaderCave.tres" id="2_o5bvo"]
+[ext_resource type="Shader" uid="uid://bs4ckdatgnqy3" path="res://Assets/Shaders/Painting.gdshader" id="3_jsdw0"]
 [ext_resource type="Texture2D" uid="uid://47he2tbx4vfw" path="res://Levels/Assets/textures/DeadBodyClothDithered-001.png" id="4_2fcjs"]
-[ext_resource type="Shader" uid="uid://c5qxnoham3l03" path="res://Shaders/Grass.gdshader" id="4_l4wva"]
+[ext_resource type="Shader" uid="uid://c5qxnoham3l03" path="res://Assets/Shaders/Grass.gdshader" id="4_l4wva"]
 [ext_resource type="Script" uid="uid://ca5ohp274jxgb" path="res://Scripts/Classes/grass_material_applier.gd" id="4_vmtn5"]
 [ext_resource type="PackedScene" uid="uid://rm2bebvf3dh5" path="res://Enemies/ScavengerBug/Scenes/scavanger_bug.tscn" id="5_mj4oe"]
 [ext_resource type="Texture2D" uid="uid://ci25mpvv4ch8l" path="res://Levels/FirstCavern/FirstCavern_Branch_T_01.png" id="5_vmtn5"]
 [ext_resource type="PackedScene" uid="uid://ylaltplkb27" path="res://Player/Hand/RightHand/Weapons/RustedMace/pickable_rusted_mace.tscn" id="9_5haop"]
 [ext_resource type="PackedScene" uid="uid://cktvq68jm2dva" path="res://Player/Hand/LeftHand/Equipament/HandCandle/pickable_handCandle.tscn" id="11_2fcjs"]
+[ext_resource type="PackedScene" uid="uid://dogecghwoy4sa" path="res://Player/Hand/LeftHand/Equipament/Shuriken/pickable_shuriken.tscn" id="11_m2314"]
 
 [sub_resource type="Environment" id="Environment_o5bvo"]
 background_mode = 1
@@ -352,73 +353,6 @@ shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
 shader_parameter/ambient_strength = 0.25
 shader_parameter/ambient_softness = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2fcjs"]
-resource_name = "Grama_Grass"
-render_priority = 0
-shader = ExtResource("4_l4wva")
-shader_parameter/albedo_color = Color(1, 1, 1, 1)
-shader_parameter/albedo_texture = ExtResource("5_vmtn5")
-shader_parameter/albedo_nearest = false
-shader_parameter/alpha_cut = 0.314000014915
-shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
-shader_parameter/root_color_variation = 0.15
-shader_parameter/tip_color = Color(1, 1, 1, 1)
-shader_parameter/color_gradient_power = 4.0
-shader_parameter/blade_height = 3.8645344
-shader_parameter/bend_curve = 2.0
-shader_parameter/normal_up = 0.6
-shader_parameter/wind_direction = Vector2(1, 0.3)
-shader_parameter/wind_strength = 0.25
-shader_parameter/wind_speed = 1.2
-shader_parameter/wind_scale = 0.15
-shader_parameter/gust_contrast = 1.5
-shader_parameter/sway_strength = 0.04
-shader_parameter/sway_speed = 2.0
-shader_parameter/tramplers = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/trample_strength = 0.8
-shader_parameter/trample_flatten = 0.7
-shader_parameter/trample_height = 1.0
-shader_parameter/sss_enabled = true
-shader_parameter/sss_color = Color(0.75, 0.95, 0.35, 1)
-shader_parameter/sss_strength = 0.8
-shader_parameter/sss_power = 4.0
-shader_parameter/sss_distortion = 0.3
-shader_parameter/fade_start = 25.0
-shader_parameter/fade_end = 35.0
-shader_parameter/brush_texture = SubResource("NoiseTexture2D_pikoi")
-shader_parameter/brush_triplanar = false
-shader_parameter/brush_scale = 1.0
-shader_parameter/brush_speed = Vector2(0.02, 0.01)
-shader_parameter/brush_fps = 0.0
-shader_parameter/brush_nearest = true
-shader_parameter/half_lambert = true
-shader_parameter/brush_light_strength = 0.25
-shader_parameter/band_count = 1
-shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
-shader_parameter/band_softness = 0.20000000298023
-shader_parameter/shadows_affect_bands = true
-shader_parameter/use_gradient = false
-shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
-shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
-shader_parameter/wiggle_strength = 0.10000000149012
-shader_parameter/wiggle_scale = 4.15
-shader_parameter/wiggle_speed = Vector2(0.71, 0.095)
-shader_parameter/rim_enabled = true
-shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
-shader_parameter/rim_strength = 0.6
-shader_parameter/rim_power = 3.0
-shader_parameter/rim_threshold = 0.5
-shader_parameter/rim_only_in_shadow = true
-shader_parameter/specular_enabled = false
-shader_parameter/specular_color = Color(1, 1, 1, 1)
-shader_parameter/specular_size = 0.2
-shader_parameter/specular_strength = 0.5
-shader_parameter/custom_ambient = false
-shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
-shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
-shader_parameter/ambient_strength = 0.25
-shader_parameter/ambient_softness = 1.0
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m2314"]
 resource_name = "Grama_Grass"
 render_priority = 0
@@ -431,7 +365,7 @@ shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
 shader_parameter/root_color_variation = 0.15
 shader_parameter/tip_color = Color(1, 1, 1, 1)
 shader_parameter/color_gradient_power = 4.0
-shader_parameter/blade_height = 3.11151
+shader_parameter/blade_height = 3.8645344
 shader_parameter/bend_curve = 2.0
 shader_parameter/normal_up = 0.6
 shader_parameter/wind_direction = Vector2(1, 0.3)
@@ -498,7 +432,7 @@ shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
 shader_parameter/root_color_variation = 0.15
 shader_parameter/tip_color = Color(1, 1, 1, 1)
 shader_parameter/color_gradient_power = 4.0
-shader_parameter/blade_height = 4.260169
+shader_parameter/blade_height = 3.11151
 shader_parameter/bend_curve = 2.0
 shader_parameter/normal_up = 0.6
 shader_parameter/wind_direction = Vector2(1, 0.3)
@@ -565,7 +499,7 @@ shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
 shader_parameter/root_color_variation = 0.15
 shader_parameter/tip_color = Color(1, 1, 1, 1)
 shader_parameter/color_gradient_power = 4.0
-shader_parameter/blade_height = 3.8645344
+shader_parameter/blade_height = 4.260169
 shader_parameter/bend_curve = 2.0
 shader_parameter/normal_up = 0.6
 shader_parameter/wind_direction = Vector2(1, 0.3)
@@ -632,7 +566,7 @@ shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
 shader_parameter/root_color_variation = 0.15
 shader_parameter/tip_color = Color(1, 1, 1, 1)
 shader_parameter/color_gradient_power = 4.0
-shader_parameter/blade_height = 3.11151
+shader_parameter/blade_height = 3.8645344
 shader_parameter/bend_curve = 2.0
 shader_parameter/normal_up = 0.6
 shader_parameter/wind_direction = Vector2(1, 0.3)
@@ -699,7 +633,7 @@ shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
 shader_parameter/root_color_variation = 0.15
 shader_parameter/tip_color = Color(1, 1, 1, 1)
 shader_parameter/color_gradient_power = 4.0
-shader_parameter/blade_height = 4.260169
+shader_parameter/blade_height = 3.11151
 shader_parameter/bend_curve = 2.0
 shader_parameter/normal_up = 0.6
 shader_parameter/wind_direction = Vector2(1, 0.3)
@@ -766,7 +700,7 @@ shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
 shader_parameter/root_color_variation = 0.15
 shader_parameter/tip_color = Color(1, 1, 1, 1)
 shader_parameter/color_gradient_power = 4.0
-shader_parameter/blade_height = 3.8645344
+shader_parameter/blade_height = 4.260169
 shader_parameter/bend_curve = 2.0
 shader_parameter/normal_up = 0.6
 shader_parameter/wind_direction = Vector2(1, 0.3)
@@ -833,7 +767,7 @@ shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
 shader_parameter/root_color_variation = 0.15
 shader_parameter/tip_color = Color(1, 1, 1, 1)
 shader_parameter/color_gradient_power = 4.0
-shader_parameter/blade_height = 3.11151
+shader_parameter/blade_height = 3.8645344
 shader_parameter/bend_curve = 2.0
 shader_parameter/normal_up = 0.6
 shader_parameter/wind_direction = Vector2(1, 0.3)
@@ -900,7 +834,7 @@ shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
 shader_parameter/root_color_variation = 0.15
 shader_parameter/tip_color = Color(1, 1, 1, 1)
 shader_parameter/color_gradient_power = 4.0
-shader_parameter/blade_height = 3.8645344
+shader_parameter/blade_height = 3.11151
 shader_parameter/bend_curve = 2.0
 shader_parameter/normal_up = 0.6
 shader_parameter/wind_direction = Vector2(1, 0.3)
@@ -1034,7 +968,7 @@ shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
 shader_parameter/root_color_variation = 0.15
 shader_parameter/tip_color = Color(1, 1, 1, 1)
 shader_parameter/color_gradient_power = 4.0
-shader_parameter/blade_height = 4.260169
+shader_parameter/blade_height = 3.8645344
 shader_parameter/bend_curve = 2.0
 shader_parameter/normal_up = 0.6
 shader_parameter/wind_direction = Vector2(1, 0.3)
@@ -1156,6 +1090,73 @@ shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
 shader_parameter/ambient_strength = 0.25
 shader_parameter/ambient_softness = 1.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i586n"]
+resource_name = "Grama_Grass"
+render_priority = 0
+shader = ExtResource("4_l4wva")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("5_vmtn5")
+shader_parameter/albedo_nearest = false
+shader_parameter/alpha_cut = 0.314000014915
+shader_parameter/root_color = Color(0.8107387, 0.70252615, 0.29784042, 1)
+shader_parameter/root_color_variation = 0.15
+shader_parameter/tip_color = Color(1, 1, 1, 1)
+shader_parameter/color_gradient_power = 4.0
+shader_parameter/blade_height = 4.260169
+shader_parameter/bend_curve = 2.0
+shader_parameter/normal_up = 0.6
+shader_parameter/wind_direction = Vector2(1, 0.3)
+shader_parameter/wind_strength = 0.25
+shader_parameter/wind_speed = 1.2
+shader_parameter/wind_scale = 0.15
+shader_parameter/gust_contrast = 1.5
+shader_parameter/sway_strength = 0.04
+shader_parameter/sway_speed = 2.0
+shader_parameter/tramplers = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/trample_strength = 0.8
+shader_parameter/trample_flatten = 0.7
+shader_parameter/trample_height = 1.0
+shader_parameter/sss_enabled = true
+shader_parameter/sss_color = Color(0.75, 0.95, 0.35, 1)
+shader_parameter/sss_strength = 0.8
+shader_parameter/sss_power = 4.0
+shader_parameter/sss_distortion = 0.3
+shader_parameter/fade_start = 25.0
+shader_parameter/fade_end = 35.0
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_pikoi")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = true
+shader_parameter/half_lambert = true
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 1
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.20000000298023
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.10000000149012
+shader_parameter/wiggle_scale = 4.15
+shader_parameter/wiggle_speed = Vector2(0.71, 0.095)
+shader_parameter/rim_enabled = true
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = false
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
 [node name="FirstCavern" type="Node3D" unique_id=1008649936]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1988901441]
@@ -1167,7 +1168,7 @@ freeze = true
 
 [node name="FirstCavern" parent="." unique_id=1145575652 instance=ExtResource("1_fxqwl")]
 
-[node name="Skeleton3D" parent="FirstCavern/rig-deadbody_001" parent_id_path=PackedInt32Array(1145575652, 507400245) index="0" unique_id=2060236518]
+[node name="Skeleton3D" parent="FirstCavern/rig-deadbody_001" parent_id_path=PackedInt32Array(1145575652, 1196776087) index="0" unique_id=1879567351]
 bones/0/position = Vector3(1.0042369, -3.4272423, 6.12146)
 bones/0/rotation = Quaternion(0.45542082, 0.023993108, 0.073154576, 0.8869412)
 bones/1/position = Vector3(-3.0980577, -2.9076445, 5.2079563)
@@ -1335,57 +1336,57 @@ bones/308/rotation = Quaternion(0.051079907, 0.973252, -0.16738807, -0.14883822)
 bones/320/rotation = Quaternion(0.99007386, -0.10764126, -0.031589877, -0.08467197)
 bones/337/rotation = Quaternion(0.69158024, -0.014394767, 0.72156733, -0.029157583)
 
-[node name="DeadBodyPants" parent="FirstCavern/rig-deadbody_001/Skeleton3D" index="3" unique_id=1353212138]
+[node name="DeadBodyPants" parent="FirstCavern/rig-deadbody_001/Skeleton3D" index="3" unique_id=950441713]
 surface_material_override/0 = SubResource("ShaderMaterial_js3wb")
 
-[node name="DeadBodyShirt" parent="FirstCavern/rig-deadbody_001/Skeleton3D" index="4" unique_id=2019285359]
+[node name="DeadBodyShirt" parent="FirstCavern/rig-deadbody_001/Skeleton3D" index="4" unique_id=235102807]
 surface_material_override/0 = SubResource("ShaderMaterial_wckhn")
 
-[node name="SM_CavernMesh" parent="FirstCavern" index="10" unique_id=44270759]
+[node name="SM_CavernMesh" parent="FirstCavern" index="11" unique_id=761923871]
 surface_material_override/0 = ExtResource("2_o5bvo")
 
-[node name="AnimationPlayer" parent="FirstCavern" index="16" unique_id=1283245309]
+[node name="AnimationPlayer" parent="FirstCavern" index="17" unique_id=1936821375]
 autoplay = &"Dead"
 
-[node name="Grass" parent="FirstCavern" index="17" unique_id=476512106]
+[node name="Grass" parent="FirstCavern" index="18" unique_id=1231493736]
 script = ExtResource("4_vmtn5")
 material = SubResource("ShaderMaterial_5haop")
 
-[node name="Grass_Yellow_-1_0" parent="FirstCavern/Grass" index="0" unique_id=1782447736]
-material_override = SubResource("ShaderMaterial_2fcjs")
-
-[node name="Grass_Yellow_0_0" parent="FirstCavern/Grass" index="1" unique_id=1533729787]
+[node name="Grass_Yellow_-1_0" parent="FirstCavern/Grass" index="0" unique_id=719672536]
 material_override = SubResource("ShaderMaterial_m2314")
 
-[node name="Grass_Yellow_-1_0_2" parent="FirstCavern/Grass" index="2" unique_id=575749931]
+[node name="Grass_Yellow_0_0" parent="FirstCavern/Grass" index="1" unique_id=775766908]
 material_override = SubResource("ShaderMaterial_jee2e")
 
-[node name="Grass_Yellow_-1_0_3" parent="FirstCavern/Grass" index="3" unique_id=1926060357]
+[node name="Grass_Yellow_-1_0_2" parent="FirstCavern/Grass" index="2" unique_id=787183623]
 material_override = SubResource("ShaderMaterial_x3tve")
 
-[node name="Grass_Yellow_0_0_2" parent="FirstCavern/Grass" index="4" unique_id=1686377956]
+[node name="Grass_Yellow_-1_0_3" parent="FirstCavern/Grass" index="3" unique_id=1773407390]
 material_override = SubResource("ShaderMaterial_8qmds")
 
-[node name="Grass_Yellow_-1_0_4" parent="FirstCavern/Grass" index="5" unique_id=1719455845]
+[node name="Grass_Yellow_0_0_2" parent="FirstCavern/Grass" index="4" unique_id=546934926]
 material_override = SubResource("ShaderMaterial_o8op0")
 
-[node name="Grass_Yellow_-1_0_5" parent="FirstCavern/Grass" index="6" unique_id=1873060911]
+[node name="Grass_Yellow_-1_0_4" parent="FirstCavern/Grass" index="5" unique_id=1784750328]
 material_override = SubResource("ShaderMaterial_cwbo2")
 
-[node name="Grass_Yellow_-1_0_6" parent="FirstCavern/Grass" index="7" unique_id=2010404155]
+[node name="Grass_Yellow_-1_0_5" parent="FirstCavern/Grass" index="6" unique_id=1348877482]
 material_override = SubResource("ShaderMaterial_3n6qt")
 
-[node name="Grass_Yellow_-1_0_7" parent="FirstCavern/Grass" index="8" unique_id=816860269]
+[node name="Grass_Yellow_-1_0_6" parent="FirstCavern/Grass" index="7" unique_id=2011838958]
 material_override = SubResource("ShaderMaterial_3ws3a")
 
-[node name="Grass_Yellow_-1_0_8" parent="FirstCavern/Grass" index="9" unique_id=1707877059]
+[node name="Grass_Yellow_-1_0_7" parent="FirstCavern/Grass" index="8" unique_id=169977626]
 material_override = SubResource("ShaderMaterial_q4o5r")
 
-[node name="Grass_Yellow_-1_0_9" parent="FirstCavern/Grass" index="10" unique_id=1485065761]
+[node name="Grass_Yellow_-1_0_8" parent="FirstCavern/Grass" index="9" unique_id=1139561883]
 material_override = SubResource("ShaderMaterial_lup76")
 
-[node name="Grass_Yellow_-1_0_10" parent="FirstCavern/Grass" index="11" unique_id=507698690]
+[node name="Grass_Yellow_-1_0_9" parent="FirstCavern/Grass" index="10" unique_id=1396410309]
 material_override = SubResource("ShaderMaterial_fkqul")
+
+[node name="Grass_Yellow_-1_0_10" parent="FirstCavern/Grass" index="11" unique_id=992956868]
+material_override = SubResource("ShaderMaterial_i586n")
 
 [node name="Player" parent="." unique_id=1380664325 instance=ExtResource("2_d5p5w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.480628, -6.0374565, 6.438611)
@@ -1409,6 +1410,17 @@ light_volumetric_fog_energy = 2.655
 light_bake_mode = 1
 shadow_enabled = true
 directional_shadow_blend_splits = true
+
+[node name="pickable_Shuriken" parent="." unique_id=816326652 instance=ExtResource("11_m2314")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.684821, -7.97905, -2.7794158)
+
+[node name="pickable_Shuriken2" parent="." unique_id=1545547974 instance=ExtResource("11_m2314")]
+transform = Transform3D(-4.371139e-08, -1, 0, 0.94274765, -4.1208807e-08, 0.3335069, -0.3335069, 1.457805e-08, 0.94274765, -2.684821, -7.927081, -2.2757733)
+freeze = true
+
+[node name="pickable_Shuriken3" parent="." unique_id=1656986993 instance=ExtResource("11_m2314")]
+transform = Transform3D(-4.371139e-08, -1, 0, 0.2894616, -1.2652768e-08, 0.9571896, -0.9571896, 4.1840085e-08, 0.2894616, -2.384821, -7.927081, -2.2757733)
+freeze = true
 
 [node name="pickable_HandCandle" parent="." unique_id=354060473 instance=ExtResource("11_2fcjs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3640828, -7.97905, -2.6034694)

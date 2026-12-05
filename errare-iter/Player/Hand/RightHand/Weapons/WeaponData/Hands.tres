@@ -23,7 +23,6 @@ metadata/_custom_type_script = "uid://bbe766jy8yavj"
 
 [resource]
 script = ExtResource("4_jn1i6")
-id = &"Hands"
 weapon_type = "Unarmed"
 idle_animation = &"IdleCombat"
 light_chain = Array[ExtResource("1_4s3h7")]([ExtResource("2_uv830"), ExtResource("3_g6fc3"), SubResource("Resource_44ttu")])

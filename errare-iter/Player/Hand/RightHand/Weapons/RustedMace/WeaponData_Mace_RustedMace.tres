@@ -51,7 +51,6 @@ metadata/_custom_type_script = "uid://bbe766jy8yavj"
 
 [resource]
 script = ExtResource("3_gk2lq")
-id = &"RustedMace"
 scene = ExtResource("2_6cb8j")
 weapon_type = "Mace"
 idle_animation = &"Mace_Idle"

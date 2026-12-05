@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://bxai0tougsw4o"]
 
 [ext_resource type="Script" uid="uid://5t78tetdo37u" path="res://Scripts/Classes/Player.gd" id="1_btcbx"]
-[ext_resource type="Shader" uid="uid://dfgcfehxn8n50" path="res://Shaders/Dithering.gdshader" id="2_gwnis"]
+[ext_resource type="Shader" uid="uid://dfgcfehxn8n50" path="res://Assets/Shaders/Dithering.gdshader" id="2_gwnis"]
 [ext_resource type="Script" uid="uid://b35skh625my27" path="res://Player/melee_controler.gd" id="2_od3ui"]
 [ext_resource type="Script" uid="uid://hp08k7sd21fm" path="res://Player/hand_sway.gd" id="2_vtle1"]
 [ext_resource type="Resource" uid="uid://lk8yjmutocnp" path="res://Player/Hand/RightHand/Weapons/WeaponData/Hands.tres" id="3_00tjw"]
-[ext_resource type="Shader" uid="uid://3ethjbf2a827" path="res://Shaders/VHS.gdshader" id="4_k53q1"]
-[ext_resource type="Shader" uid="uid://dw13d647c8seb" path="res://Shaders/PlayerDamage.gdshader" id="5_k53q1"]
+[ext_resource type="Shader" uid="uid://3ethjbf2a827" path="res://Assets/Shaders/VHS.gdshader" id="4_k53q1"]
+[ext_resource type="Shader" uid="uid://dw13d647c8seb" path="res://Assets/Shaders/PlayerDamage.gdshader" id="5_k53q1"]
 [ext_resource type="PackedScene" uid="uid://dg3o0av0pbn17" path="res://Player/Hand/RightHand/right_hand_scene.tscn" id="6_fhl08"]
 [ext_resource type="Script" uid="uid://ctrjcywixc7wy" path="res://Scripts/Inventory/Logic/player_inventory.gd" id="11_b1ygp"]
 [ext_resource type="Script" uid="uid://bl5g4ekunbf27" path="res://Scripts/Inventory/Stats/stats_component.gd" id="12_o28un"]
@@ -14,11 +14,13 @@
 [ext_resource type="Script" uid="uid://b40yfb3b3nprm" path="res://Scripts/Inventory/UI/equipment_slot_view.gd" id="15_8mwp6"]
 [ext_resource type="Script" uid="uid://dim378u8tm3co" path="res://Scripts/Inventory/UI/belt_slot_view.gd" id="16_qemgg"]
 [ext_resource type="Script" uid="uid://cwjflvead4hp1" path="res://Scripts/Inventory/UI/inventory_grid_view.gd" id="17_8viyr"]
+[ext_resource type="Texture2D" uid="uid://3btddosh5ldh" path="res://Textures/RenderUIMensagemV2.png" id="18_76lrf"]
 [ext_resource type="Script" uid="uid://cmehknqca4k33" path="res://Scripts/Inventory/UI/item_info_panel.gd" id="18_sm0op"]
-[ext_resource type="Shader" uid="uid://bs4ckdatgnqy3" path="res://Shaders/Painting.gdshader" id="19_8mwp6"]
+[ext_resource type="FontFile" uid="uid://bcgxyr2cxrqvy" path="res://Assets/Fonts/Augusta.ttf" id="19_76lrf"]
 [ext_resource type="Texture2D" uid="uid://b78fjm6bf7870" path="res://Textures/T_RightHandV3-Dithered.png" id="20_qemgg"]
+[ext_resource type="Texture2D" uid="uid://bmoc7imd0gtmb" path="res://Textures/T_Wood_03.png" id="21_qemgg"]
 [ext_resource type="Script" uid="uid://d4b6tanknih06" path="res://Scripts/Tools/weapon_editor_preview.gd" id="25_8viyr"]
-[ext_resource type="Resource" uid="uid://crorlgt3a2nr6" path="res://Player/Hand/LeftHand/Equipament/HandCandle/weapon_data_HandCandle.tres" id="26_sm0op"]
+[ext_resource type="Script" uid="uid://bpsvocsn6d8vm" path="res://Scripts/Inventory/UI/action_log.gd" id="al_log"]
 [ext_resource type="Script" uid="uid://dda82qjibrxv8" path="res://Scripts/Components/HealthComponent.gd" id="hc_health"]
 [ext_resource type="Script" uid="uid://dp44iselawyo1" path="res://Scripts/Components/hit_receiver_component.gd" id="hr_receiver"]
 [ext_resource type="PackedScene" uid="uid://b5v141g5xoc1g" path="res://Player/Hand/LeftHand/left_hand_scene.tscn" id="lh_scene"]
@@ -26,6 +28,17 @@
 [ext_resource type="Script" uid="uid://bxd6fttpi1ckg" path="res://Scripts/Classes/OffHand/offhand_controller.gd" id="oh_ctrl"]
 [ext_resource type="Script" uid="uid://56fp2nh2x432" path="res://Scripts/UI/stamina_bar.gd" id="sb_bar"]
 [ext_resource type="Script" uid="uid://cydp1wt358tia" path="res://Scripts/Components/StaminaComponent.gd" id="sc_stamina"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_linha"]
+content_margin_left = 28.0
+content_margin_top = 14.0
+content_margin_right = 28.0
+content_margin_bottom = 14.0
+texture = ExtResource("18_76lrf")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_c2wqx"]
 radius = 0.05
@@ -37,63 +50,15 @@ height = 0.6727295
 [sub_resource type="SphereShape3D" id="SphereShape3D_fhl08"]
 radius = 0.08
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_v15fa"]
-noise_type = 2
-frequency = 0.0212
-fractal_weighted_strength = 0.76
-domain_warp_enabled = true
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qemgg"]
+albedo_texture = ExtResource("20_qemgg")
+metallic = 0.38
+texture_filter = 0
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_aygin"]
-noise = SubResource("FastNoiseLite_v15fa")
-seamless = true
-seamless_blend_skirt = 1.0
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_817m8"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fcwrw"]
-noise = SubResource("FastNoiseLite_817m8")
-seamless = true
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_8viyr"]
-render_priority = 0
-shader = ExtResource("19_8mwp6")
-shader_parameter/albedo_color = Color(1, 1, 1, 1)
-shader_parameter/albedo_texture = ExtResource("20_qemgg")
-shader_parameter/albedo_nearest = true
-shader_parameter/brush_texture = SubResource("NoiseTexture2D_aygin")
-shader_parameter/brush_triplanar = true
-shader_parameter/brush_scale = 4.59
-shader_parameter/brush_speed = Vector2(0.02, 0.01)
-shader_parameter/brush_fps = 0.0
-shader_parameter/brush_nearest = false
-shader_parameter/half_lambert = false
-shader_parameter/brush_light_strength = 0.858000040755
-shader_parameter/band_count = 2
-shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
-shader_parameter/band_softness = 0.02
-shader_parameter/shadows_affect_bands = true
-shader_parameter/use_gradient = true
-shader_parameter/shade_gradient = SubResource("NoiseTexture2D_fcwrw")
-shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
-shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
-shader_parameter/wiggle_strength = 0.01
-shader_parameter/wiggle_scale = 1.0
-shader_parameter/wiggle_speed = Vector2(0.03, -0.02)
-shader_parameter/rim_enabled = false
-shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
-shader_parameter/rim_strength = 0.6
-shader_parameter/rim_power = 3.0
-shader_parameter/rim_threshold = 0.5
-shader_parameter/rim_only_in_shadow = true
-shader_parameter/specular_enabled = false
-shader_parameter/specular_color = Color(1, 1, 1, 1)
-shader_parameter/specular_size = 0.2
-shader_parameter/specular_strength = 0.5
-shader_parameter/custom_ambient = true
-shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
-shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
-shader_parameter/ambient_strength = 0.25
-shader_parameter/ambient_softness = 1.0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8viyr"]
+albedo_color = Color(1, 0.22745098, 0.44313726, 1)
+albedo_texture = ExtResource("21_qemgg")
+uv1_scale = Vector3(29.43, 29.43, 29.43)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 
@@ -369,7 +334,7 @@ health = NodePath("../HealthComponent")
 [node name="StaminaComponent" type="Node" parent="." unique_id=2121668859]
 script = ExtResource("sc_stamina")
 
-[node name="MeleeControler" type="Node" parent="." unique_id=284518973 node_paths=PackedStringArray("camera", "animation_player", "hit_origin", "owner_body", "stamina", "weapon_socket")]
+[node name="MeleeController" type="Node" parent="." unique_id=284518973 node_paths=PackedStringArray("camera", "animation_player", "hit_origin", "owner_body", "stamina", "weapon_socket")]
 script = ExtResource("2_od3ui")
 camera = NodePath("../Neck/Head/Camera3D")
 animation_player = NodePath("../Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/AnimationPlayer")
@@ -382,12 +347,12 @@ weapon_socket = NodePath("../Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/
 
 [node name="MeleeFeedback" type="Node" parent="." unique_id=136201303 node_paths=PackedStringArray("melee", "shake_target")]
 script = ExtResource("mf_script")
-melee = NodePath("../MeleeControler")
+melee = NodePath("../MeleeController")
 shake_target = NodePath("../Neck/Head/Camera3D")
 shake_normal = 1.0
 shake_non_reactive = 1.0
 
-[node name="LeftMeleeControler" type="Node" parent="." unique_id=531012739 node_paths=PackedStringArray("camera", "animation_player", "hit_origin", "owner_body", "stamina", "weapon_socket")]
+[node name="LeftMeleeController" type="Node" parent="." unique_id=531012739 node_paths=PackedStringArray("camera", "animation_player", "hit_origin", "owner_body", "stamina", "weapon_socket")]
 script = ExtResource("2_od3ui")
 camera = NodePath("../Neck/Head/Camera3D")
 animation_player = NodePath("../Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/AnimationPlayer")
@@ -401,7 +366,7 @@ attack_action = &""
 
 [node name="LeftMeleeFeedback" type="Node" parent="." unique_id=1394113406 node_paths=PackedStringArray("melee", "shake_target")]
 script = ExtResource("mf_script")
-melee = NodePath("../LeftMeleeControler")
+melee = NodePath("../LeftMeleeController")
 shake_target = NodePath("../Neck/Head/Camera3D")
 shake_normal = 1.0
 shake_non_reactive = 1.0
@@ -409,13 +374,13 @@ shake_non_reactive = 1.0
 [node name="OffHandController" type="Node" parent="." unique_id=1374057164 node_paths=PackedStringArray("inventory", "melee", "right_melee")]
 script = ExtResource("oh_ctrl")
 inventory = NodePath("../PlayerInventory")
-melee = NodePath("../LeftMeleeControler")
-right_melee = NodePath("../MeleeControler")
+melee = NodePath("../LeftMeleeController")
+right_melee = NodePath("../MeleeController")
 
 [node name="PlayerInventory" type="Node" parent="." unique_id=1926218018 node_paths=PackedStringArray("melee", "health", "stamina", "stats", "offhand")]
 script = ExtResource("11_b1ygp")
 left_hand_enabled = true
-melee = NodePath("../MeleeControler")
+melee = NodePath("../MeleeController")
 health = NodePath("../HealthComponent")
 stamina = NodePath("../StaminaComponent")
 stats = NodePath("../StatsComponent")
@@ -648,17 +613,52 @@ bbcode_enabled = true
 
 [node name="MenuAcoes" type="PopupMenu" parent="InventoryUI/Tela" unique_id=1402850711]
 
-[node name="Mensagem" type="Label" parent="InventoryUI" unique_id=782495752]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_top = -90.0
-offset_bottom = -60.0
+[node name="Historico" type="VBoxContainer" parent="InventoryUI" unique_id=251243704]
+anchors_preset = -1
+anchor_left = 0.7986111
+anchor_top = 0.31944445
+anchor_right = 0.9973958
+anchor_bottom = 0.99382716
+offset_left = -75.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 18
-horizontal_alignment = 1
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 2
+script = ExtResource("al_log")
+max_lines = 10
+line_duration = 2.0
+category_colors = Dictionary[StringName, Color]({
+&"dropped": Color(1, 0.75, 0.45, 1),
+&"equipped": Color(0.55, 0.8, 1, 1),
+&"hit": Color(1, 0.5, 0.4, 1),
+&"holding": Color(0.8, 0.8, 0.8, 1),
+&"holding_storable": Color(1, 0.85, 0.3, 1),
+&"killed": Color(1, 0.2, 0.2, 1),
+&"picked": Color(0.55, 1, 0.55, 1),
+&"released": Color(0.8, 0.8, 0.8, 1),
+&"stored": Color(0.55, 1, 0.55, 1),
+&"thrown": Color(0.8, 0.8, 0.8, 1),
+&"unequipped": Color(0.55, 0.8, 1, 1),
+&"warning": Color(1, 0.95, 0.4, 1)
+})
+metadata/_edit_use_anchors_ = true
+
+[node name="LinhaModelo" type="PanelContainer" parent="InventoryUI/Historico" unique_id=1589437059]
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_linha")
+
+[node name="Texto" type="Label" parent="InventoryUI/Historico/LinhaModelo" unique_id=1304100323]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0.23031479, 0.230315, 0.23031485, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("19_76lrf")
+theme_override_font_sizes/font_size = 26
+text = "Picked up Rusted Mace"
+vertical_alignment = 1
 
 [node name="CintoHUD" type="HBoxContainer" parent="InventoryUI" unique_id=1990252063]
 anchors_preset = 2
@@ -782,7 +782,7 @@ bones/22/position = Vector3(-0.23356366, -4.909842, -0.34498692)
 bones/23/position = Vector3(0.23321548, -0.9374813, -0.029753685)
 
 [node name="MaoDireitaMesh" parent="Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/MaoDireita/Skeleton3D" index="0" unique_id=515880632]
-surface_material_override/0 = SubResource("ShaderMaterial_8viyr")
+surface_material_override/0 = SubResource("StandardMaterial3D_qemgg")
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/MaoDireita/Skeleton3D" index="1" unique_id=1761036310]
 transform = Transform3D(0.9996413, 0.026780993, -3.213063e-08, -0.026780995, 0.9996412, -1.5646219e-07, 2.81143e-08, 1.6391277e-07, 0.9999999, -0.016233146, -0.9374809, -0.029752284)
@@ -795,40 +795,20 @@ transform = Transform3D(0.9999999, 0, 0, 0, 0.99999964, 0, 0, 0, 0.9999993, 0.16
 [node name="LeftHandScene" parent="Neck/Head/SpringArm3D/HandSway/Hand" unique_id=1282151792 instance=ExtResource("lh_scene")]
 transform = Transform3D(0.00092428655, -0.000240057, 0.9999996, -0.0023948785, 0.99999714, 0.00024226996, -0.9999967, -0.0023951014, 0.00092370895, -0.6506766, -0.5361868, -0.81035984)
 
-[node name="Skeleton3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001" parent_id_path=PackedInt32Array(1282151792, 202623148, 60978589) index="0" unique_id=1222413994]
-bones/0/position = Vector3(-2.5520825, -11.158967, -0.029753773)
-bones/0/rotation = Quaternion(-0.39976558, -0.59444577, -0.43573612, 0.5449365)
-bones/1/rotation = Quaternion(0.60252386, 0.0001685624, -0.02049432, 0.7978377)
-bones/2/rotation = Quaternion(0.016039927, -0.0016145487, -0.02146732, 0.9996396)
-bones/3/rotation = Quaternion(-0.17435144, 0.023233525, -0.06477663, 0.98227584)
-bones/4/rotation = Quaternion(0.13429107, -0.019829622, -0.47703075, 0.8683401)
-bones/5/rotation = Quaternion(-0.06660615, 0.009594225, -0.62975335, 0.7738749)
-bones/6/rotation = Quaternion(-0.092290536, -0.004162423, -0.3091189, 0.9465256)
-bones/7/rotation = Quaternion(0.64867806, 0.13386329, -0.4093016, 0.62751067)
-bones/8/rotation = Quaternion(-0.63598305, 0.17642735, -0.088988096, 0.7459759)
-bones/9/rotation = Quaternion(-0.44169965, -0.16565162, -0.12888809, 0.8722665)
-bones/10/rotation = Quaternion(0.28637207, -0.025983622, -0.067569874, 0.95537966)
-bones/11/rotation = Quaternion(-0.19676557, -0.07942646, -0.4490315, 0.86795485)
-bones/12/rotation = Quaternion(0.004587857, 0.04522566, -0.544801, 0.83733237)
-bones/13/rotation = Quaternion(0.04509914, 0.041328784, -0.5590769, 0.82685614)
-bones/14/rotation = Quaternion(0.045248114, -0.000365322, -0.06900814, 0.9965894)
-bones/15/rotation = Quaternion(0.030423105, -0.05142139, -0.5010674, 0.86334336)
-bones/16/rotation = Quaternion(0.0010099547, 0.034215093, -0.62837696, 0.7771555)
-bones/17/rotation = Quaternion(-0.03545339, 0.0020877887, -0.30985916, 0.95011896)
-bones/18/rotation = Quaternion(-0.39113224, 0.045952026, -0.060527902, 0.9171915)
-bones/19/rotation = Quaternion(0.274844, -0.13157743, -0.4301593, 0.8497713)
-bones/20/rotation = Quaternion(-0.06905581, 0.18919775, -0.5551601, 0.80699)
-bones/21/rotation = Quaternion(0.000531028, 0.083409734, -0.18252994, 0.97965574)
-bones/22/position = Vector3(0.33774215, -5.0139637, 2.8357768)
-bones/23/position = Vector3(0.37939665, -5.4037066, 0.41375625)
+[node name="Skeleton3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001" parent_id_path=PackedInt32Array(1282151792, 202623148, 145996659) index="0" unique_id=1296013307]
+bones/1/position = Vector3(-4.6308777e-08, 3.2732337, 3.2246792e-08)
 
-[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001/Skeleton3D" index="1" unique_id=54706165]
-transform = Transform3D(-0.110869974, -0.06788416, -0.9915138, -0.07617117, 0.9953101, -0.05962678, 0.9909117, 0.068913914, -0.11552085, 0.43334007, -6.193243, 0.35908163)
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001/Skeleton3D" index="0" unique_id=54706165]
+transform = Transform3D(0.9499156, 0.03363523, -0.31069118, -0.056333825, 0.9963344, -0.064374045, 0.3073871, 0.07865229, 0.94832844, 0.20651917, -1.0395429, -0.09217781)
 bone_name = "Mao"
 bone_idx = 2
 
 [node name="HitPoint" type="Marker3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001/Skeleton3D/BoneAttachment3D" unique_id=656308416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16872692, 1.2278194, 0.17186213)
+
+[node name="MaoDireitaMesh_001" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001/Skeleton3D" index="1" unique_id=1956625604]
+surface_material_override/0 = SubResource("StandardMaterial3D_qemgg")
+surface_material_override/1 = SubResource("StandardMaterial3D_8viyr")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=616701490]
 unique_name_in_owner = true
@@ -919,8 +899,7 @@ mesh = SubResource("CapsuleMesh_c2wqx")
 
 [node name="WeaponEditorPreview" type="Node" parent="." unique_id=7287331 node_paths=PackedStringArray("melee")]
 script = ExtResource("25_8viyr")
-melee = NodePath("../LeftMeleeControler")
-weapon_override = ExtResource("26_sm0op")
+melee = NodePath("../LeftMeleeController")
 metadata/_custom_type_script = "uid://d4b6tanknih06"
 
 [connection signal="damaged" from="HealthComponent" to="." method="_on_damaged"]

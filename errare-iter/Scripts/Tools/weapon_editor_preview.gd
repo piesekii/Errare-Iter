@@ -4,7 +4,7 @@ class_name WeaponEditorPreview extends Node
 ##
 ## Como usar:
 ##   1. Adicione este node (WeaponEditorPreview) como filho do Player. Só isso.
-##   2. A arma equipada no MeleeControler (campo `weapon`) aparece na mão, no viewport 3D.
+##   2. A arma equipada no MeleeController (campo `weapon`) aparece na mão, no viewport 3D.
 ##   3. Abra o .tres da arma (duplo clique no FileSystem) e arraste grip_position / grip_rotation_deg /
 ##      grip_scale no Inspector: a arma se mexe na hora. Ctrl+S salva.
 ##
@@ -15,9 +15,9 @@ class_name WeaponEditorPreview extends Node
 ## A mão aparece na pose em que está no editor (rest). Para ver a pose real do jogo, selecione o
 ## AnimationPlayer e posicione o cursor da animação de idle no painel de animação.
 
-## O MeleeControler. Vazio = procura sozinho entre os irmãos.
+## O MeleeController. Vazio = procura sozinho entre os irmãos.
 @export var melee: MeleeController
-## Opcional: pré-visualizar outra arma sem mexer no MeleeControler (ex.: arrastar o .tres da espada aqui).
+## Opcional: pré-visualizar outra arma sem mexer no MeleeController (ex.: arrastar o .tres da espada aqui).
 @export var weapon_override: WeaponData
 @export var enabled: bool = true
 
@@ -128,7 +128,7 @@ func _rebuild(w: WeaponData, socket: Node3D) -> void:
 	socket.add_child(_holder, false, Node.INTERNAL_MODE_BACK)
 	_inst = w.scene.instantiate() as Node3D
 	if _inst == null:
-		push_warning("WeaponEditorPreview: a cena da arma '%s' não tem Node3D na raiz." % w.id)
+		push_warning("WeaponEditorPreview: a cena da arma '%s' não tem Node3D na raiz." % w.debug_name())
 		_clear()
 		return
 	_holder.add_child(_inst)

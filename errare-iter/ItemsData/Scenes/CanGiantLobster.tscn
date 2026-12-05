@@ -59,7 +59,6 @@ points = PackedVector3Array(-0.11453778, -0.045199998, -0.014306012, 0.11491584,
 mass = 0.75
 continuous_cd = true
 script = ExtResource("1_80gnk")
-has_item_id = true
 id_item = ExtResource("2_wlnfl")
 pull_strength = 13.8879290398367
 max_speed = 8.94022882124624

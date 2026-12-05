@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cedrpr0hu3uum" path="res://Player/Hand/RightHand/GLB/RightHand.glb" id="1_8sw83"]
 [ext_resource type="Script" uid="uid://ccjnhq6277u5w" path="res://Scripts/Tools/clip_fix.gd" id="1_256el"]
-[ext_resource type="Shader" uid="uid://bs4ckdatgnqy3" path="res://Shaders/Painting.gdshader" id="3_khlg2"]
+[ext_resource type="Shader" uid="uid://bs4ckdatgnqy3" path="res://Assets/Shaders/Painting.gdshader" id="3_khlg2"]
 [ext_resource type="Texture2D" uid="uid://bnyl027gs0hy8" path="res://Textures/T_RightHandV2-Dithered.png" id="4_upoal"]
 [ext_resource type="Texture2D" uid="uid://bmoc7imd0gtmb" path="res://Textures/T_Wood_03.png" id="5_upoal"]
 
@@ -75,7 +75,7 @@ script = ExtResource("1_256el")
 
 [node name="RightHand" parent="." unique_id=1000945194 instance=ExtResource("1_8sw83")]
 
-[node name="Skeleton3D" parent="RightHand/MaoDireita" parent_id_path=PackedInt32Array(1000945194, 104126575) index="0" unique_id=622112018]
+[node name="Skeleton3D" parent="RightHand/MaoDireita" parent_id_path=PackedInt32Array(1000945194, 2102301347) index="0" unique_id=1699117312]
 bones/0/position = Vector3(-2.5520823, -9.638708, -0.029753638)
 bones/0/rotation = Quaternion(-0.42598552, -0.53735334, -0.43914068, 0.5804682)
 bones/1/rotation = Quaternion(0.580016, -0.0008861828, 0.006325367, 0.81458)
@@ -102,7 +102,7 @@ bones/21/rotation = Quaternion(0.0005310178, 0.08340971, -0.18252997, 0.97965574
 bones/22/position = Vector3(0.6232391, -5.1454663, 4.824506)
 bones/23/position = Vector3(0.96692157, -4.0550685, 0.09689814)
 
-[node name="MaoDireitaMesh" parent="RightHand/MaoDireita/Skeleton3D" index="0" unique_id=700742050]
+[node name="MaoDireitaMesh" parent="RightHand/MaoDireita/Skeleton3D" index="0" unique_id=515880632]
 surface_material_override/0 = SubResource("ShaderMaterial_6kgyo")
 surface_material_override/1 = SubResource("StandardMaterial3D_uud5k")
 

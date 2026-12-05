@@ -1,0 +1,77 @@
+[gd_resource type="ShaderMaterial" format=4 uid="uid://b6ylnbvktfqv"]
+
+[ext_resource type="Shader" uid="uid://c5qxnoham3l03" path="res://Assets/Shaders/Grass.gdshader" id="1_ik8b4"]
+[ext_resource type="Texture2D" uid="uid://ci25mpvv4ch8l" path="res://Levels/FirstCavern/FirstCavern_Branch_T_01.png" id="2_7stkj"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fdd5t"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_pikoi"]
+noise = SubResource("FastNoiseLite_fdd5t")
+seamless = true
+
+[resource]
+resource_name = "Grama_Grass"
+render_priority = 0
+shader = ExtResource("1_ik8b4")
+shader_parameter/albedo_color = Color(0.45551485, 0.6955807, 0.46882236, 1)
+shader_parameter/albedo_texture = ExtResource("2_7stkj")
+shader_parameter/albedo_nearest = false
+shader_parameter/alpha_cut = 0.1
+shader_parameter/root_color = Color(0.7697561, 0.81350964, 0.6902396, 1)
+shader_parameter/root_color_variation = 0.15
+shader_parameter/tip_color = Color(1, 1, 1, 1)
+shader_parameter/color_gradient_power = 4.0
+shader_parameter/blade_height = 0.5
+shader_parameter/bend_curve = 2.0
+shader_parameter/normal_up = 0.6
+shader_parameter/wind_direction = Vector2(1, 0.3)
+shader_parameter/wind_strength = 0.25
+shader_parameter/wind_speed = 1.2
+shader_parameter/wind_scale = 0.15
+shader_parameter/gust_contrast = 1.5
+shader_parameter/sway_strength = 0.04
+shader_parameter/sway_speed = 2.0
+shader_parameter/tramplers = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/trample_strength = 0.8
+shader_parameter/trample_flatten = 0.7
+shader_parameter/trample_height = 1.0
+shader_parameter/sss_enabled = true
+shader_parameter/sss_color = Color(0.75, 0.95, 0.35, 1)
+shader_parameter/sss_strength = 0.8
+shader_parameter/sss_power = 4.0
+shader_parameter/sss_distortion = 0.3
+shader_parameter/fade_start = 25.0
+shader_parameter/fade_end = 35.0
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_pikoi")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = true
+shader_parameter/half_lambert = true
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 1
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.02
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.10000000149012
+shader_parameter/wiggle_scale = 4.5
+shader_parameter/wiggle_speed = Vector2(0.71, 0.095)
+shader_parameter/rim_enabled = false
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = true
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0

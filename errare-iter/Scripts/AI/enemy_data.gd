@@ -4,6 +4,8 @@ extends Resource
 ## Ex.: "Soldado" e "Covarde" podem usar a mesma árvore de combate e se comportar diferente só com estes valores.
 
 @export var id: StringName = &"enemy"
+## Nome mostrado ao jogador (histórico de ações). Vazio = o id.
+@export var display_name: String = ""
 
 @export_group("Movimento")
 @export var walk_speed: float = 1.8
@@ -70,3 +72,7 @@ extends Resource
 @export var repath_interval: float = 0.3
 ## Sem NavigationRegion3D no nível, anda em linha reta (útil para testar). Desligue para exigir navmesh.
 @export var straight_line_fallback: bool = true
+
+
+func get_display_name() -> String:
+	return display_name if not display_name.is_empty() else String(id).capitalize()

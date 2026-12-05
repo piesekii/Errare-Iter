@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="HandItemData" format=3 uid="uid://n7omkmnyxpu0"]
+
+[ext_resource type="Script" uid="uid://hvqqin4ruwsm" path="res://Scripts/Inventory/Effects/item_effect.gd" id="1_2o4nv"]
+[ext_resource type="Script" uid="uid://6wmfyb6f48vg" path="res://Scripts/Inventory/Stats/stat_modifier.gd" id="2_oi3rm"]
+[ext_resource type="Script" uid="uid://bdhleskup6rhf" path="res://Scripts/Inventory/Data/weapon_item_data.gd" id="3_p8w2s"]
+[ext_resource type="Resource" uid="uid://d0ctqhg82quu1" path="res://Player/Hand/LeftHand/Equipament/Shuriken/weaponData_Shuriken.tres" id="4_3qanf"]
+
+[resource]
+script = ExtResource("3_p8w2s")
+weapon = ExtResource("4_3qanf")
+slot = 0
+id = &"Shuriken"
+display_name = "Shuriken"
+max_stack = 6
+description = "A sharp, throwing weapon."
+lore = "A star-shaped blade designed to be thrown at enemies. It's popular among assassins and thieves who want to have a backup plan."
+metadata/_custom_type_script = "uid://bdhleskup6rhf"

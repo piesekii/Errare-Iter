@@ -37,6 +37,8 @@ var regen_multiplier: float = 1.0
 var value: float = 0.0
 var is_exhausted: bool = false
 var _regen_timer: float = 0.0
+## Quem está impedindo a recarga agora (ex.: carregando um arremesso). Vazio = recarrega normal.
+var _regen_blockers: Dictionary = {}
 
 
 func _ready() -> void:
@@ -46,7 +48,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_regen_timer = maxf(_regen_timer - delta, 0.0)
-	if _regen_timer > 0.0 or value >= max_value():
+	if _regen_timer > 0.0 or not _regen_blockers.is_empty() or value >= max_value():
 		return
 	_set_value(value + regen_per_second * regen_multiplier * delta)
 	if is_exhausted and value >= bar_size * exhaustion_recover_ratio:
@@ -101,6 +103,21 @@ func consume_partial() -> void:
 func consume_all() -> void:
 	_regen_timer = regen_delay
 	_set_value(0.0)
+
+
+## Impede a recarga enquanto `source` não chamar `unblock_regen`. Várias fontes podem bloquear ao mesmo tempo.
+func block_regen(source: Object) -> void:
+	_regen_blockers[source.get_instance_id()] = true
+
+
+## Libera o bloqueio de `source`. A espera normal (`regen_delay`) começa a contar daqui.
+func unblock_regen(source: Object) -> void:
+	if _regen_blockers.erase(source.get_instance_id()):
+		_regen_timer = regen_delay
+
+
+func is_regen_blocked() -> bool:
+	return not _regen_blockers.is_empty()
 
 
 ## Upgrade: muda o número de barras (a nova barra começa vazia e enche com o tempo).

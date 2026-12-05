@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://d0ctqhg82quu1"]
+
+[ext_resource type="Script" uid="uid://bbe766jy8yavj" path="res://Scripts/Data/attack_data.gd" id="1_l4xhr"]
+[ext_resource type="Script" uid="uid://clfr3tj7qekcu" path="res://Scripts/Classes/OffHand/offhand_throw_action.gd" id="2_mnmb0"]
+[ext_resource type="PackedScene" uid="uid://b0jj3svh4ouw0" path="res://Player/Hand/LeftHand/Equipament/Shuriken/shuriken.tscn" id="3_81r8c"]
+[ext_resource type="Script" uid="uid://ctyly02cesqfa" path="res://Scripts/Data/weapon_data.gd" id="4_y60wg"]
+
+[sub_resource type="Resource" id="Resource_dpxdj"]
+script = ExtResource("2_mnmb0")
+consumes_stamina = false
+charge_animation = &"LH_ShurikenCharging"
+throw_animation = &"LH_ShurikenThrowing"
+spin_degrees = Vector3(0, 0, 1440)
+metadata/_custom_type_script = "uid://clfr3tj7qekcu"
+
+[resource]
+script = ExtResource("4_y60wg")
+scene = ExtResource("3_81r8c")
+weapon_type = "LeftHand"
+idle_animation = &"LH_HoldingCandle_Idle"
+hand_use = 1
+offhand_action = SubResource("Resource_dpxdj")
+grip_position = Vector3(0.16, -0.015, 0.035)
+grip_rotation_deg = Vector3(0, -0.615, -98.555)
+metadata/_custom_type_script = "uid://ctyly02cesqfa"

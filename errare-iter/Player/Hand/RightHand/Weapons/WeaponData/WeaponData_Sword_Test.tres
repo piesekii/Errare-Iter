@@ -19,7 +19,6 @@ metadata/_custom_type_script = "uid://bbe766jy8yavj"
 
 [resource]
 script = ExtResource("3_tstqm")
-id = &"sword_test"
 scene = ExtResource("2_ps5cp")
 weapon_type = "Sword"
 light_chain = Array[ExtResource("1_j84q5")]([SubResource("Resource_eecv3")])

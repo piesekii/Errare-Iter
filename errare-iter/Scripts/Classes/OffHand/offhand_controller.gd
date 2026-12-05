@@ -2,11 +2,11 @@ class_name OffHandController
 extends Node
 ## Mão esquerda ("de suporte"). Fica no Player, ao lado do MeleeController da mão direita.
 ##
-## • O item vem do slot "Mão esquerda" do inventário (WeaponItemData: o WeaponData dá o modelo,
+## • O item vem do slot "Mão esquerda" do inventário (HandItemData: o WeaponData dá o modelo,
 ##   o encaixe na mão, as animações LH_... e os golpes).
 ## • O botão (`use_action`, padrão: botão direito do mouse) vai para a OffHandAction do item.
 ##   Sem ação = golpes da arma (adaga). Tocha/vela = OffHandLightAction.
-## • `usable_while_other_busy` (EquipmentData): sem ele, uma mão não age enquanto a outra está
+## • `usable_while_other_busy` (WeaponData): sem ele, uma mão não age enquanto a outra está
 ##   ocupada. Vale para as duas mãos (este node configura as duas).
 ## • Guardar: o botão de guardar do inventário guarda a direita e, apertando de novo, a esquerda.
 
@@ -100,6 +100,11 @@ func raise_hand() -> void:
 	_equip_current()
 
 
+## Gasta 1 do item da mão esquerda (arremessáveis). Acabou a pilha: o slot fica vazio.
+func consume_one() -> void:
+	inventory.consume_equipped(Equipment.SlotId.LEFT_HAND, 1)
+
+
 ## Toca uma animação na mão esquerda (nome curto; usa a library da arma, se tiver).
 func play(anim: StringName, blend: float = 0.1) -> void:
 	if anim == &"" or melee.weapon == null:
@@ -137,22 +142,22 @@ func _equip_current() -> void:
 		else:
 			melee.holster()
 		return
-	var custom: OffHandAction = (item.data as EquipmentData).offhand_action if item.data is EquipmentData else null
+	var custom: OffHandAction = weapon.offhand_action
 	action = custom if custom != null else _default_action
 	melee.equip(weapon)
 	action.on_equip(self)
 
 
 func _weapon_of(it: InventoryItem) -> WeaponData:
-	if it != null and it.data is WeaponItemData:
-		return (it.data as WeaponItemData).weapon
+	if it != null and it.data is HandItemData:
+		return (it.data as HandItemData).weapon
 	return null
 
 
 ## O item do slot pode agir com a outra mão ocupada?
 func _flag(slot: int) -> bool:
 	var it := inventory.equipment.get_item(slot)
-	return it != null and it.data is EquipmentData and (it.data as EquipmentData).usable_while_other_busy
+	return it != null and it.data is EquipmentData and (it.data as EquipmentData).can_use_while_other_busy()
 
 
 func _ensure_input() -> void:
