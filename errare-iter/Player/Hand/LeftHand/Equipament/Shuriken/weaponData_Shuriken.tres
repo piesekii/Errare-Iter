@@ -8,8 +8,8 @@
 [sub_resource type="Resource" id="Resource_dpxdj"]
 script = ExtResource("2_mnmb0")
 consumes_stamina = false
-charge_animation = &"LH_ShurikenCharging"
-throw_animation = &"LH_ShurikenThrowing"
+charge_animation = &"LH_Shuriken_Charging"
+throw_animation = &"LH_Shuriken_Throwing"
 spin_degrees = Vector3(0, 0, 1440)
 weapon_type = "LeftHand"
 metadata/_custom_type_script = "uid://clfr3tj7qekcu"
@@ -18,7 +18,7 @@ metadata/_custom_type_script = "uid://clfr3tj7qekcu"
 script = ExtResource("4_y60wg")
 scene = ExtResource("3_81r8c")
 weapon_type = "LeftHand"
-idle_animation = &"LH_HoldingCandle_Idle"
+idle_animation = &"LH_Shuriken_Idle"
 hand_use = 1
 offhand_action = SubResource("Resource_dpxdj")
 grip_position = Vector3(0.16, -0.015, 0.035)

@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://bdhk4bmwao6xe" path="res://Scripts/Classes/hurtbox_part.gd" id="2_vwlw3"]
 [ext_resource type="Script" uid="uid://ddjeskm02v45r" path="res://Scripts/Classes/enemy_weapon_hitbox.gd" id="4_sxnoq"]
 [ext_resource type="Script" uid="uid://cirjb7b5fvyg5" path="res://Scripts/Components/detection_component.gd" id="6_b6glk"]
+[ext_resource type="Script" uid="uid://cjeqmfcmwibnt" path="res://Scripts/Classes/hit_reaction_modifier.gd" id="6_bmhln"]
+[ext_resource type="Script" uid="uid://b7bjnfa6lthtm" path="res://Scripts/Classes/hit_reaction_profile.gd" id="7_nkh8i"]
 [ext_resource type="Script" uid="uid://oogxqsk2vvqb" path="res://Scripts/AI/enemy_attacker.gd" id="11_7ed4h"]
 [ext_resource type="BehaviorTree" uid="uid://pm767ksm35p8" path="res://Enemies/Data/Brains/brain_aggressive.tres" id="12_bmhln"]
 [ext_resource type="Script" uid="uid://dda82qjibrxv8" path="res://Scripts/Components/HealthComponent.gd" id="hc_health"]
@@ -84,6 +86,16 @@ height = 0.64557475
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jmll0"]
 radius = 0.22191094
 height = 0.64557475
+
+[sub_resource type="Resource" id="Resource_uud5k"]
+script = ExtResource("7_nkh8i")
+max_strength = 3.6
+propagation_strength = 2.0
+head_intensity = 2.6
+torso_intensity = 2.0
+arm_intensity = 2.4
+leg_intensity = 1.4
+metadata/_custom_type_script = "uid://b7bjnfa6lthtm"
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uud5k"]
 radius = 0.30294192
@@ -546,6 +558,28 @@ stagger_multiplier = 0.8
 transform = Transform3D(-0.98884183, 7.0780516e-08, 0.14896894, 7.450581e-09, 1.0000057, 2.3841858e-07, -0.148969, 5.364418e-07, -0.9888423, 2.9802322e-08, 0.10087633, 2.682209e-07)
 shape = SubResource("CapsuleShape3D_jmll0")
 
+[node name="HitReactionModifier" type="SkeletonModifier3D" parent="Dummy/rig/Skeleton3D" index="20" unique_id=437304701 node_paths=PackedStringArray("hit_receiver")]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+rotation_edit_mode = 0
+rotation_order = 2
+top_level = false
+visible = true
+visibility_parent = NodePath("")
+active = true
+influence = 1.0
+script = ExtResource("6_bmhln")
+hit_receiver = NodePath("../../../../HitReceiver")
+profile = SubResource("Resource_uud5k")
+metadata/_custom_type_script = "uid://cjeqmfcmwibnt"
+
 [node name="AnimationPlayer" parent="Dummy" index="2" unique_id=1757549573]
 autoplay = &"Idle"
 
@@ -556,7 +590,7 @@ shape = SubResource("CapsuleShape3D_uud5k")
 [node name="DetectionComponent" type="Node3D" parent="." unique_id=753513224]
 script = ExtResource("6_b6glk")
 vision_range = 12.1
-hearing_range = 0.0
+hearing_crouched_multiplier = 0.0
 show_debug_ranges = true
 metadata/_custom_type_script = "uid://cirjb7b5fvyg5"
 
