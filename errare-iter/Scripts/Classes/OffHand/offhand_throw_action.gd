@@ -1,3 +1,4 @@
+@tool
 class_name OffHandThrowAction
 extends OffHandAction
 ## Arremessáveis da mão esquerda: adaga, shuriken, poção, granada...

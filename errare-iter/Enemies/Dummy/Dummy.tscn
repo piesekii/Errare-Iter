@@ -103,7 +103,7 @@ attacker = NodePath("EnemyAttacker")
 
 [node name="Dummy" parent="." unique_id=1679093944 instance=ExtResource("1_sraua")]
 
-[node name="Skeleton3D" parent="Dummy/rig" parent_id_path=PackedInt32Array(1679093944, 1344045006) index="0" unique_id=1893527734]
+[node name="Skeleton3D" parent="Dummy/rig" parent_id_path=PackedInt32Array(1679093944, 1585183818) index="0" unique_id=113240362]
 bones/0/position = Vector3(0.9616249, -0.07005978, 0.10453594)
 bones/0/rotation = Quaternion(-0.38992852, 0.16234484, 0.8671342, -0.26396647)
 bones/1/position = Vector3(-1.0075387, -0.06912899, 0.052005753)
@@ -463,7 +463,7 @@ damage_multiplier = 0.8
 stagger_multiplier = 0.8
 
 [node name="Shape" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/BA_thigh_stretch_r/HB_thigh_r" unique_id=1263088027]
-transform = Transform3D(0.60807246, 9.126961e-07, -0.79388195, -2.3469329e-07, 1.0000006, 9.723008e-07, 0.7938818, -4.0326267e-07, 0.60807246, -4.4703484e-08, 0.43165326, -2.9802322e-08)
+transform = Transform3D(0.6080724, 1.1026859e-06, -0.79388106, -2.3841858e-07, 1.0000001, 1.1622906e-06, 0.7938818, -4.917383e-07, 0.6080723, 0, 0.43165302, 0)
 shape = SubResource("CapsuleShape3D_or8od")
 
 [node name="BA_leg_stretch_l" type="BoneAttachment3D" parent="Dummy/rig/Skeleton3D" index="16" unique_id=821841960]
@@ -543,10 +543,10 @@ damage_multiplier = 0.8
 stagger_multiplier = 0.8
 
 [node name="Shape" type="CollisionShape3D" parent="Dummy/rig/Skeleton3D/BA_foot_r/HB_foot_r" unique_id=1713897316]
-transform = Transform3D(-0.9888418, 7.450581e-09, 0.14896894, 1.4901161e-08, 1.0000001, 1.7881393e-07, -0.148969, 2.9802322e-07, -0.98884225, 0, 0.10087633, 2.3841858e-07)
+transform = Transform3D(-0.98884183, 7.0780516e-08, 0.14896894, 7.450581e-09, 1.0000057, 2.3841858e-07, -0.148969, 5.364418e-07, -0.9888423, 2.9802322e-08, 0.10087633, 2.682209e-07)
 shape = SubResource("CapsuleShape3D_jmll0")
 
-[node name="AnimationPlayer" parent="Dummy" index="2" unique_id=401821553]
+[node name="AnimationPlayer" parent="Dummy" index="2" unique_id=1757549573]
 autoplay = &"Idle"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2005235941]
@@ -556,6 +556,7 @@ shape = SubResource("CapsuleShape3D_uud5k")
 [node name="DetectionComponent" type="Node3D" parent="." unique_id=753513224]
 script = ExtResource("6_b6glk")
 vision_range = 12.1
+hearing_range = 0.0
 show_debug_ranges = true
 metadata/_custom_type_script = "uid://cirjb7b5fvyg5"
 
@@ -564,9 +565,10 @@ script = ExtResource("hc_health")
 max_health = 1550.0
 use_blood_particles = true
 
-[node name="HitReceiver" type="Node" parent="." unique_id=1267682572]
+[node name="HitReceiver" type="Node" parent="." unique_id=1267682572 node_paths=PackedStringArray("health")]
 script = ExtResource("2_8y06q")
 knockback_resistance = 0.9
+health = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://dp44iselawyo1"
 metadata/has_hurtboxes = true
 

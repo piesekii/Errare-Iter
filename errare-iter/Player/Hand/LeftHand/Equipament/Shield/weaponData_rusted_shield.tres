@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://c4pdy6jero8o2"]
+
+[ext_resource type="Script" uid="uid://bbe766jy8yavj" path="res://Scripts/Data/attack_data.gd" id="1_pl5ib"]
+[ext_resource type="Script" uid="uid://bkr44yhvxni03" path="res://Scripts/Classes/OffHand/offhand_shield_action.gd" id="2_gauv8"]
+[ext_resource type="PackedScene" uid="uid://bodv6h7a6o6ju" path="res://Player/Hand/LeftHand/Equipament/Shield/rusted_shield.tscn" id="3_dfttc"]
+[ext_resource type="Script" uid="uid://ctyly02cesqfa" path="res://Scripts/Data/weapon_data.gd" id="4_2l1ru"]
+
+[sub_resource type="Resource" id="Resource_stosv"]
+script = ExtResource("2_gauv8")
+raised_idle_animation = &"LH_HoldingShieldUp_Idle"
+impact_animation = &"LH_HoldingShieldUpImpact"
+stamina_per_damage = 2.0
+raised_speed_multiplier = 0.4
+push_force = 0.0
+push_stamina_cost = 0.0
+block_shake = 0.08
+weapon_type = "Offhand"
+metadata/_custom_type_script = "uid://bkr44yhvxni03"
+
+[resource]
+script = ExtResource("4_2l1ru")
+scene = ExtResource("3_dfttc")
+weapon_type = "Offhand"
+idle_animation = &"LH_HoldingShield_Idle"
+hand_use = 1
+offhand_action = SubResource("Resource_stosv")
+grip_position = Vector3(0.08, -0.065, -0.155)
+grip_rotation_deg = Vector3(84.925, 5.015, 0)
+grip_scale = 0.29
+metadata/_custom_type_script = "uid://ctyly02cesqfa"

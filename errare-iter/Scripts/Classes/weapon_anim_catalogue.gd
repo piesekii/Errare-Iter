@@ -31,7 +31,7 @@ const WEAPON_TYPES := {
 	"Sword": ["Sword"],
 	"Mace": ["Mace"],
 	# Mão esquerda: tudo que começa com "LH_" (crie tipos mais específicos, ex.: "Torch": ["LH_Torch"]).
-	"LeftHand": ["LH"],
+	"Offhand": ["LH"],
 }
 
 ## Só para testes: permite montar os dropdowns fora do editor.

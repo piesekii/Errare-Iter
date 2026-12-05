@@ -55,7 +55,7 @@ const DEFAULT_ACTIONS := {
 @export var text_thrown: String = "Throwed %s"
 @export var text_hit: String = "Hit %s{count}: -{amount}"
 @export var text_killed: String = "Killed %s"
-@export var text_blocked: String = "Bloqueou %s"
+@export var text_blocked: String = "Blocked %s"
 @export var text_parried: String = "Aparou %s!"
 @export var text_guard_broken: String = "Guarda quebrada!"
 ## Mostra no histórico o dano causado a inimigos.

@@ -11,6 +11,7 @@ consumes_stamina = false
 charge_animation = &"LH_ShurikenCharging"
 throw_animation = &"LH_ShurikenThrowing"
 spin_degrees = Vector3(0, 0, 1440)
+weapon_type = "LeftHand"
 metadata/_custom_type_script = "uid://clfr3tj7qekcu"
 
 [resource]

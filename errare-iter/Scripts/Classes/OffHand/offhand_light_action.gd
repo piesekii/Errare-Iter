@@ -1,3 +1,4 @@
+@tool
 class_name OffHandLightAction
 extends OffHandAction
 ## Tocha, vela, lanterna...

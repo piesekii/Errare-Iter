@@ -2,44 +2,34 @@
 
 [ext_resource type="Script" uid="uid://dkcp53becr3ti" path="res://Scripts/Classes/PickableItem.gd" id="1_upjb0"]
 [ext_resource type="PackedScene" uid="uid://bodv6h7a6o6ju" path="res://Player/Hand/LeftHand/Equipament/Shield/rusted_shield.tscn" id="2_67ber"]
-[ext_resource type="Script" uid="uid://hvqqin4ruwsm" path="res://Scripts/Inventory/Effects/item_effect.gd" id="2_stosv"]
-[ext_resource type="Script" uid="uid://6wmfyb6f48vg" path="res://Scripts/Inventory/Stats/stat_modifier.gd" id="3_6qlfl"]
-[ext_resource type="Script" uid="uid://bdhleskup6rhf" path="res://Scripts/Inventory/Data/weapon_item_data.gd" id="4_cpgmw"]
-[ext_resource type="Script" uid="uid://bbe766jy8yavj" path="res://Scripts/Data/attack_data.gd" id="5_md6c3"]
-[ext_resource type="Script" uid="uid://ctyly02cesqfa" path="res://Scripts/Data/weapon_data.gd" id="7_sdx3i"]
-
-[sub_resource type="Resource" id="Resource_stosv"]
-script = ExtResource("7_sdx3i")
-scene = ExtResource("2_67ber")
-weapon_type = "LeftHand"
-idle_animation = &"LH_HoldingShield_Idle"
-hand_use = 1
-metadata/_custom_type_script = "uid://ctyly02cesqfa"
-
-[sub_resource type="Resource" id="Resource_k60pb"]
-script = ExtResource("4_cpgmw")
-weapon = SubResource("Resource_stosv")
-slot = 0
-metadata/_custom_type_script = "uid://bdhleskup6rhf"
+[ext_resource type="Resource" uid="uid://bqme6bnynny1e" path="res://Player/Hand/LeftHand/Equipament/Shield/itemData_rusted_shield.tres" id="2_fxdij"]
+[ext_resource type="Script" uid="uid://cskapoa1o852u" path="res://Scripts/Components/InteractableComponent.gd" id="4_fxdij"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uud5k"]
-size = Vector3(1.4304199, 3.099121, 0.640625)
+size = Vector3(0.6, 1.3000001, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_upjb0"]
-size = Vector3(0.2, 0.7, 0.35593262)
+size = Vector3(0.080725096, 0.32956544, 0.2)
 
 [node name="PickableBody" type="RigidBody3D" unique_id=314719399]
 script = ExtResource("1_upjb0")
-id_item = SubResource("Resource_k60pb")
+id_item = ExtResource("2_fxdij")
 metadata/_custom_type_script = "uid://dkcp53becr3ti"
 
-[node name="RustedShield" parent="." unique_id=1012856537 instance=ExtResource("2_67ber")]
-transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, 0, 0)
+[node name="Node3D" type="Node3D" parent="." unique_id=334455976]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="RustedShield" parent="Node3D" unique_id=1012856537 instance=ExtResource("2_67ber")]
+transform = Transform3D(0.29, 0, 0, 0, 0.29, 0, 0, 0, 0.29, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2037529326]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005004883, -0.035888672, -0.3852539)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01020509, -0.035449207, -0.1649414)
 shape = SubResource("BoxShape3D_uud5k")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1962885973]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01020506, 0.06455076, -0.083532706)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005413837, 0.051623538, -0.005566396)
 shape = SubResource("BoxShape3D_upjb0")
+
+[node name="InteractableComponent" type="Node" parent="." unique_id=1952518338]
+script = ExtResource("4_fxdij")
+metadata/_custom_type_script = "uid://cskapoa1o852u"

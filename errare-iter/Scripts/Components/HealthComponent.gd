@@ -39,7 +39,10 @@ func take_hit(hit: HitData) -> void:
 	_apply(hit.damage, hit.point, hit)
 	if get_parent() is Player:
 		if GlobalInventory.inventory != null:
-			GlobalInventory.inventory.notify("Took " + str(hit.damage) + " damage")
+			var text := "Took %s damage" % String.num(hit.damage, 1)
+			#if hit.blocked:
+				#text += " (blocked %s)" % String.num(hit.blocked_damage, 1)
+			GlobalInventory.inventory.notify(text)
 	hit.killed = is_dead
 
 

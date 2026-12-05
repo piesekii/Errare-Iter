@@ -35,7 +35,10 @@ enum HandUse {
 @export var usable_while_other_busy: bool = false
 ## O que o botão da mão esquerda faz com isto (vazio = os golpes de `light_chain`, ex.: adaga).
 ## Só vale na mão esquerda. Ex.: OffHandLightAction para tocha/vela.
-@export var offhand_action: OffHandAction
+@export var offhand_action: OffHandAction:
+	set(value):
+		offhand_action = value
+		_sync_attacks()
 
 @export_group("Sons da arma")
 ## Regra de prioridade de cada lista: o golpe (AttackData) > a arma (WeaponData) > o padrão do MeleeFeedback.
@@ -155,11 +158,13 @@ func _check_attack(player: AnimationPlayer, atk: AttackData, name_: String, issu
 		issues.append("%s: charge_time deve ser maior que 0." % label)
 
 
-## Copia o tipo da arma para os golpes (eles usam para filtrar o dropdown de animação).
+## Copia o tipo da arma para os golpes e para a ação da mão esquerda (filtram o dropdown de animação).
 func _sync_attacks() -> void:
 	for atk in light_chain:
 		if atk != null and atk.weapon_type != weapon_type:
 			atk.weapon_type = weapon_type
+	if offhand_action != null and offhand_action.weapon_type != weapon_type:
+		offhand_action.weapon_type = weapon_type
 
 
 func _check_anim(player: AnimationPlayer, short_name: StringName, field: String, required: bool, issues: PackedStringArray) -> void:
@@ -196,8 +201,8 @@ func _validate_property(property: Dictionary) -> void:
 	elif pname == "idle_animation" or pname == "draw_animation" or pname == "holster_animation":
 		if WeaponAnimCatalog.active():
 			WeaponAnimCatalog.apply_enum(property, weapon_type, get(pname), pname != "idle_animation")
-	elif pname == "light_chain" and WeaponAnimCatalog.active():
-		_sync_attacks()   # cobre golpes adicionados direto no array do inspetor
+	elif (pname == "light_chain" or pname == "offhand_action") and WeaponAnimCatalog.active():
+		_sync_attacks()   # cobre golpes/ações criados direto no inspetor
 
 
 # --- Migração de .tres antigos (pode apagar depois de abrir e salvar cada arma) ---

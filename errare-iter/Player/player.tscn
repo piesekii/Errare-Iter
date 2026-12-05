@@ -619,7 +619,8 @@ anchor_left = 0.7986111
 anchor_top = 0.31944445
 anchor_right = 0.9973958
 anchor_bottom = 0.99382716
-offset_left = -75.0
+offset_left = -112.0
+offset_right = -37.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -795,18 +796,43 @@ transform = Transform3D(0.9999999, 0, 0, 0, 0.99999964, 0, 0, 0, 0.9999993, 0.16
 [node name="LeftHandScene" parent="Neck/Head/SpringArm3D/HandSway/Hand" unique_id=1282151792 instance=ExtResource("lh_scene")]
 transform = Transform3D(0.00092428655, -0.000240057, 0.9999996, -0.0023948785, 0.99999714, 0.00024226996, -0.9999967, -0.0023951014, 0.00092370895, -0.6506766, -0.5361868, -0.81035984)
 
-[node name="Skeleton3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001" parent_id_path=PackedInt32Array(1282151792, 202623148, 429586620) index="0" unique_id=2130503436]
-bones/1/position = Vector3(-4.6308777e-08, 3.2732337, 3.2246792e-08)
+[node name="Skeleton3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001" parent_id_path=PackedInt32Array(1282151792, 202623148, 97220485) index="0" unique_id=1472232288]
+bones/0/position = Vector3(-2.5520825, -11.158967, -0.029753773)
+bones/0/rotation = Quaternion(-0.39976558, -0.59444577, -0.43573612, 0.5449365)
+bones/1/position = Vector3(-4.6195083e-09, 3.273233, 4.3195223e-07)
+bones/1/rotation = Quaternion(0.60252386, 0.0001685624, -0.02049432, 0.7978377)
+bones/2/rotation = Quaternion(0.016039927, -0.0016145487, -0.02146732, 0.9996396)
+bones/3/rotation = Quaternion(-0.17435144, 0.023233525, -0.06477663, 0.98227584)
+bones/4/rotation = Quaternion(0.022144116, -0.032679193, -0.64111, 0.76643306)
+bones/5/rotation = Quaternion(-0.054814994, 0.02462545, -0.5726436, 0.81759906)
+bones/6/rotation = Quaternion(-0.09229053, -0.0041624284, -0.3091189, 0.9465256)
+bones/7/rotation = Quaternion(0.6628484, 0.16335568, -0.42212534, 0.5964538)
+bones/8/rotation = Quaternion(-0.6359831, 0.17642744, -0.088988096, 0.74597585)
+bones/9/rotation = Quaternion(-0.4416997, -0.16565165, -0.12888809, 0.8722665)
+bones/10/rotation = Quaternion(0.28637207, -0.025983622, -0.067569874, 0.95537966)
+bones/11/rotation = Quaternion(-0.23237607, -0.19067761, -0.5951585, 0.7452716)
+bones/12/rotation = Quaternion(-0.0057260557, 0.052226882, -0.4816982, 0.87476075)
+bones/13/rotation = Quaternion(0.0346771, 0.03694539, -0.5176272, 0.8541046)
+bones/14/rotation = Quaternion(0.045248114, -0.000365322, -0.06900814, 0.9965894)
+bones/15/rotation = Quaternion(-0.044782624, -0.12506272, -0.6569126, 0.7421723)
+bones/16/rotation = Quaternion(-0.0065273354, 0.050410982, -0.5701731, 0.81995046)
+bones/17/rotation = Quaternion(-0.04658362, -0.27376607, -0.25883153, 0.9251423)
+bones/18/rotation = Quaternion(-0.39113224, 0.045952026, -0.060527902, 0.9171915)
+bones/19/rotation = Quaternion(0.274844, -0.13157743, -0.4301593, 0.8497713)
+bones/20/rotation = Quaternion(-0.06905581, 0.18919775, -0.5551601, 0.80699)
+bones/21/rotation = Quaternion(0.10024473, -0.0096600605, -0.4910049, 0.8653161)
+bones/22/position = Vector3(0.33774215, -5.0139637, 2.8357768)
+bones/23/position = Vector3(0.37939665, -5.4037066, 0.41375625)
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001/Skeleton3D" index="0" unique_id=54706165]
-transform = Transform3D(0.9499156, 0.03363523, -0.31069118, -0.056333825, 0.9963344, -0.064374045, 0.3073871, 0.07865229, 0.94832844, 0.20651917, -1.0395429, -0.09217781)
+transform = Transform3D(-0.110869974, -0.06788416, -0.9915138, -0.07617117, 0.9953101, -0.05962678, 0.9909117, 0.068913914, -0.11552085, 0.43333817, -6.193244, 0.35908157)
 bone_name = "Mao"
 bone_idx = 2
 
 [node name="HitPoint" type="Marker3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001/Skeleton3D/BoneAttachment3D" unique_id=656308416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16872692, 1.2278194, 0.17186213)
 
-[node name="MaoDireitaMesh_001" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001/Skeleton3D" index="1" unique_id=1584226420]
+[node name="MaoDireitaMesh_001" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001/Skeleton3D" index="1" unique_id=796641100]
 surface_material_override/0 = SubResource("StandardMaterial3D_qemgg")
 surface_material_override/1 = SubResource("StandardMaterial3D_8viyr")
 

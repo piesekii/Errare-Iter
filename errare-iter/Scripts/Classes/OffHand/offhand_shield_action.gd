@@ -1,3 +1,4 @@
+@tool
 class_name OffHandShieldAction
 extends OffHandAction
 ## Escudo na mão esquerda.
@@ -240,8 +241,8 @@ func _guard(hit: HitData, ctrl: OffHandController) -> void:
 		s.impact = _anim_length(ctrl, impact_animation)
 	ctrl.play_sound(block_sounds, sound_volume_db)
 	ctrl.shake(block_shake)
-	ctrl.log_action(_fmt(ctrl.inventory.text_blocked, who), &"blocked")
-
+	#var text := ctrl.inventory.text_blocked.replace("{amount}", String.num(hit.blocked_damage, 1))
+	ctrl.log_action(_fmt(ctrl.inventory.text_blocked, "%.1f" % hit.blocked_damage + " damage"), &"blocked")
 
 ## O golpe vem de dentro da abertura do escudo (em relação à câmera)?
 func _covers(ctrl: OffHandController, hit: HitData) -> bool:

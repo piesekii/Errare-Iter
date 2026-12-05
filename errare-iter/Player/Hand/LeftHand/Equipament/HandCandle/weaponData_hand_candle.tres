@@ -11,6 +11,7 @@ raise_animation = &"LH_HoldingCandle_HoldingUp"
 raise_blend = 0.5
 lower_blend = 0.5
 raised_energy_multiplier = 1.5
+weapon_type = "LeftHand"
 metadata/_custom_type_script = "uid://bt6targ2lduaa"
 
 [resource]

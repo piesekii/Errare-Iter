@@ -1,3 +1,4 @@
+@tool
 class_name OffHandAction
 extends Resource
 ## O que o botão da mão esquerda faz com um item (campo `offhand_action` do WeaponData do item).
@@ -9,6 +10,23 @@ extends Resource
 ## Ação nova (arremesso, escudo, magia...): crie um script `extends OffHandAction` e sobrescreva
 ## os ganchos. As ações são COMPARTILHADAS entre itens: guarde estado em `ctrl.action_state`
 ## (um Dictionary que é limpo a cada troca de item), nunca em variáveis do recurso.
+##
+## Animações: todo campo StringName terminado em "_animation" vira uma lista no Inspector,
+## filtrada pelo tipo da arma dona (igual aos golpes do AttackData).
+
+## Tipo da arma dona desta ação. Preenchido pelo WeaponData (somente leitura): filtra as listas de animação.
+@export var weapon_type: String = WeaponAnimCatalog.ALL:
+	set(value):
+		weapon_type = value
+		notify_property_list_changed()
+
+
+func _validate_property(property: Dictionary) -> void:
+	var pname := String(property.name)
+	if pname == "weapon_type":
+		property.usage |= PROPERTY_USAGE_READ_ONLY   # quem manda é o WeaponData
+	elif pname.ends_with("_animation") and property.type == TYPE_STRING_NAME and WeaponAnimCatalog.active():
+		WeaponAnimCatalog.apply_enum(property, weapon_type, get(pname), true)
 
 
 ## O item foi colocado na mão esquerda (o modelo pode ainda estar sendo sacado).

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ylaltplkb27"]
 
 [ext_resource type="Script" uid="uid://dkcp53becr3ti" path="res://Scripts/Classes/PickableItem.gd" id="1_mje35"]
-[ext_resource type="Resource" uid="uid://t45u64p8m6qf" path="res://Player/Hand/RightHand/Weapons/RustedMace/ItemData_Mace_RustedMace.tres" id="2_sd6ef"]
+[ext_resource type="Resource" uid="uid://t45u64p8m6qf" path="res://Player/Hand/RightHand/Weapons/RustedMace/itemData_RustedMace.tres" id="2_sd6ef"]
 [ext_resource type="Script" uid="uid://cskapoa1o852u" path="res://Scripts/Components/InteractableComponent.gd" id="4_qqnkl"]
 [ext_resource type="PackedScene" uid="uid://cb4shxoom2ysx" path="res://Player/Hand/RightHand/Weapons/RustedMace/rusted_mace.tscn" id="5_ajf70"]
 

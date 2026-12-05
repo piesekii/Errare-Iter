@@ -51,8 +51,14 @@ var _knockback := Vector3.ZERO
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 
-func _on_damaged(_amount: float, _hit: HitData) -> void:
-	damage_shader.flash(5.0)
+## Força do flash da vinheta de dano (1 = cheio).
+@export var damage_flash: float = 5.0
+## Flash quando o golpe foi bloqueado pelo escudo (mais leve).
+@export var blocked_flash: float = 0.35
+
+
+func _on_damaged(_amount: float, hit: HitData) -> void:
+	damage_shader.flash(blocked_flash if hit != null and hit.blocked else damage_flash)
 
 
 ## Chamado pelo HitReceiver (mesmo contrato do Dummy/Enemy). Empurra o jogador; o stagger do jogador não trava o controle.
