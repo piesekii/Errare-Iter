@@ -24,8 +24,8 @@ const BUTTON_PREFIX := "I_Button"
 # --- Shaders automáticos por tag no nome: "_ShaderPSX_", "-ShaderPSX", "ShaderPSX_"... em qualquer posição,
 # separada por - _ ou espaço (maiúsculas/minúsculas tanto faz). Combinável com -col/-box/-invis/I_PK...
 const SHADER_TAGS := {
-	"ShaderPainting": "res://Shaders/Painting.gdshader",
-	"ShaderPSX": "res://Shaders/PSXVertexSnapping.gdshader",
+	"ShaderPainting": "res://Assets/Shaders/Painting.gdshader",
+	"ShaderPSX": "res://Assets/Shaders/PSXVertexSnapping.gdshader",
 }
 # Parâmetros copiados do StandardMaterial3D do Blender: propriedade -> nomes possíveis no shader.
 const SHADER_PARAM_MAP := {
@@ -102,12 +102,24 @@ const COLLECTION_PROP := "collection"
 # Dica: duplique no Blender com Alt+D (cópia ligada): todas as cópias usam a mesma mesh -> 1 MultiMesh.
 const GRASS_PREFIX := "Grass"
 const GRASS_COLLECTION := "Grass"
-const GRASS_SHADER := "res://Shaders/Grass.gdshader"
+const GRASS_SHADER := "res://Assets/Shaders/Grass.gdshader"
+## Material base da grama: cada tipo de grama recebe uma CÓPIA dele, trocando só a textura (do Blender)
+## e a altura (blade_height). Vento, cores, SSS, pisoteio etc. vêm daqui: edite o .tres e reimporte.
+## Sem o arquivo, cai no GRASS_SHADER com os valores padrão.
+const GRASS_MATERIAL := "res://Assets/Shaders/Materials/Grass.tres"
 const GRASS_SCRIPT := "uid://3wotnn4ai1qu"           # GrassField
 ## Lado (m) de cada pedaço: pedaços longe da câmera nem são desenhados.
 const GRASS_CHUNK_SIZE := 16.0
 ## Distância em que um pedaço some (maior que o fade_end do shader + meio pedaço).
 const GRASS_VISIBILITY_RANGE := 50.0
+
+# --- Replacers: objeto com "_Replace" no fim do nome é trocado por uma cena pronta de REPLACERS_DIR.
+# "SM-GlowingMushroom_Replace" (ou "_Replace.001", "_Replace_002"...) -> sm_glowing_mushroom.tscn.
+# A busca ignora maiúsculas, "-", "_" e espaços (SM-GlowingMushroom = sm_glowing_mushroom) e olha subpastas.
+# A cena entra com a mesma posição/rotação/escala e o objeto do Blender (com os filhos) some.
+# Sem cena com esse nome: o objeto fica como está e aparece um aviso.
+const REPLACERS_DIR := "res://Levels/Assets/Replacers"
+const REPLACE_SUFFIX := "_Replace"
 
 var _sounds_created := 0
 var _sounds_loaded := 0
@@ -121,6 +133,9 @@ var _item_index := {}          # nome do .tres em minúsculas -> caminho (montad
 var _item_scenes_saved := {}   # caminho da cena -> true (cada item gera a cena 1x por import)
 var _items_linked := 0
 var _grass_meshes := {}        # id da mesh original -> cópia com o material de grama
+var _grass_base: ShaderMaterial  # GRASS_MATERIAL carregado (null = só o shader)
+var _replacer_index := {}      # nome normalizado -> caminho da cena (montado 1x por import)
+var _replace_regex: RegEx
 
 func _post_import(scene: Node) -> Object:
 	_sounds_created = 0
@@ -133,6 +148,7 @@ func _post_import(scene: Node) -> Object:
 	if !anim_player:
 		push_error("Não foi encontrado um animation player na cena.")
 	_organize(scene)
+	_replace_with_scenes(scene)
 	_build_grass(scene)
 
 	var pickables: Array[MeshInstance3D] = []
@@ -996,9 +1012,14 @@ func _build_grass(scene: Node) -> void:
 	_find_grass(scene, found, false)
 	if found.is_empty():
 		return
-	var shader := _get_shader(GRASS_SHADER)
+	var base := load(GRASS_MATERIAL) as ShaderMaterial if ResourceLoader.exists(GRASS_MATERIAL) else null
+	if base == null:
+		push_warning("[PostImport] Material de grama '%s' não encontrado; usando %s com valores padrão." % [GRASS_MATERIAL, GRASS_SHADER])
+	var shader := _get_shader(base.shader.resource_path if base != null and base.shader != null else GRASS_SHADER)
 	if shader == null:
+		push_warning("[PostImport] Grama ignorada: sem shader (confira GRASS_MATERIAL / GRASS_SHADER).")
 		return
+	_grass_base = base
 	_grass_meshes.clear()
 	var groups := {}   # "mesh|x|z" -> {mesh, name, xforms}
 	for mi in found:
@@ -1077,19 +1098,37 @@ func _grass_mesh(mi: MeshInstance3D, shader: Shader) -> Mesh:
 	var aabb := mi.mesh.get_aabb()
 	if aabb.position.y < -0.05 or aabb.position.y > aabb.end.y * 0.25:
 		push_warning("[PostImport] %s: a origem não parece estar no pé da grama (Y de %.2f a %.2f). O vento/pisoteio usa Y = 0 como base." % [mi.name, aabb.position.y, aabb.end.y])
+	var shader_path := shader.resource_path
 	for s in mesh.get_surface_count():
 		var src := mi.get_active_material(s)
-		var mat := ShaderMaterial.new()
-		mat.shader = shader
+		var mat: ShaderMaterial
+		if _grass_base != null:
+			# Cópia do Grass.tres: só a textura do Blender e a altura mudam.
+			mat = _grass_base.duplicate() as ShaderMaterial
+			_copy_grass_texture(src, mat, shader_path)
+		else:
+			mat = ShaderMaterial.new()
+			mat.shader = shader
+			_copy_material_params(src, mat, shader_path, mi.name)
+			mat.set_shader_parameter("albedo_nearest", true)
+			mat.set_shader_parameter("brush_texture", _get_brush_noise())
 		mat.resource_name = "%s_Grass" % (src.resource_name if src else "Default")
-		_copy_material_params(src, mat, GRASS_SHADER, mi.name)
 		mat.set_shader_parameter("blade_height", maxf(aabb.end.y, 0.01))
-		mat.set_shader_parameter("albedo_nearest", true)
-		mat.set_shader_parameter("brush_texture", _get_brush_noise())
 		if mesh is ArrayMesh:
 			(mesh as ArrayMesh).surface_set_material(s, mat)
 	_grass_meshes[id] = mesh
 	return mesh
+
+
+## Copia só a textura do material do Blender para o material de grama.
+func _copy_grass_texture(src: Material, mat: ShaderMaterial, shader_path: String) -> void:
+	if not (src is BaseMaterial3D) or (src as BaseMaterial3D).albedo_texture == null:
+		return
+	var uniforms: Dictionary = _uniform_cache.get(shader_path, {})
+	for uniform_name in SHADER_PARAM_MAP["albedo_texture"]:
+		if uniforms.has(uniform_name):
+			mat.set_shader_parameter(uniform_name, (src as BaseMaterial3D).albedo_texture)
+			return
 
 
 ## "Grass_Yellow.001" / "Grass_Yellow_001" -> "Grass_Yellow".
@@ -1113,3 +1152,77 @@ func _set_owner_recursive(node: Node, owner_node: Node) -> void:
 	node.owner = owner_node
 	for c in node.get_children():
 		_set_owner_recursive(c, owner_node)
+
+
+# =====================================================================
+# REPLACERS (_Replace -> cena de REPLACERS_DIR)
+# =====================================================================
+func _replace_with_scenes(scene: Node) -> void:
+	_replacer_index.clear()
+	_index_replacers(REPLACERS_DIR)
+	if _replace_regex == null:
+		_replace_regex = RegEx.new()
+		# base + "_Replace" + número opcional de duplicata do Blender (.001 vira _001 no Godot)
+		_replace_regex.compile("(?i)^(.+?)" + REPLACE_SUFFIX + "(?:[._ ]?\\d+)?$")
+
+	var targets: Array[Node3D] = []
+	_collect_replace_targets(scene, scene, targets)
+	var replaced := 0
+	for node in targets:
+		var m := _replace_regex.search(String(node.name))
+		var base := m.get_string(1)
+		var path: String = _replacer_index.get(_replacer_key(base), "")
+		if path == "":
+			push_warning("[PostImport] '%s': nenhuma cena '%s' em %s (ex.: %s.tscn). O objeto ficou como está." % [
+					node.name, base, REPLACERS_DIR, base.to_snake_case().replace("-", "_")])
+			continue
+		var packed := load(path) as PackedScene
+		var inst := packed.instantiate() as Node3D if packed != null else null
+		if inst == null:
+			push_warning("[PostImport] '%s': '%s' não é uma cena 3D." % [node.name, path])
+			continue
+		var parent := node.get_parent()
+		var index := node.get_index()
+		inst.transform = node.transform
+		parent.remove_child(node)
+		node.free()
+		inst.name = base   # sem o "_Replace"; duplicatas ganham número sozinhas
+		parent.add_child(inst, true)
+		parent.move_child(inst, index)
+		inst.owner = scene   # só a raiz: o resto continua sendo a cena instanciada (edite o .tscn)
+		replaced += 1
+	if replaced > 0 or not targets.is_empty():
+		print("[PostImport] %d objeto(s) _Replace trocado(s) por cena de %s (de %d)." % [replaced, REPLACERS_DIR, targets.size()])
+
+
+func _collect_replace_targets(node: Node, scene: Node, out: Array[Node3D]) -> void:
+	for child in node.get_children():
+		if child is Node3D and _replace_regex.search(String(child.name)) != null:
+			out.append(child)   # não desce: os filhos somem junto
+		else:
+			_collect_replace_targets(child, scene, out)
+
+
+func _index_replacers(dir_path: String) -> void:
+	var dir := DirAccess.open(dir_path)
+	if dir == null:
+		return
+	for f in dir.get_files():
+		var file := f.trim_suffix(".remap")
+		if file.get_extension() == "tscn" or file.get_extension() == "scn":
+			var key := _replacer_key(file.get_basename())
+			if _replacer_index.has(key):
+				push_warning("[PostImport] Replacers: '%s' e '%s' têm o mesmo nome; usando o primeiro." % [_replacer_index[key], dir_path.path_join(file)])
+			else:
+				_replacer_index[key] = dir_path.path_join(file)
+	for d in dir.get_directories():
+		_index_replacers(dir_path.path_join(d))
+
+
+## "SM-GlowingMushroom" e "sm_glowing_mushroom" -> "smglowingmushroom".
+func _replacer_key(n: String) -> String:
+	var out := ""
+	for c in n.to_lower():
+		if (c >= "a" and c <= "z") or (c >= "0" and c <= "9"):
+			out += c
+	return out

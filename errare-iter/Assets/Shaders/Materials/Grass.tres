@@ -1,7 +1,6 @@
 [gd_resource type="ShaderMaterial" format=4 uid="uid://b6ylnbvktfqv"]
 
 [ext_resource type="Shader" uid="uid://c5qxnoham3l03" path="res://Assets/Shaders/Grass.gdshader" id="1_ik8b4"]
-[ext_resource type="Texture2D" uid="uid://ci25mpvv4ch8l" path="res://Levels/FirstCavern/FirstCavern_Branch_T_01.png" id="2_7stkj"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_fdd5t"]
 
@@ -13,17 +12,16 @@ seamless = true
 resource_name = "Grama_Grass"
 render_priority = 0
 shader = ExtResource("1_ik8b4")
-shader_parameter/albedo_color = Color(0.45551485, 0.6955807, 0.46882236, 1)
-shader_parameter/albedo_texture = ExtResource("2_7stkj")
+shader_parameter/albedo_color = Color(0.99215686, 0.9490196, 0, 1)
 shader_parameter/albedo_nearest = false
 shader_parameter/alpha_cut = 0.1
 shader_parameter/root_color = Color(0.7697561, 0.81350964, 0.6902396, 1)
-shader_parameter/root_color_variation = 0.15
+shader_parameter/root_color_variation = 0.438000020805
 shader_parameter/tip_color = Color(1, 1, 1, 1)
 shader_parameter/color_gradient_power = 4.0
-shader_parameter/blade_height = 0.5
+shader_parameter/blade_height = 1.5
 shader_parameter/bend_curve = 2.0
-shader_parameter/normal_up = 0.6
+shader_parameter/normal_up = 0.0
 shader_parameter/wind_direction = Vector2(1, 0.3)
 shader_parameter/wind_strength = 0.25
 shader_parameter/wind_speed = 1.2

@@ -4,7 +4,8 @@ extends Node
 ##
 ## - O total é `bars * bar_size`. Mais barras = mais estamina guardada (upgrade: `set_bars()` / `add_bar()`).
 ## - Recarrega devagar e contínuo; as barras vão enchendo uma de cada vez, da esquerda para a direita.
-## - Correr gasta aos poucos (`drain`). Golpe normal gasta só a barra parcial (`consume_partial`).
+## - Correr gasta aos poucos (`drain`). Golpe normal (e arremesso) só pausa a recarga (`consume_partial`);
+##   com `attack_empties_partial` ligado, ele também zera a barra parcial (regra antiga).
 ## - Golpe forte exige pelo menos UMA barra cheia (`has_full_bar`).
 ##
 ## Como usar: filho do Player. Quem gasta (Player, MeleeController) só chama os métodos abaixo;
@@ -31,6 +32,10 @@ signal recovered
 @export var regen_delay: float = 1.0
 ## Depois de zerar correndo, só volta a correr ao ter esta fração de UMA barra (1 = barra cheia).
 @export_range(0.0, 1.0) var exhaustion_recover_ratio: float = 1.0
+@export_group("Golpes")
+## Desligado: golpe normal/arremesso não custa nada, só pausa a recarga por `regen_delay`.
+## Ligado: também zera a barra que está recarregando (barras cheias ficam intactas).
+@export var attack_empties_partial: bool = false
 
 ## Multiplicador da recarga (ex.: agachado recarrega mais rápido). Quem usa define a cada frame.
 var regen_multiplier: float = 1.0
@@ -93,10 +98,12 @@ func restore(amount: float) -> void:
 	_set_value(value + amount)
 
 
-## Golpe normal: gasta só a barra que está sendo carregada (a parcial). Barras já cheias ficam intactas.
+## Golpe normal / arremesso: pausa a recarga (reinicia a espera). Não gasta nada, a menos que
+## `attack_empties_partial` esteja ligado (aí zera só a barra parcial; barras cheias ficam intactas).
 func consume_partial() -> void:
 	_regen_timer = regen_delay
-	_set_value(float(full_bars()) * bar_size)
+	if attack_empties_partial:
+		_set_value(float(full_bars()) * bar_size)
 
 
 ## Zera tudo (uso futuro: dano, efeitos).

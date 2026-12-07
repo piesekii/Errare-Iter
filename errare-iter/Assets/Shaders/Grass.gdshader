@@ -26,9 +26,9 @@ group_uniforms Shape;
 // Altura do topo no espaço do modelo (m). O import preenche com a altura da mesh.
 uniform float blade_height = 1.5;
 // Como a curva dobra: 1 = reta; 2 = mais natural (a base quase não mexe).
-uniform float bend_curve : hint_range(1.0, 4.0) = 1.5;
+uniform float bend_curve : hint_range(1.0, 4.0) = 0.385;
 // Puxa as normais para cima: o tufo inteiro recebe luz por igual (sem "planos" visíveis).
-uniform float normal_up : hint_range(0.0, 1.0) = 0.6;
+uniform float normal_up : hint_range(0.0, 1.0) = 0.0;
 
 group_uniforms Wind;
 uniform vec2 wind_direction = vec2(1.0, 0.3);
