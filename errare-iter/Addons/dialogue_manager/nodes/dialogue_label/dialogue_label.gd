@@ -125,8 +125,7 @@ func skip_typing() -> void:
 	is_typing = false
 	skipped_typing.emit()
 
-@export var max_sound_pitch := 1.1
-@export var min_sound_pitch := -1.1 
+
 # Type out the next character(s)
 func _type_next(delta: float, seconds_needed: float) -> void:
 	if _is_awaiting_mutation: return
@@ -154,8 +153,6 @@ func _type_next(delta: float, seconds_needed: float) -> void:
 			_waiting_seconds += seconds_needed
 		else:
 			_type_next(delta, seconds_needed)
-		%AudioStreamPlayer.play()
-		%AudioStreamPlayer.pitch_scale = randf_range(min_sound_pitch, max_sound_pitch)
 
 
 # Get the speed for the current typing position

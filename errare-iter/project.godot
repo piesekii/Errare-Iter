@@ -21,6 +21,7 @@ GlobalDialogue="*uid://djosd1wp7h0cx"
 GlobalGameSettings="*uid://cljj8flqwi5bs"
 GlobalPlayerVariables="*uid://ds15lhxxpjvme"
 GlobalInventory="*uid://dwmlkbc0yarhu"
+DialogueManager="*uid://c3rodes2l3gxb"
 
 [display]
 
@@ -31,7 +32,7 @@ window/vsync/vsync_mode=2
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/anthonyec.camera_preview/plugin.cfg")
+enabled=PackedStringArray("res://addons/anthonyec.camera_preview/plugin.cfg", "res://addons/dialogue_manager/plugin.cfg")
 
 [input]
 

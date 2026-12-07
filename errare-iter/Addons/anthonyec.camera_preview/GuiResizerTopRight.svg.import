@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://04l05jxuyt7k"
-path="res://.godot/imported/GuiResizerTopRight.svg-fec5363feca75053dc29398774d30a64.ctex"
+path="res://.godot/imported/GuiResizerTopRight.svg-cc1dc8556d51357c5eb0b01d09d8f049.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Addons/anthonyec.camera_preview/GuiResizerTopRight.svg"
-dest_files=["res://.godot/imported/GuiResizerTopRight.svg-fec5363feca75053dc29398774d30a64.ctex"]
+source_file="res://addons/anthonyec.camera_preview/GuiResizerTopRight.svg"
+dest_files=["res://.godot/imported/GuiResizerTopRight.svg-cc1dc8556d51357c5eb0b01d09d8f049.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://s0s1348tpm6d"
-path="res://.godot/imported/dialogue_label.svg-93137561d1fc6e829cd52da8e9911e56.ctex"
+path="res://.godot/imported/dialogue_label.svg-d4dcce28fb3dfdb414d1a2c4579fb6a5.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/dialogue_manager/nodes/dialogue_label/dialogue_label.svg"
-dest_files=["res://.godot/imported/dialogue_label.svg-93137561d1fc6e829cd52da8e9911e56.ctex"]
+source_file="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.svg"
+dest_files=["res://.godot/imported/dialogue_label.svg-d4dcce28fb3dfdb414d1a2c4579fb6a5.ctex"]
 
 [params]
 
