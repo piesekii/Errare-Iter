@@ -128,23 +128,27 @@ script/source = "extends Control
 ##
 ## Estados (do mais prioritário ao menos):
 ##   CARRYING     -> está carregando um objeto  (anel pequeno azul)
+##   TALK         -> olhando algo com diálogo   (\"?\" no lugar do ponto)
 ##   INTERACTABLE -> olhando algo interagível   (anel amarelo que pulsa)
 ##   HOSTILE      -> olhando algo que leva dano (4 marcas vermelhas em X)
 ##   DEFAULT      -> nada de especial           (só um ponto branco)
 
-enum State { DEFAULT, INTERACTABLE, HOSTILE, CARRYING }
+enum State { DEFAULT, INTERACTABLE, HOSTILE, CARRYING, TALK }
 
 @export_group(\"Cores\")
 @export var default_color := Color(1, 1, 1, 0.6)
 @export var interact_color := Color(1.0, 0.85, 0.3, 1.0)
 @export var hostile_color := Color(1.0, 0.25, 0.2, 1.0)
 @export var carry_color := Color(0.5, 0.9, 1.0, 0.9)
+@export var talk_color := Color(1.0, 1.0, 1.0, 1.0)
 
 @export_group(\"Formato\")
 @export var dot_radius: float = 2.5
 @export var interact_ring_radius: float = 11.0
 @export var carry_ring_radius: float = 7.0
 @export var ring_thickness: float = 2.0
+## Tamanho do \"?\" ao mirar algo com diálogo.
+@export var talk_font_size: int = 26
 ## Quão rápido a mira muda de um estado para outro.
 @export var change_speed: float = 14.0
 
@@ -157,6 +161,7 @@ var _ring: float = 0.0
 var _tick: float = 0.0        # 0 = marcas escondidas, 1 = marcas totalmente visíveis
 var _color: Color = Color.WHITE
 var _pulse: float = 0.0
+var _talk: float = 0.0        # 0 = ponto normal, 1 = \"?\" totalmente visível
 
 
 func _ready() -> void:
@@ -196,6 +201,9 @@ func _process(delta: float) -> void:
 		State.CARRYING:
 			target_color = carry_color
 			target_ring = carry_ring_radius
+		State.TALK:
+			target_color = talk_color
+			target_dot = 0.0
 
 	# Suaviza: o mesmo \"exp\" que você já usa no WeaponManager (independe do FPS)
 	var t := 1.0 - exp(-change_speed * delta)
@@ -203,6 +211,7 @@ func _process(delta: float) -> void:
 	_ring = lerpf(_ring, target_ring, t)
 	_tick = lerpf(_tick, target_tick, t)
 	_dot = lerpf(_dot, target_dot, t)
+	_talk = lerpf(_talk, 1.0 if state == State.TALK else 0.0, t)
 
 	# Pulso do anel só enquanto olha algo interagível
 	_pulse = _pulse + delta * 6.0 if state == State.INTERACTABLE else 0.0
@@ -215,8 +224,19 @@ func _draw() -> void:
 	var outline := Color(0, 0, 0, 0.5 * _color.a)   # contorno escuro para ler em qualquer fundo
 
 	# Ponto central
-	draw_circle(c, _dot + 1.0, outline)
-	draw_circle(c, _dot, _color)
+	if _dot > 0.2:
+		draw_circle(c, _dot + 1.0, outline)
+		draw_circle(c, _dot, _color)
+
+	# \"?\" (algo com diálogo). Cresce a partir do centro.
+	if _talk > 0.02:
+		var font := ThemeDB.fallback_font
+		var fs := maxi(int(talk_font_size * _talk), 1)
+		var text_size := font.get_string_size(\"?\", HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
+		var pos := c + Vector2(-text_size.x * 0.5, text_size.y * 0.32)
+		var col := Color(_color, _color.a * _talk)
+		draw_string_outline(font, pos, \"?\", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 4, Color(0, 0, 0, 0.6 * col.a))
+		draw_string(font, pos, \"?\", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
 
 	# Anel (interagir / carregando)
 	if _ring > 0.5:
@@ -248,9 +268,11 @@ func _get_state() -> State:
 		return State.CARRYING
 	if player == null:
 		return State.DEFAULT
-	if player.get_interactable_component_at_shapecast():
-		if player.get_interactable_component_at_shapecast().playerCanInteract:
-			return State.INTERACTABLE
+	var interactable := player.get_interactable_component_at_shapecast()
+	if interactable and interactable.playerCanInteract:
+		if DialogueComponent.find_on(interactable) != null:
+			return State.TALK
+		return State.INTERACTABLE
 	if _is_hostile_target():
 		return State.HOSTILE
 	return State.DEFAULT
@@ -412,6 +434,7 @@ script = ExtResource("sb_bar")
 stamina = NodePath("../../StaminaComponent")
 
 [node name="Tela" type="Control" parent="InventoryUI" unique_id=1924480362]
+z_index = 2
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -601,11 +624,13 @@ script = ExtResource("16_qemgg")
 index = 3
 
 [node name="Informacoes" type="PanelContainer" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas" unique_id=1206630197]
+z_index = 10
 custom_minimum_size = Vector2(340, 0)
 layout_mode = 2
 script = ExtResource("18_sm0op")
 
 [node name="Texto" type="RichTextLabel" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/Informacoes" unique_id=1723531766]
+z_index = 10
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 15
@@ -756,7 +781,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 [node name="RightHandScene" parent="Neck/Head/SpringArm3D/HandSway/Hand" unique_id=373958562 instance=ExtResource("6_fhl08")]
 transform = Transform3D(0.00017098534, -4.4410564e-05, 0.18499991, -0.00044305253, 0.18499947, 4.4821656e-05, -0.18499939, -0.00044309397, 0.00017087805, -0.44932348, -0.5361868, -0.8103597)
 
-[node name="Skeleton3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/MaoDireita" parent_id_path=PackedInt32Array(373958562, 1000945194, 616746690) index="0" unique_id=1595510871]
+[node name="Skeleton3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/MaoDireita" parent_id_path=PackedInt32Array(373958562, 1000945194, 122556021) index="0" unique_id=1458137687]
 bones/0/position = Vector3(-0.14720964, -8.167203, -0.029753685)
 bones/0/rotation = Quaternion(-0.04820671, 0.0004899136, -0.0100394, 0.9987868)
 bones/1/rotation = Quaternion(0.08770496, -1.8008643e-05, 0.0018094218, 0.99614483)
@@ -783,7 +808,7 @@ bones/21/rotation = Quaternion(0.052464996, 0.0057475567, -0.1434405, 0.9882506)
 bones/22/position = Vector3(-4.4703484e-08, 0.3549626, -9.509043e-07)
 bones/23/position = Vector3(-0.23356366, -4.909842, -0.34498692)
 
-[node name="MaoDireitaMesh" parent="Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/MaoDireita/Skeleton3D" index="0" unique_id=852992989]
+[node name="MaoDireitaMesh" parent="Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/MaoDireita/Skeleton3D" index="0" unique_id=1214566972]
 surface_material_override/0 = SubResource("StandardMaterial3D_qemgg")
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/MaoDireita/Skeleton3D" index="1" unique_id=1761036310]
@@ -797,7 +822,7 @@ transform = Transform3D(0.9999999, 0, 0, 0, 0.99999964, 0, 0, 0, 0.9999993, 0.16
 [node name="LeftHandScene" parent="Neck/Head/SpringArm3D/HandSway/Hand" unique_id=1282151792 instance=ExtResource("lh_scene")]
 transform = Transform3D(0.00092428655, -0.000240057, 0.9999996, -0.0023948785, 0.99999714, 0.00024226996, -0.9999967, -0.0023951014, 0.00092370895, -0.6506766, -0.5361868, -0.81035984)
 
-[node name="Skeleton3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001" parent_id_path=PackedInt32Array(1282151792, 202623148, 771087839) index="0" unique_id=2053983793]
+[node name="Skeleton3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001" parent_id_path=PackedInt32Array(1282151792, 202623148, 710327026) index="0" unique_id=1266609601]
 bones/0/position = Vector3(-0.14720964, -8.167203, -0.029753685)
 bones/0/rotation = Quaternion(-0.04820671, 0.0004899136, -0.0100394, 0.9987868)
 bones/1/rotation = Quaternion(0.08770496, -1.8008643e-05, 0.0018094218, 0.99614483)
@@ -832,7 +857,7 @@ bone_idx = 2
 [node name="HitPoint" type="Marker3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001/Skeleton3D/BoneAttachment3D" unique_id=656308416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16872692, 1.2278194, 0.17186213)
 
-[node name="MaoDireitaMesh_001" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001/Skeleton3D" index="1" unique_id=2038332202]
+[node name="MaoDireitaMesh_001" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001/Skeleton3D" index="1" unique_id=55167744]
 surface_material_override/0 = SubResource("StandardMaterial3D_qemgg")
 surface_material_override/1 = SubResource("StandardMaterial3D_8viyr")
 

@@ -79,8 +79,8 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if Engine.is_editor_hint() or _root == null:
-		return
+	if Engine.is_editor_hint() or _root == null or GlobalDialogue.is_in_dialogue:
+		return   # sem inventário durante conversas
 	if event.is_action_pressed(open_action):
 		_set_open(not is_open)
 		get_viewport().set_input_as_handled()

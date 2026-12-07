@@ -1,0 +1,204 @@
+[gd_scene format=3 uid="uid://b37737ck6xdu2"]
+
+[ext_resource type="Script" uid="uid://sltxnae0kdja" path="res://Scripts/Dialogue/dialogue_balloon.gd" id="1_balloon"]
+[ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_label"]
+[ext_resource type="Texture2D" uid="uid://b0134cbpedhjn" path="res://Textures/UI-Dialogo-Nome.png" id="3_7k4te"]
+[ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_menu"]
+[ext_resource type="Script" uid="uid://bij3hp07wvfyg" path="res://Scripts/Dialogue/dialogue_portrait.gd" id="4_portrait"]
+
+[sub_resource type="Environment" id="PortraitEnv"]
+background_mode = 1
+background_color = Color(0, 0, 0, 0)
+ambient_light_source = 2
+ambient_light_color = Color(0.45, 0.45, 0.5, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="World3D" id="PortraitWorld"]
+environment = SubResource("PortraitEnv")
+
+[sub_resource type="StyleBoxFlat" id="Box"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="Response"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="ResponseFocus"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.86, 0.86, 0.86, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+
+[node name="DialogueBalloon" type="CanvasLayer" unique_id=1130760058]
+layer = 10
+script = ExtResource("1_balloon")
+
+[node name="Balloon" type="Control" parent="." unique_id=1724296267]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Portrait" type="SubViewportContainer" parent="Balloon" unique_id=316993805]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -440.0
+offset_right = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+stretch = true
+script = ExtResource("4_portrait")
+
+[node name="SubViewport" type="SubViewport" parent="Balloon/Portrait" unique_id=1746701986]
+own_world_3d = true
+world_3d = SubResource("PortraitWorld")
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(390, 440)
+render_target_update_mode = 4
+
+[node name="Camera" type="Camera3D" parent="Balloon/Portrait/SubViewport" unique_id=1225543728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 3)
+current = true
+fov = 35.0
+
+[node name="KeyLight" type="DirectionalLight3D" parent="Balloon/Portrait/SubViewport" unique_id=1923227683]
+transform = Transform3D(0.766044, -0.383022, 0.515839, 0, 0.802817, 0.596225, -0.642788, -0.45647, 0.614749, 0, 0, 0)
+light_energy = 1.2
+
+[node name="FillLight" type="DirectionalLight3D" parent="Balloon/Portrait/SubViewport" unique_id=1707731282]
+transform = Transform3D(-0.707107, 0.183013, -0.683013, 0, 0.965926, 0.258819, 0.707107, 0.183013, -0.683013, 0, 0, 0)
+light_color = Color(0.7, 0.75, 1, 1)
+light_energy = 0.4
+
+[node name="Model" type="Node3D" parent="Balloon/Portrait/SubViewport" unique_id=298688531]
+
+[node name="NamePanel" type="TextureRect" parent="Balloon" unique_id=271260265]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020833334
+anchor_top = 0.4845679
+anchor_right = 0.23379628
+anchor_bottom = 0.69753087
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("3_7k4te")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CharacterLabel" type="Label" parent="Balloon/NamePanel" unique_id=2035361377]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1630435
+anchor_top = 0.3115942
+anchor_right = 0.839674
+anchor_bottom = 0.73188406
+theme_override_constants/line_spacing = 29
+theme_override_font_sizes/font_size = 30
+text = "Dead body"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="TextPanel" type="PanelContainer" parent="Balloon" unique_id=1907238653]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -204.0
+offset_right = -380.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Box")
+
+[node name="DialogueLabel" parent="Balloon/TextPanel" unique_id=1548729816 instance=ExtResource("2_label")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 20
+text = "there is a dead body laying in front of you"
+
+[node name="Progress" type="Label" parent="Balloon/TextPanel" unique_id=1995631199]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+text = "▼"
+
+[node name="ResponsesMenu" type="VBoxContainer" parent="Balloon" unique_id=136981052 node_paths=PackedStringArray("response_template")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -700.0
+offset_top = -330.0
+offset_right = -390.0
+offset_bottom = -180.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 4
+alignment = 2
+script = ExtResource("3_menu")
+response_template = NodePath("ResponseTemplate")
+
+[node name="ResponseTemplate" type="Button" parent="Balloon/ResponsesMenu" unique_id=1914380531]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("Response")
+theme_override_styles/pressed = SubResource("ResponseFocus")
+theme_override_styles/hover = SubResource("ResponseFocus")
+theme_override_styles/focus = SubResource("ResponseFocus")
+text = "investigate"
+
+[node name="VoicePlayer" type="AudioStreamPlayer" parent="." unique_id=1025865066]
+unique_name_in_owner = true

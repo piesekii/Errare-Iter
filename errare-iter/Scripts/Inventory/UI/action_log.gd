@@ -27,6 +27,9 @@ const TEMPLATE_NAME := "LinhaModelo"
 @export var group_repeats: bool = true
 ## Categorias que nunca agrupam: cada ação vira uma linha nova (ex.: cada acerto separado).
 @export var ungrouped_categories: Array[StringName] = [&"hit", &"killed"]
+## Camada de desenho própria (CanvasLayer) no jogo, para ficar por cima da caixa de conversa (camada 10)
+## e de outras telas. 0 = fica na camada do pai (InventoryUI).
+@export var overlay_layer: int = 20
 
 @export_group("Cores da moldura")
 ## Cor da moldura por categoria. Categoria vazia ou sem cor aqui = `default_color`.
@@ -57,6 +60,8 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	process_mode = Node.PROCESS_MODE_ALWAYS   # funciona com o inventário aberto (jogo pausado)
+	if overlay_layer != 0:
+		_move_to_overlay.call_deferred()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_template = get_node_or_null(TEMPLATE_NAME) as Control
 	if _template != null:
@@ -88,6 +93,20 @@ func add_entry(text: String, key: String = "", amount: float = 0.0, category: St
 	move_child(line, -1)   # a mais nova embaixo
 	_render(line)
 	_restart_timer(line)
+
+
+## Passa o histórico para uma CanvasLayer só dele (filha do pai atual, então quem procura
+## o "Historico" dentro do InventoryUI continua achando). Posição e âncoras não mudam.
+func _move_to_overlay() -> void:
+	var parent := get_parent()
+	if parent == null or parent.name == "HistoricoLayer":
+		return
+	var layer := CanvasLayer.new()
+	layer.name = "HistoricoLayer"
+	layer.layer = overlay_layer
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	parent.add_child(layer)
+	reparent(layer, false)
 
 
 func clear() -> void:
