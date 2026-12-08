@@ -1,5 +1,5 @@
 class_name InteractiveButton extends StaticBody3D
-## Botão interativo (prefixo I_Button no Blender).
+## Botão (prefixo I_Button) ou alavanca (prefixo I_Lever) interativos.
 ## Criado automaticamente pelo script de post-import:
 ##   I_ButtonXxx (StaticBody3D, este script)
 ##     Mesh                    <- a mesh do Blender (é ela que a animação move)
@@ -18,6 +18,12 @@ signal animation_finished
 @export var one_shot: bool = false
 ## true = ignora interações enquanto a animação toca.
 @export var block_while_playing: bool = true
+## true = cada interação alterna: a 1ª toca a animação, a 2ª toca de trás para frente (alavanca liga/desliga).
+@export var toggle: bool = false
+## Objetos acionados (portas, A_ animados, luzes...). Quem tiver trigger() é chamado; senão emite a interação.
+@export var targets: Array[Node] = []
+
+var is_on := false
 
 @export_group("Alvo Automático (PostImport)")
 ## Preenchido automaticamente quando o nome contém _I_ (ex: I_Button_Abrir_I_Door_Banheiro).
@@ -54,25 +60,34 @@ func _on_interacted() -> void:
 	if block_while_playing and _playing:
 		return
 	_used = true
+	is_on = not is_on if toggle else true
 	pressed.emit()
-	_trigger_target()
+	_trigger_target(target_interactable)
+	for t in targets:
+		_trigger_target(t)
 	_play()
 
 
-func _trigger_target() -> void:
-	if not is_instance_valid(target_interactable):
+func _trigger_target(target: Node) -> void:
+	if not is_instance_valid(target):
 		return
-	var target_sig := _find_interact_signal(target_interactable)
+	if target.has_method(&"trigger"):
+		target.trigger()
+		return
+	if target is InteractableComponent and target.get_parent().has_method(&"trigger"):
+		target.get_parent().trigger()
+		return
+	var target_sig := _find_interact_signal(target)
 	if target_sig != &"":
-		var argc := _signal_arg_count(target_interactable, target_sig)
+		var argc := _signal_arg_count(target, target_sig)
 		if argc == 0:
-			target_interactable.emit_signal(target_sig)
+			target.emit_signal(target_sig)
 		else:
 			var args := []
 			args.resize(argc)
-			target_interactable.callv("emit_signal", [target_sig] + args)
-	#if target_interactable.has_method("interact_with"):
-		#target_interactable.interact_with(null, true)
+			target.callv("emit_signal", [target_sig] + args)
+	#if target.has_method("interact_with"):
+		#target.interact_with(null, true)
 
 func _play() -> void:
 	_token += 1
@@ -80,7 +95,10 @@ func _play() -> void:
 	_playing = true
 
 	if animation_player != null and animation_name != &"" and animation_player.has_animation(animation_name):
-		animation_player.play(animation_name)
+		if toggle and not is_on:
+			animation_player.play_backwards(animation_name)
+		else:
+			animation_player.play(animation_name)
 		await animation_player.animation_finished
 	else:
 		# Fallback via Tween na Mesh filha

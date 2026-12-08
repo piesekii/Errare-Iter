@@ -20,6 +20,11 @@ const LAMP_PREFIX := "Lamp_"   # meshes de lâmpada: Lamp_AP_Kitchen_01, Lamp_Co
 const LIGHT_PREFIX := "I_L_"
 const INVISIBLE_SUFFIX := "-invis"   # deixa a mesh invisível (combinável com -col/-coll/-box/-convex)
 const BUTTON_PREFIX := "I_Button"
+const LEVER_PREFIX := "I_Lever"
+## Objeto animado acionável (ponte que cai, portão...): toca a action do Blender quando uma alavanca/botão
+## aponta para ele (Custom Property "target" na alavanca).
+const ANIMATED_PREFIX := "A_"
+const ANIMATED_SCRIPT := "res://Scripts/Components/TriggeredAnimation.gd"
 
 # --- Shaders automáticos por tag no nome: "_ShaderPSX_", "-ShaderPSX", "ShaderPSX_"... em qualquer posição,
 # separada por - _ ou espaço (maiúsculas/minúsculas tanto faz). Combinável com -col/-box/-invis/I_PK...
@@ -43,7 +48,15 @@ const SHADER_PARAM_MAP := {
 # --- Botões (I_Button) ---
 const BUTTON_ANIM_SUFFIX := "Pressed"
 const BUTTON_COLLISION_PADDING := 0.02   # folga (m) na caixa de colisão, facilita mirar
-const BUTTON_TARGET_TAG := "_I_"
+const LEVER_ANIM_SUFFIX := "Pulled"   # action da alavanca: I_LeverPonte -> "I_LeverPontePulled"
+
+# --- Custom Properties (Blender: Object Properties > Custom Properties; exportar com "Custom Properties")
+# Alavanca/botão: target = "A_Ponte" (vários: "A_Ponte, I_Door_Cela"), one_shot, toggle
+# Porta: need_item = "RustyKey" (.tres em ITEMS_DATA_DIR), consume_key, open_side = "front"/"back",
+#        locked = true (só abre por alavanca/botão), angle, duration
+# A_ animado: animation = "nome da action" (opcional: sem ela usa a 1ª action que mexe no objeto),
+#        one_shot (padrão true), toggle, collision (padrão true),
+#        interactable (padrão false: true = o player também ativa direto, ganha InteractableComponent)
 
 # --- AreaLight3D das lâmpadas ---
 const LAMP_ENERGY := 2.0
@@ -158,7 +171,9 @@ func _post_import(scene: Node) -> Object:
 	var switches: Array[MeshInstance3D] = []
 	var invisibles: Array[MeshInstance3D] = []
 	var buttons: Array[MeshInstance3D] = []
-	_collect(scene, pickables, statics, doors, lamps, switches, invisibles, buttons)
+	var levers: Array[MeshInstance3D] = []
+	var animateds: Array[Node3D] = []
+	_collect(scene, pickables, statics, doors, lamps, switches, invisibles, buttons, levers, animateds)
 
 	for mesh_node in lamps:
 		_add_lamp_light(scene, mesh_node)
@@ -170,6 +185,10 @@ func _post_import(scene: Node) -> Object:
 		var btn := _replace_with_button(scene, mesh_node, anim_player)
 		if btn:
 			created_buttons.append(btn)
+	for mesh_node in levers:
+		var lever := _replace_with_button(scene, mesh_node, anim_player, LEVER_ANIM_SUFFIX)
+		if lever:
+			created_buttons.append(lever)
 
 	for mesh_node in pickables:
 		_replace_with_pickable(scene, mesh_node)
@@ -179,9 +198,12 @@ func _post_import(scene: Node) -> Object:
 		_replace_with_static(scene, mesh_node)
 	for mesh_node in invisibles:
 		_replace_with_invisibles(scene, mesh_node)
+	# Por último: o objeto animado leva junto os filhos já processados.
+	for mesh_node in animateds:
+		_replace_with_animated(scene, mesh_node, anim_player)
 
 	for btn in created_buttons:
-		_link_button_target(scene, btn)
+		_link_prop_targets(scene, btn)
 		
 	_shader_cache.clear()
 	_uniform_cache.clear()
@@ -190,7 +212,7 @@ func _post_import(scene: Node) -> Object:
 	
 	print("[PostImport] %d mesh(es) com shader por tag, %d material(is) criado(s)." % [_shaded_count, _material_cache.size()])
 	print("[PostImport] %d item(ns) ligado(s) a um .tres de %s." % [_items_linked, ITEMS_DATA_DIR])
-	print("[PostImport] %d I_PK, %d porta(s), %d interruptor(es), %d botão(ões), %d lâmpada(s), %d estático(s) e %d invisível(is) processado(s)." % [pickables.size(), doors.size(), switches.size(), buttons.size(), lamps.size(), statics.size(), invisibles.size()])
+	print("[PostImport] %d I_PK, %d porta(s), %d interruptor(es), %d botão(ões), %d alavanca(s), %d animado(s), %d lâmpada(s), %d estático(s) e %d invisível(is) processado(s)." % [pickables.size(), doors.size(), switches.size(), buttons.size(), levers.size(), animateds.size(), lamps.size(), statics.size(), invisibles.size()])
 	print("[PostImport] %d AudioStreamPlayer3D criado(s), %d com som carregado, %d vazio(s)." % [_sounds_created, _sounds_loaded, _sounds_created - _sounds_loaded])
 	return scene
 
@@ -220,7 +242,15 @@ func _strip_static_suffix(n: String) -> String:
 	return s.strip_edges()
 
 
-func _collect(node: Node, pickables: Array[MeshInstance3D], statics: Array[MeshInstance3D], doors: Array[MeshInstance3D], lamps: Array[MeshInstance3D], switches: Array[MeshInstance3D], invisibles: Array[MeshInstance3D], buttons: Array[MeshInstance3D]) -> void:
+func _collect(node: Node, pickables: Array[MeshInstance3D], statics: Array[MeshInstance3D], doors: Array[MeshInstance3D], lamps: Array[MeshInstance3D], switches: Array[MeshInstance3D], invisibles: Array[MeshInstance3D], buttons: Array[MeshInstance3D], levers: Array[MeshInstance3D], animateds: Array[Node3D]) -> void:
+	# A_ (mesh ou Empty): vira objeto animado; os filhos continuam sendo processados normalmente.
+	if node is Node3D and String(node.name).begins_with(ANIMATED_PREFIX):
+		if node is MeshInstance3D:
+			_apply_shader_tag(node)
+		animateds.append(node)
+		for child in node.get_children():
+			_collect(child, pickables, statics, doors, lamps, switches, invisibles, buttons, levers, animateds)
+		return
 	if node is MeshInstance3D:
 		# Tag de shader primeiro: aplica o material e tira a tag do nome antes das outras regras.
 		_apply_shader_tag(node)
@@ -241,6 +271,9 @@ func _collect(node: Node, pickables: Array[MeshInstance3D], statics: Array[MeshI
 		if node_name.begins_with(BUTTON_PREFIX):
 			buttons.append(node)
 			return
+		if node_name.begins_with(LEVER_PREFIX):
+			levers.append(node)
+			return
 		if node_name.begins_with(LIGHT_PREFIX):
 			switches.append(node)
 			return
@@ -256,7 +289,7 @@ func _collect(node: Node, pickables: Array[MeshInstance3D], statics: Array[MeshI
 			return
 
 	for child in node.get_children():
-		_collect(child, pickables, statics, doors, lamps, switches, invisibles, buttons)
+		_collect(child, pickables, statics, doors, lamps, switches, invisibles, buttons, levers, animateds)
 
 
 # =====================================================================
@@ -462,35 +495,7 @@ func _remove_animation(player: AnimationPlayer, key: StringName) -> void:
 		player.get_animation_library(lib_name).remove_animation(anim_key)
 
 
-func _build_button_animation(src: Animation, mesh_name: String, body_xf: Transform3D) -> Animation:
-	var anim := src.duplicate() as Animation
-	var inv := body_xf.affine_inverse()
-	var q_inv := body_xf.basis.get_rotation_quaternion().inverse()
-
-	for i in range(anim.get_track_count() - 1, -1, -1):
-		var tp := anim.track_get_path(i)
-		var names := String(tp.get_concatenated_names())
-		if names.get_slice("/", names.count("/")) != mesh_name:
-			anim.remove_track(i)
-			continue
-
-		var sub := String(tp.get_concatenated_subnames())
-		anim.track_set_path(i, NodePath("Mesh" if sub == "" else "Mesh:" + sub))
-
-		if sub == "":
-			match anim.track_get_type(i):
-				Animation.TYPE_POSITION_3D:
-					for k in anim.track_get_key_count(i):
-						anim.track_set_key_value(i, k, inv * (anim.track_get_key_value(i, k) as Vector3))
-				Animation.TYPE_ROTATION_3D:
-					for k in anim.track_get_key_count(i):
-						anim.track_set_key_value(i, k, q_inv * (anim.track_get_key_value(i, k) as Quaternion))
-
-	anim.loop_mode = Animation.LOOP_NONE
-	return anim
-
-
-func _replace_with_button(scene: Node, mesh_node: MeshInstance3D, anim_player: AnimationPlayer) -> StaticBody3D:
+func _replace_with_button(scene: Node, mesh_node: MeshInstance3D, anim_player: AnimationPlayer, anim_suffix: String = BUTTON_ANIM_SUFFIX) -> StaticBody3D:
 	if mesh_node.mesh == null:
 		push_warning("[PostImport] %s sem mesh, ignorado." % mesh_node.name)
 		return null
@@ -505,12 +510,13 @@ func _replace_with_button(scene: Node, mesh_node: MeshInstance3D, anim_player: A
 	var btn_name := _strip_static_suffix(raw_name)
 	if btn_name == "":
 		btn_name = "Button"
-	var anim_name := btn_name + BUTTON_ANIM_SUFFIX
+	var anim_name := btn_name + anim_suffix
 
 	parent.remove_child(mesh_node)
 
 	var body_xf := Transform3D(xf.basis.orthonormalized(), xf.origin)
-	var body := StaticBody3D.new()
+	var body := AnimatableBody3D.new()
+	body.sync_to_physics = false   # com true a AnimationPlayer não move o corpo quando gira e move junto
 	body.set_script(load(BUTTON_SCRIPT))
 	body.name = btn_name
 	body.transform = body_xf
@@ -540,6 +546,7 @@ func _replace_with_button(scene: Node, mesh_node: MeshInstance3D, anim_player: A
 
 	var player := AnimationPlayer.new()
 	player.name = "AnimationPlayer"
+	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
 	body.add_child(player)
 	player.owner = scene
 
@@ -548,7 +555,8 @@ func _replace_with_button(scene: Node, mesh_node: MeshInstance3D, anim_player: A
 		push_warning("[PostImport] %s: animação '%s' não encontrada no AnimationPlayer do .blend (a action foi exportada?)." % [btn_name, anim_name])
 	else:
 		var src := anim_player.get_animation(src_key)
-		var anim := _build_button_animation(src, raw_name, body_xf)
+		# O corpo inteiro anima (a colisão termina no lugar certo); escala vai para a Mesh.
+		var anim := _build_animated_animation(src, raw_name)
 		if anim.get_track_count() == 0:
 			push_warning("[PostImport] %s: '%s' não tem tracks para o objeto '%s'." % [btn_name, anim_name, raw_name])
 		else:
@@ -560,33 +568,27 @@ func _replace_with_button(scene: Node, mesh_node: MeshInstance3D, anim_player: A
 
 	body.set("animation_player", player)
 	body.set("animation_name", StringName(anim_name))
+	body.set("one_shot", _to_bool(_get_prop(mesh_node, "one_shot", false)))
+	body.set("toggle", _to_bool(_get_prop(mesh_node, "toggle", false)))
+	var targets := str(_get_prop(mesh_node, "target", "")).strip_edges()
+	if targets != "":
+		body.set_meta(&"_pi_targets", targets)   # resolvido em _link_prop_targets e apagado
 	return body
-
-
-func _link_button_target(scene: Node, body: StaticBody3D) -> void:
-	var btn_name := String(body.name)
-	var target_idx := btn_name.find(BUTTON_TARGET_TAG)
-	if target_idx == -1:
-		return
-
-	var target_name := btn_name.substr(target_idx + 1)
-	var target_node := scene.find_child(target_name, true, false)
-
-	if target_node == null:
-		push_warning("[PostImport] %s: alvo '%s' não encontrado na cena." % [btn_name, target_name])
-		return
-
-	var interactable := target_node.get_node_or_null("InteractableComponent")
-	body.set("target_interactable", interactable if interactable != null else target_node)
 
 
 # =====================================================================
 # PORTA
 # =====================================================================
 func _replace_with_door(scene: Node, mesh_node: MeshInstance3D) -> void:
+	var body := _build_door(scene, mesh_node)
+	if body:
+		_apply_door_props(body, mesh_node)
+
+
+func _build_door(scene: Node, mesh_node: MeshInstance3D) -> AnimatableBody3D:
 	if mesh_node.mesh == null:
 		push_warning("[PostImport] %s sem mesh, ignorado." % mesh_node.name)
-		return
+		return null
 
 	var parent := mesh_node.get_parent()
 	var index := mesh_node.get_index()
@@ -626,6 +628,32 @@ func _replace_with_door(scene: Node, mesh_node: MeshInstance3D) -> void:
 	col.owner = scene
 
 	_add_sounds(scene, body, DOOR_SOUNDS)
+	return body
+
+
+func _apply_door_props(body: AnimatableBody3D, mesh_node: MeshInstance3D) -> void:
+	var item_name := str(_get_prop(mesh_node, "need_item", "")).strip_edges()
+	if item_name != "":
+		var path := _find_item_path(item_name)
+		var data: Resource = load(path) if path != "" else null
+		if data is ItemData:
+			body.set("need_item", data)
+			body.set("requires_key", true)
+		else:
+			push_warning("[PostImport] %s: need_item '%s' não encontrado em %s." % [body.name, item_name, ITEMS_DATA_DIR])
+	body.set("consume_key", _to_bool(_get_prop(mesh_node, "consume_key", false)))
+	body.set("remote_only", _to_bool(_get_prop(mesh_node, "locked", false)))
+	match str(_get_prop(mesh_node, "open_side", "")).strip_edges().to_lower():
+		"front", "frente":
+			body.set("open_side", 1)
+		"back", "tras", "trás":
+			body.set("open_side", 2)
+	var ang = _get_prop(mesh_node, "angle", null)
+	if ang != null:
+		body.set("angle", float(ang))
+	var dur = _get_prop(mesh_node, "duration", null)
+	if dur != null:
+		body.set("duration", float(dur))
 
 
 # =====================================================================
@@ -1152,6 +1180,224 @@ func _set_owner_recursive(node: Node, owner_node: Node) -> void:
 	node.owner = owner_node
 	for c in node.get_children():
 		_set_owner_recursive(c, owner_node)
+
+
+# =====================================================================
+# CUSTOM PROPERTIES DO BLENDER (extras do glTF)
+# =====================================================================
+## Lê uma Custom Property do objeto (nome sem diferenciar maiúsculas). Sem ela, devolve `default`.
+func _get_prop(n: Node, key: String, default: Variant) -> Variant:
+	var sources: Array = []
+	if n.has_meta("extras") and n.get_meta("extras") is Dictionary:
+		sources.append(n.get_meta("extras"))
+	for ex: Dictionary in sources:
+		for k in ex.keys():
+			if str(k).to_lower() == key.to_lower():
+				return ex[k]
+	if n.has_meta(key):
+		return n.get_meta(key)
+	return default
+
+
+## "RustyKey" acha RustyKey.tres ou ItemData_RustyKey.tres (subpastas incluídas, sem diferenciar maiúsculas).
+func _find_item_path(item_name: String) -> String:
+	var key := _item_base_name(item_name).to_lower().replace(" ", "")
+	var index := _get_item_index()
+	for k in [key, "itemdata_" + key, "itemdata" + key]:
+		if index.has(k):
+			return index[k]
+	for k: String in index.keys():
+		if k.trim_prefix("itemdata").trim_prefix("_").trim_prefix("-") == key:
+			return index[k]
+	return ""
+
+
+func _to_bool(v: Variant) -> bool:
+	if v is String:
+		return v.strip_edges().to_lower() in ["1", "true", "sim", "yes", "on"]
+	return bool(v)
+
+
+## Alavanca/botão com a property "target": liga aos objetos com esses nomes.
+func _link_prop_targets(scene: Node, body: Node) -> void:
+	if not body.has_meta(&"_pi_targets"):
+		return
+	var names := str(body.get_meta(&"_pi_targets")).split(",", false)
+	body.remove_meta(&"_pi_targets")
+	var found: Array[Node] = []
+	for raw in names:
+		var target_name := raw.strip_edges()
+		var target := scene.find_child(target_name, true, false)
+		if target == null:
+			# a porta/objeto pode ter perdido o sufixo (-col, -invis...) no nome
+			target = scene.find_child(_strip_static_suffix(target_name), true, false)
+		if target == null:
+			push_warning("[PostImport] %s: target '%s' não encontrado na cena." % [body.name, target_name])
+			continue
+		var interactable := target.get_node_or_null("InteractableComponent")
+		found.append(target if target.has_method(&"trigger") or interactable == null else interactable)
+	body.set("targets", found)
+
+
+# =====================================================================
+# OBJETO ANIMADO (A_): o corpo segue a action do Blender quando acionado
+# =====================================================================
+func _replace_with_animated(scene: Node, mesh_node: Node3D, anim_player: AnimationPlayer) -> void:
+	var raw_name := String(mesh_node.name)
+	var parent := mesh_node.get_parent()
+	if parent == null:
+		return
+	var index := mesh_node.get_index()
+	var xf := mesh_node.transform
+	var obj_scale := xf.basis.get_scale().abs()
+	var anim_name := _strip_static_suffix(raw_name)
+
+	parent.remove_child(mesh_node)
+	var body := AnimatableBody3D.new()
+	body.set_script(load(ANIMATED_SCRIPT))
+	body.name = anim_name
+	body.transform = Transform3D(xf.basis.orthonormalized(), xf.origin)
+	parent.add_child(body)
+	parent.move_child(body, index)
+	body.owner = scene
+
+	_set_owner_recursive(mesh_node, null)
+	body.add_child(mesh_node)
+	mesh_node.name = "Mesh"
+	mesh_node.transform = Transform3D(Basis.from_scale(obj_scale), Vector3.ZERO)
+	_set_owner_recursive(mesh_node, scene)
+
+	if _to_bool(_get_prop(mesh_node, "collision", true)):
+		if mesh_node is MeshInstance3D and mesh_node.mesh != null:
+			var col := CollisionShape3D.new()
+			col.name = "CollisionShape3D"
+			col.shape = _make_static_shape(mesh_node.mesh, obj_scale)
+			body.add_child(col)
+			col.owner = scene
+		else:
+			# Empty com peças dentro: uma colisão por mesh filha (que não virou corpo próprio)
+			_add_child_mesh_collisions(scene, body, mesh_node)
+
+	var player := AnimationPlayer.new()
+	player.name = "AnimationPlayer"
+	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+	body.add_child(player)
+	player.owner = scene
+
+	var wanted := str(_get_prop(mesh_node, "animation", "")).strip_edges()
+	var src_key: StringName = &""
+	if anim_player:
+		if wanted != "":
+			src_key = _find_animation_key(anim_player, wanted)
+		else:
+			for key in anim_player.get_animation_list():
+				if _animation_targets(anim_player.get_animation(key), raw_name):
+					src_key = key
+					break
+	if src_key == &"":
+		push_warning("[PostImport] %s: nenhuma action %s mexe neste objeto (ela foi exportada?)." % [anim_name, ("'%s'" % wanted) if wanted != "" else ""])
+	else:
+		var src := anim_player.get_animation(src_key)
+		var anim := _build_animated_animation(src, raw_name)
+		var lib := AnimationLibrary.new()
+		lib.add_animation(src_key, anim)
+		player.add_animation_library(&"", lib)
+		body.set("animation_player", player)
+		body.set("animation_name", src_key)
+		if anim.get_track_count() == src.get_track_count():
+			_remove_animation(anim_player, src_key)
+
+	body.set("one_shot", _to_bool(_get_prop(mesh_node, "one_shot", true)))
+	body.set("toggle", _to_bool(_get_prop(mesh_node, "toggle", false)))
+
+	if _to_bool(_get_prop(mesh_node, "interactable", false)):
+		var interactable := Node.new()
+		interactable.set_script(load(INTERACTABLE_SCRIPT))
+		interactable.name = "InteractableComponent"
+		body.add_child(interactable)
+		interactable.owner = scene
+
+
+func _add_child_mesh_collisions(scene: Node, body: Node3D, node: Node) -> void:
+	for c in node.get_children():
+		if c is CollisionObject3D:
+			continue
+		if c is MeshInstance3D and c.mesh != null and c.visible:
+			var rel := _xf_relative(body, c)
+			var col := CollisionShape3D.new()
+			col.name = "Col_" + String(c.name)
+			col.shape = _make_static_shape(c.mesh, rel.basis.get_scale().abs())
+			col.transform = Transform3D(rel.basis.orthonormalized(), rel.origin)
+			body.add_child(col)
+			col.owner = scene
+		_add_child_mesh_collisions(scene, body, c)
+
+
+## Transform de `node` no espaço de `ancestor` (a cena do import ainda não está na árvore).
+func _xf_relative(ancestor: Node, node: Node) -> Transform3D:
+	var xf := Transform3D.IDENTITY
+	var n := node
+	while n != null and n != ancestor:
+		if n is Node3D:
+			xf = (n as Node3D).transform * xf
+		n = n.get_parent()
+	return xf
+
+
+## A animação MEXE neste objeto? O exportador do Blender grava cada action com tracks de todos os
+## objetos animados da cena (os outros ficam parados), então track parado não conta.
+func _animation_targets(anim: Animation, obj_name: String) -> bool:
+	for i in anim.get_track_count():
+		var names := String(anim.track_get_path(i).get_concatenated_names())
+		if names.get_slice("/", names.count("/")) == obj_name and _track_changes(anim, i):
+			return true
+	return false
+
+
+func _track_changes(anim: Animation, track: int) -> bool:
+	var count := anim.track_get_key_count(track)
+	if count < 2:
+		return false
+	var first = anim.track_get_key_value(track, 0)
+	for k in range(1, count):
+		var v = anim.track_get_key_value(track, k)
+		if typeof(v) in [TYPE_VECTOR3, TYPE_QUATERNION, TYPE_FLOAT]:
+			if not _approx(first, v):
+				return true
+		elif v != first:
+			return true
+	return false
+
+
+func _approx(a: Variant, b: Variant) -> bool:
+	match typeof(a):
+		TYPE_VECTOR3:
+			return (a as Vector3).is_equal_approx(b)
+		TYPE_QUATERNION:
+			return (a as Quaternion).is_equal_approx(b) or (a as Quaternion).is_equal_approx(-(b as Quaternion))
+		TYPE_FLOAT:
+			return is_equal_approx(a, b)
+	return a == b
+
+
+## Só os tracks do objeto. Posição/rotação vão para o corpo (a colisão acompanha); escala e o resto
+## para a Mesh. As chaves já estão no espaço do pai, que é o mesmo do corpo.
+func _build_animated_animation(src: Animation, obj_name: String) -> Animation:
+	var anim := src.duplicate() as Animation
+	for i in range(anim.get_track_count() - 1, -1, -1):
+		var tp := anim.track_get_path(i)
+		var names := String(tp.get_concatenated_names())
+		if names.get_slice("/", names.count("/")) != obj_name:
+			anim.remove_track(i)
+			continue
+		var sub := String(tp.get_concatenated_subnames())
+		match anim.track_get_type(i):
+			Animation.TYPE_POSITION_3D, Animation.TYPE_ROTATION_3D:
+				anim.track_set_path(i, NodePath("."))
+			_:
+				anim.track_set_path(i, NodePath("Mesh" if sub == "" else "Mesh:" + sub))
+	anim.loop_mode = Animation.LOOP_NONE
+	return anim
 
 
 # =====================================================================

@@ -2,20 +2,24 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cx3sxctjkhv4e"
-path="res://.godot/imported/Mask (MARBLE_brick_tiles_tiny_1.png).png-677d1854b4ac640fa307fdfef40a375a.ctex"
+uid="uid://dkdp8wsj7vham"
+path.s3tc="res://.godot/imported/FirstCavern_T_Grade_Metal.png-cc724d915da59ec21c80e94ac4bdc0fd.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "6b8b517b6f4e1f573516b8f6f87cc426"
 }
 
 [deps]
 
-source_file="res://Levels/FirstCavern/textures/Mask (MARBLE_brick_tiles_tiny_1.png).png"
-dest_files=["res://.godot/imported/Mask (MARBLE_brick_tiles_tiny_1.png).png-677d1854b4ac640fa307fdfef40a375a.ctex"]
+source_file="res://Levels/FirstCavern/FirstCavern_T_Grade_Metal.png"
+dest_files=["res://.godot/imported/FirstCavern_T_Grade_Metal.png-cc724d915da59ec21c80e94ac4bdc0fd.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -23,7 +27,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -37,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

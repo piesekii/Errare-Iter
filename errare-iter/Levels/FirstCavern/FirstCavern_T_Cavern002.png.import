@@ -2,20 +2,24 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bb3xho2f4renf"
-path="res://.godot/imported/MaskFeetDeadBody.002.png-75f9936c2406c2f7c0d1aca13267e2d2.ctex"
+uid="uid://dxya50jarqqvv"
+path.s3tc="res://.godot/imported/FirstCavern_T_Cavern002.png-84e2528e9f8f4f800dc9ccc2016d452f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "fbc91ae59d919e0b443e2a4b6ffe50f7"
 }
 
 [deps]
 
-source_file="res://Levels/FirstCavern/textures/MaskFeetDeadBody.002.png"
-dest_files=["res://.godot/imported/MaskFeetDeadBody.002.png-75f9936c2406c2f7c0d1aca13267e2d2.ctex"]
+source_file="res://Levels/FirstCavern/FirstCavern_T_Cavern002.png"
+dest_files=["res://.godot/imported/FirstCavern_T_Cavern002.png-84e2528e9f8f4f800dc9ccc2016d452f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -23,7 +27,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -37,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

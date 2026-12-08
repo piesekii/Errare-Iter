@@ -12,22 +12,22 @@
 [ext_resource type="PackedScene" uid="uid://ey16ir00jno7" path="res://Player/Hand/LeftHand/Equipament/Shield/pickable_rusted_shield.tscn" id="13_jee2e"]
 [ext_resource type="PackedScene" uid="uid://idhkn7qrtdjx" path="res://Enemies/Dummy/Dummy.tscn" id="14_x3tve"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_m2314"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2fcjs"]
 resource_local_to_scene = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_m2314"]
+resource_local_to_scene = true
+noise = SubResource("FastNoiseLite_2fcjs")
+seamless = true
+as_normal_map = true
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jee2e"]
 resource_local_to_scene = true
-noise = SubResource("FastNoiseLite_m2314")
+noise = SubResource("FastNoiseLite_2fcjs")
 seamless = true
 as_normal_map = true
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_x3tve"]
-resource_local_to_scene = true
-noise = SubResource("FastNoiseLite_m2314")
-seamless = true
-as_normal_map = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8qmds"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x3tve"]
 resource_local_to_scene = true
 transparency = 1
 cull_mode = 2
@@ -35,9 +35,9 @@ depth_draw_mode = 1
 albedo_color = Color(0.19746518, 0.41998768, 0.73213655, 0.3882353)
 roughness = 0.0
 normal_enabled = true
-normal_texture = SubResource("NoiseTexture2D_jee2e")
+normal_texture = SubResource("NoiseTexture2D_m2314")
 refraction_enabled = true
-refraction_texture = SubResource("NoiseTexture2D_x3tve")
+refraction_texture = SubResource("NoiseTexture2D_jee2e")
 uv1_scale = Vector3(0.04, 0.04, 0.04)
 uv1_triplanar = true
 uv1_world_triplanar = true
@@ -56,14 +56,23 @@ volumetric_fog_emission = Color(0.21961889, 0.16478261, 0.2595194, 1)
 [node name="FirstCavern" type="Node3D" unique_id=1008649936]
 
 [node name="WaterVolume" parent="." unique_id=1906091355 instance=ExtResource("3_2fcjs")]
-transform = Transform3D(0.9999997, 0, 0, 0, 0.999993, 0, 0, 0, 0.9999994, -17.472229, -14.532216, -24.094515)
-size = Vector3(57.353973, 5.0004272, 49.498535)
-material = SubResource("StandardMaterial3D_8qmds")
+transform = Transform3D(0.9999997, 0, 0, 0, 0.999993, 0, 0, 0, 0.9999994, -17.472229, -18.24172, -24.094515)
+size = Vector3(57.353973, 12.419487, 49.498535)
+material = SubResource("StandardMaterial3D_x3tve")
 water_texture_move_speed = Vector3(0.004, 0.006, 0.006)
 water_color = Color(0.19746518, 0.41998768, 0.73213655, 0.3882353)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1988901441]
 environment = SubResource("Environment_o5bvo")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=68358266]
+transform = Transform3D(0.9313968, -0.35473394, 0.08163363, -0.071520925, 0.041550986, 0.99657327, -0.3569103, -0.9340435, 0.013329554, 0, 0, 0)
+light_color = Color(0.9688458, 0.7503098, 0.4117319, 1)
+light_energy = 2.623
+light_volumetric_fog_energy = 2.655
+light_angular_distance = 0.5
+shadow_enabled = true
+directional_shadow_blend_splits = true
 
 [node name="PickableRustedMace" parent="." unique_id=1597323609 instance=ExtResource("9_5haop")]
 transform = Transform3D(-0.4895982, 0.82975674, -0.26795086, -0.8689884, -0.48962504, 0.07160093, -0.07178407, 0.2679018, 0.9607683, 0.8831933, -7.007589, 0.07281697)
@@ -71,10 +80,10 @@ freeze = true
 
 [node name="FirstCavern" parent="." unique_id=1145575652 instance=ExtResource("1_fxqwl")]
 
-[node name="OmniLight3D4" parent="FirstCavern/sm-GlowingShelfMushroom35" parent_id_path=PackedInt32Array(1145575652, 966641573) index="4" unique_id=287765889]
+[node name="OmniLight3D4" parent="FirstCavern/sm-GlowingShelfMushroom35" parent_id_path=PackedInt32Array(1145575652, 2042036947) index="4" unique_id=287765889]
 transform = Transform3D(0.8092984, -7.450581e-09, -1.3411045e-07, 3.7252903e-09, 0.8092986, -2.7939677e-09, 1.3411045e-07, -9.313226e-10, 0.8092985, -1.545021, 0.70716, 0.89456415)
 
-[node name="SM_CavernMesh" parent="FirstCavern" index="95" unique_id=1510711590]
+[node name="SM_CavernMesh" parent="FirstCavern" index="99" unique_id=26173395]
 surface_material_override/0 = ExtResource("2_o5bvo")
 
 [node name="Player" parent="." unique_id=1380664325 instance=ExtResource("2_d5p5w")]
@@ -92,13 +101,6 @@ spot_attenuation = -0.57
 spot_angle = 48.53
 
 [node name="HandPlaceAssets" type="Node3D" parent="." unique_id=1296390303]
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=68358266]
-light_color = Color(0.6005666, 0.5868161, 0, 1)
-light_volumetric_fog_energy = 2.655
-light_bake_mode = 1
-shadow_enabled = true
-directional_shadow_blend_splits = true
 
 [node name="pickable_Shuriken" parent="." unique_id=816326652 instance=ExtResource("11_m2314")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.684821, -7.97905, -2.7794158)

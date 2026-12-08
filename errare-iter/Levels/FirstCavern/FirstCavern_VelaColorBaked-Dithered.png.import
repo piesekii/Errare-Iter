@@ -2,20 +2,24 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3p2clxsvuqjy"
-path="res://.godot/imported/MaskHairDeadBody.002.png-35808e592c46e345d7f91ec35d9942f8.ctex"
+uid="uid://bu8t5jby172fo"
+path.s3tc="res://.godot/imported/FirstCavern_VelaColorBaked-Dithered.png-89a024c1569863fb250d03107629af81.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "bf462ee5f9f8cdc36686d455e2770c5e"
 }
 
 [deps]
 
-source_file="res://Levels/FirstCavern/textures/MaskHairDeadBody.002.png"
-dest_files=["res://.godot/imported/MaskHairDeadBody.002.png-35808e592c46e345d7f91ec35d9942f8.ctex"]
+source_file="res://Levels/FirstCavern/FirstCavern_VelaColorBaked-Dithered.png"
+dest_files=["res://.godot/imported/FirstCavern_VelaColorBaked-Dithered.png-89a024c1569863fb250d03107629af81.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -23,7 +27,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -37,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

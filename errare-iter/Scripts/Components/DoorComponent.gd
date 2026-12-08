@@ -1,7 +1,8 @@
 class_name DoorComponent
 extends AnimatableBody3D
-## Porta com tween. Pode exigir um item (chave) do inventário para abrir.
+## Porta com tween. Pode exigir um item (chave), abrir só de um lado ou só por alavanca/botão.
 ## O pivô da mesh precisa estar na dobradiça (no Blender).
+## Alavancas e botões chamam trigger(): abre/fecha sem checar chave nem lado.
 
 signal opened
 signal closed
@@ -19,6 +20,21 @@ signal locked_attempt   # tentou abrir sem a chave (use para tocar som, mostrar 
 @export var need_item: ItemData
 ## Gasta a chave do inventário ao destrancar.
 @export var consume_key := false
+## Só abre por alavanca/botão (trigger). Interagir direto só faz ela tremer.
+@export var remote_only := false
+
+const SIDE_ANY := 0
+const SIDE_FRONT := 1
+const SIDE_BACK := 2
+## Lado de onde o player consegue abrir. FRONT = lado +Z da porta fechada (a "frente" no Blender, -Y).
+## Depois de aberta pelo lado certo uma vez, passa a abrir dos dois lados (atalho).
+@export_enum("Qualquer", "Frente", "Trás") var open_side: int = SIDE_ANY
+
+@export_group("Mensagens")
+## Vazio = sem mensagem. %s = nome do item.
+@export var text_need_item := "Precisa de %s"
+@export var text_wrong_side := "Não abre deste lado"
+@export var text_locked := "Trancada"
 
 @export_group("Feedback")
 @export var sound_open: AudioStreamPlayer3D
@@ -34,10 +50,12 @@ var tw: Tween
 var tw_rattle: Tween
 var basis_fechada: Basis
 var ang_atual := 0.0
+var _closed_xf: Transform3D
 
 
 func _ready():
 	basis_fechada = basis
+	_closed_xf = global_transform
 	sync_to_physics = true   # movimento por script sem atravessar/empurrar o player errado
 	if nav_link:
 		nav_link.enabled = aberta
@@ -47,16 +65,39 @@ func _ready():
 		push_warning("%s: nenhum InteractableComponent encontrado." % name)
 		return
 	componente = achados[0]
-	componente.interacted.connect(_on_interacted)
+	componente.interacted_by_character.connect(_on_interacted)
 
 
-func _on_interacted():
+func _on_interacted(character: Node3D = null):
+	if remote_only:
+		_tentar_trancada(text_locked)
+		return
+	if open_side != SIDE_ANY and character != null and _side_of(character) != open_side:
+		_tentar_trancada(text_wrong_side)
+		return
 	if requires_key:
 		if not _tem_chave():
-			_tentar_trancada()
+			_tentar_trancada(text_need_item % need_item.display_name if need_item and text_need_item.contains("%s") else text_need_item)
 			return
 		_destrancar()
+	if open_side != SIDE_ANY:
+		open_side = SIDE_ANY   # abriu pelo lado certo: agora vale dos dois lados
 	_alternar()
+
+
+## Aciona pela alavanca/botão: abre/fecha ignorando chave, lado e remote_only.
+func trigger() -> void:
+	_alternar()
+
+
+func _side_of(character: Node3D) -> int:
+	var local := _closed_xf.affine_inverse() * character.global_position
+	return SIDE_FRONT if local.z >= 0.0 else SIDE_BACK
+
+
+func _avisar(text: String) -> void:
+	if text != "" and GlobalInventory.inventory != null:
+		GlobalInventory.inventory.notify(text, "door_" + str(get_instance_id()), 0.0, &"warning")
 
 
 # ---------------------------------------------------------- CHAVE
@@ -77,7 +118,8 @@ func _destrancar():
 	unlocked.emit()
 
 
-func _tentar_trancada():
+func _tentar_trancada(text := ""):
+	_avisar(text)
 	locked_attempt.emit()
 	if sound_locked:
 		sound_locked.play()
