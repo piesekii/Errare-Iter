@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gv0f2gfuop1h"
-path="res://.godot/imported/SombraEDetalhes.png-096e1a16a007b633dafdb72574f74e28.ctex"
+uid="uid://b7o7oufvr5oek"
+path="res://.godot/imported/dialogue_nameplate.png-6cfb54f8b72d693a2717809787b3849c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Levels/FirstCavern/textures/SombraEDetalhes.png"
-dest_files=["res://.godot/imported/SombraEDetalhes.png-096e1a16a007b633dafdb72574f74e28.ctex"]
+source_file="res://Textures/Dialogue/dialogue_nameplate.png"
+dest_files=["res://.godot/imported/dialogue_nameplate.png-6cfb54f8b72d693a2717809787b3849c.ctex"]
 
 [params]
 

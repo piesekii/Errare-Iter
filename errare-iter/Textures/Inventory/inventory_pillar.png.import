@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vubvfys50th7"
-path="res://.godot/imported/inventory_equip_slot.png-4fccc4d93243afa9772f6562c1596f0d.ctex"
+uid="uid://7jrkfklwy6u6"
+path="res://.godot/imported/inventory_pillar.png-c3caceb87aab38d7ba2eed84f5a30a1b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/Inventory/inventory_equip_slot.png"
-dest_files=["res://.godot/imported/inventory_equip_slot.png-4fccc4d93243afa9772f6562c1596f0d.ctex"]
+source_file="res://Textures/Inventory/inventory_pillar.png"
+dest_files=["res://.godot/imported/inventory_pillar.png-c3caceb87aab38d7ba2eed84f5a30a1b.ctex"]
 
 [params]
 

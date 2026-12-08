@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_label"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_menu"]
 [ext_resource type="Script" uid="uid://bij3hp07wvfyg" path="res://Scripts/Dialogue/dialogue_portrait.gd" id="4_portrait"]
-[ext_resource type="Texture2D" uid="uid://brg0ibft7o5pb" path="res://Assets/UI/Dialogue/dialogue_frame.png" id="5_frame"]
-[ext_resource type="Texture2D" uid="uid://b7o7oufvr5oek" path="res://Assets/UI/Dialogue/dialogue_nameplate.png" id="6_name"]
+[ext_resource type="Texture2D" uid="uid://brg0ibft7o5pb" path="res://Textures/Dialogue/dialogue_frame.png" id="5_frame"]
+[ext_resource type="Texture2D" uid="uid://b7o7oufvr5oek" path="res://Textures/Dialogue/dialogue_nameplate.png" id="6_name"]
 [ext_resource type="FontFile" uid="uid://bcgxyr2cxrqvy" path="res://Assets/Fonts/Augusta.ttf" id="7_font"]
 
 [sub_resource type="Environment" id="PortraitEnv"]

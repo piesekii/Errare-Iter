@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtmkysqfvg1fy"
-path="res://.godot/imported/Corpo Layer.png-3dbddb2a4c52450e7b361ca92e056a7b.ctex"
+uid="uid://olc40b3nid4b"
+path="res://.godot/imported/inventory_slot_02.png-7d5c9bb6cab39448cdf0b484c7c50b42.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Levels/FirstCavern/textures/Corpo Layer.png"
-dest_files=["res://.godot/imported/Corpo Layer.png-3dbddb2a4c52450e7b361ca92e056a7b.ctex"]
+source_file="res://Textures/Inventory/inventory_slot_02.png"
+dest_files=["res://.godot/imported/inventory_slot_02.png-7d5c9bb6cab39448cdf0b484c7c50b42.ctex"]
 
 [params]
 

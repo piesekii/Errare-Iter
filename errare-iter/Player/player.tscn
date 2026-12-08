@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dg3o0av0pbn17" path="res://Player/Hand/RightHand/right_hand_scene.tscn" id="6_fhl08"]
 [ext_resource type="Script" uid="uid://ctrjcywixc7wy" path="res://Scripts/Inventory/Logic/player_inventory.gd" id="11_b1ygp"]
 [ext_resource type="Script" uid="uid://bl5g4ekunbf27" path="res://Scripts/Inventory/Stats/stats_component.gd" id="12_o28un"]
-[ext_resource type="Texture2D" uid="uid://dmueayt106dc8" path="res://Assets/UI/Inventory/MainUi ColorBackground.png" id="13_c6x0f"]
+[ext_resource type="Texture2D" uid="uid://dmueayt106dc8" path="res://Textures/Inventory/MainUi ColorBackground.png" id="13_c6x0f"]
 [ext_resource type="Script" uid="uid://qq6cu4a07ams" path="res://Scripts/Inventory/UI/inventory_ui.gd" id="13_n471f"]
 [ext_resource type="Script" uid="uid://b40yfb3b3nprm" path="res://Scripts/Inventory/UI/equipment_slot_view.gd" id="15_8mwp6"]
 [ext_resource type="Script" uid="uid://dim378u8tm3co" path="res://Scripts/Inventory/UI/belt_slot_view.gd" id="16_qemgg"]
@@ -25,11 +25,11 @@
 [ext_resource type="Script" uid="uid://bpsvocsn6d8vm" path="res://Scripts/Inventory/UI/action_log.gd" id="al_log"]
 [ext_resource type="Script" uid="uid://dda82qjibrxv8" path="res://Scripts/Components/HealthComponent.gd" id="hc_health"]
 [ext_resource type="Script" uid="uid://dp44iselawyo1" path="res://Scripts/Components/hit_receiver_component.gd" id="hr_receiver"]
-[ext_resource type="Texture2D" uid="uid://vubvfys50th7" path="res://Assets/UI/Inventory/inventory_equip_slot.png" id="inv_equip"]
-[ext_resource type="Texture2D" uid="uid://bxa2p17ubtiac" path="res://Assets/UI/Inventory/inventory_hand_slot.png" id="inv_hand"]
-[ext_resource type="Texture2D" uid="uid://7jrkfklwy6u6" path="res://Assets/UI/Inventory/inventory_pillar.png" id="inv_pillar"]
-[ext_resource type="Texture2D" uid="uid://b7l3ecalp6lws" path="res://Assets/UI/Inventory/inventory_pillar_right.png" id="inv_pillar_r"]
-[ext_resource type="Texture2D" uid="uid://bedeij2hwlnrq" path="res://Assets/UI/Inventory/inventory_slot_01.png" id="inv_slot1"]
+[ext_resource type="Texture2D" uid="uid://vubvfys50th7" path="res://Textures/Inventory/inventory_equip_slot.png" id="inv_equip"]
+[ext_resource type="Texture2D" uid="uid://bxa2p17ubtiac" path="res://Textures/Inventory/inventory_hand_slot.png" id="inv_hand"]
+[ext_resource type="Texture2D" uid="uid://7jrkfklwy6u6" path="res://Textures/Inventory/inventory_pillar.png" id="inv_pillar"]
+[ext_resource type="Texture2D" uid="uid://b7l3ecalp6lws" path="res://Textures/Inventory/inventory_pillar_right.png" id="inv_pillar_r"]
+[ext_resource type="Texture2D" uid="uid://bedeij2hwlnrq" path="res://Textures/Inventory/inventory_slot_01.png" id="inv_slot1"]
 [ext_resource type="PackedScene" uid="uid://b5v141g5xoc1g" path="res://Player/Hand/LeftHand/left_hand_scene.tscn" id="lh_scene"]
 [ext_resource type="Script" uid="uid://csgbknmqu3qbd" path="res://Scripts/Components/melee_feedback.gd" id="mf_script"]
 [ext_resource type="Script" uid="uid://bxd6fttpi1ckg" path="res://Scripts/Classes/OffHand/offhand_controller.gd" id="oh_ctrl"]
@@ -410,6 +410,7 @@ right_melee = NodePath("../MeleeController")
 
 [node name="PlayerInventory" type="Node" parent="." unique_id=1926218018 node_paths=PackedStringArray("melee", "health", "stamina", "stats", "offhand")]
 script = ExtResource("11_b1ygp")
+grid_size = Vector2i(6, 8)
 left_hand_enabled = true
 melee = NodePath("../MeleeController")
 health = NodePath("../HealthComponent")
@@ -581,15 +582,19 @@ expand_mode = 1
 flip_h = true
 
 [node name="Grid" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=954544788]
+custom_minimum_size = Vector2(411.66, 548.88)
 layout_mode = 1
 anchor_left = 0.067318
 anchor_top = 0.119545
 anchor_right = 0.317047
 anchor_bottom = 0.888046
+offset_left = -46.61104
+offset_top = -43.326553
+offset_right = 123.89682
+offset_bottom = 32.60437
 script = ExtResource("17_8viyr")
-cell_size = 45.0
-editor_preview_cells = Vector2i(6, 6)
-fit_to_size = true
+cell_size = 68.61
+editor_preview_cells = Vector2i(6, 8)
 cell_textures = Array[Texture2D]([ExtResource("inv_slot1")])
 shadow_offset = Vector2(5, 7)
 

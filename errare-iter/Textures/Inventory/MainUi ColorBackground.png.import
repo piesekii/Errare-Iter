@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfqnm2rrfwgw5"
-path="res://.godot/imported/Sombra.png-6e52c0c98a7718f197cad37662822711.ctex"
+uid="uid://dmueayt106dc8"
+path="res://.godot/imported/MainUi ColorBackground.png-c611a643f84024045ecb6ec6a3b37c2b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Levels/FirstCavern/textures/Sombra.png"
-dest_files=["res://.godot/imported/Sombra.png-6e52c0c98a7718f197cad37662822711.ctex"]
+source_file="res://Textures/Inventory/MainUi ColorBackground.png"
+dest_files=["res://.godot/imported/MainUi ColorBackground.png-c611a643f84024045ecb6ec6a3b37c2b.ctex"]
 
 [params]
 

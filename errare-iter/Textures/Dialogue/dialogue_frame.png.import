@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://lbo05ahggakl"
-path="res://.godot/imported/Unha.001.png-1cb232387e31d3b3ec44af2a5f27e2bd.ctex"
+uid="uid://brg0ibft7o5pb"
+path="res://.godot/imported/dialogue_frame.png-860138e6e98adba4eb18c9f015ccf85e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Levels/FirstCavern/textures/Unha.001.png"
-dest_files=["res://.godot/imported/Unha.001.png-1cb232387e31d3b3ec44af2a5f27e2bd.ctex"]
+source_file="res://Textures/Dialogue/dialogue_frame.png"
+dest_files=["res://.godot/imported/dialogue_frame.png-860138e6e98adba4eb18c9f015ccf85e.ctex"]
 
 [params]
 

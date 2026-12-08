@@ -14,6 +14,28 @@ var headbob_time := 0.0
 @export var crouch_height: float = 0.5
 @export var standing_height: float = 2.0
 
+@export_category("Água")
+## Velocidade de subir segurando pulo.
+@export var swim_up_speed: float = 10.0
+## Velocidade de afundar segurando agachar.
+@export var swim_down_speed: float = 8.0
+## Gravidade dentro d'água (fração da normal).
+@export_range(0.0, 1.0) var water_gravity_scale: float = 0.1
+## Quanto a água freia o movimento (maior = mais "grossa").
+@export var water_drag: float = 2.0
+
+@export_category("Escadas")
+## Altura máxima de degrau que o player sobe/desce sem pular.
+@export var max_step_height: float = 0.5
+## Velocidade mínima com que a câmera volta ao lugar depois de um degrau.
+@export var stair_camera_speed: float = 3.0
+
+@export_category("Noclip (só em debug)")
+## Multiplicador de velocidade voando (correr = x3).
+@export var noclip_speed_mult: float = 3.0
+var noclip := false
+var in_water := false
+
 @export_category("Stamina")
 ## Estamina gasta por segundo correndo. O resto (barras, recarga) fica no StaminaComponent.
 @export var sprint_stamina_cost: float = 20.0
@@ -77,6 +99,7 @@ func _on_died(_hit: HitData) -> void:
 	die()
 
 func _ready() -> void:
+	_setup_stair_rays()
 	GlobalPlayerVariables.player = self
 	add_to_group(&"grass_trampler")   # amassa a grama (GrassField)
 	GlobalPlayerVariables.player_hand = %HandItem
@@ -110,28 +133,45 @@ func _unhandled_input(event: InputEvent) -> void:
 			_log_carry(carried, &"thrown")
 
 func _physics_process(delta: float) -> void:
-	if not is_on_floor():
-		velocity.y -= gravity * delta
-	else:
-		_headbob_effect(delta)
-		_handle_crouch(delta)
+	if is_on_floor():
+		_last_frame_was_on_floor = Engine.get_physics_frames()
 	if GlobalDialogue.is_in_dialogue:
+		if not is_on_floor() and not noclip:
+			velocity.y -= gravity * delta
+		_slide_camera_smooth_back_to_origin(delta)
 		return
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = jump_velocity
 
 	var input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	## Direção para onde a câmera olha (nadar e noclip seguem o olhar).
+	var cam_direction: Vector3 = camera.global_transform.basis * Vector3(input_dir.x, 0, input_dir.y)
+
+	in_water = _is_in_water()
+	_handle_crouch(delta)
+
+	if _handle_noclip(delta, cam_direction):
+		_slide_camera_smooth_back_to_origin(delta)
+		return
 
 	_update_stamina(delta, direction != Vector3.ZERO)
 	var speed = get_move_speed()
 
-	if direction:
-		velocity.x = direction.x * speed
-		velocity.z = direction.z * speed
+	if in_water:
+		_handle_water_physics(delta, cam_direction, speed)
 	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
-		velocity.z = move_toward(velocity.z, 0, speed)
+		var grounded := is_on_floor() or _snapped_to_stairs_last_frame
+		if not grounded:
+			velocity.y -= gravity * delta
+		else:
+			_headbob_effect(delta)
+		if Input.is_action_just_pressed("jump") and grounded:
+			velocity.y = jump_velocity
+		if direction:
+			velocity.x = direction.x * speed
+			velocity.z = direction.z * speed
+		else:
+			velocity.x = move_toward(velocity.x, 0, speed)
+			velocity.z = move_toward(velocity.z, 0, speed)
 	
 	if get_interactable_component_at_shapecast():
 		get_interactable_component_at_shapecast().hover_cursor(self)
@@ -142,9 +182,13 @@ func _physics_process(delta: float) -> void:
 	var walk_velocity := velocity
 	velocity.x += _knockback.x
 	velocity.z += _knockback.z
-	move_and_slide()
+	if not _snap_up_stairs_check(delta):
+		# Subir o degrau já move o corpo; só desliza quando não subiu.
+		move_and_slide()
+		_snap_down_to_stairs_check()
 	velocity.x = walk_velocity.x
 	velocity.z = walk_velocity.z
+	_slide_camera_smooth_back_to_origin(delta)
 
 func _apply_settings() -> void:
 	mouse_sensitivity = GlobalGameSettings.mouse_sensitivity
@@ -236,28 +280,173 @@ func clear_speed_modifier(source: Object) -> void:
 
 
 @onready var _original_capsule_height = $CollisionShape3D.shape.height
+## Altura da cabeça pelo agachar (0 = em pé). Somada ao deslize dos degraus em _apply_head_height.
+var _head_crouch_y := 0.0
 func _handle_crouch(delta) -> void:
 	var was_crouched_last_frame = is_crouching
-	if Input.is_action_pressed("crouch"):
+	# Na água e no noclip o agachar vira "descer"; o player fica em pé.
+	var wants_crouch: bool = Input.is_action_pressed("crouch") and not in_water and not noclip
+	if wants_crouch:
 		is_crouching = true
 	elif is_crouching and not self.test_move(self.global_transform, Vector3(0,CROUCH_TRANSLATE,0)):
 		is_crouching = false
 	
-	# Allow for crouch to heighten/extend a jump
+	# Agachar no ar encolhe as pernas para cima (crouch jump estilo Source): alcança bordas mais altas.
 	var translate_y_if_possible := 0.0
-	if was_crouched_last_frame != is_crouching and not is_on_floor():
+	if was_crouched_last_frame != is_crouching and not is_on_floor() and not _snapped_to_stairs_last_frame:
 		translate_y_if_possible = CROUCH_JUMP_ADD if is_crouching else -CROUCH_JUMP_ADD
 	# Make sure not to get player stuck in floor/ceiling during crouch jumps
 	if translate_y_if_possible != 0.0:
 		var result = KinematicCollision3D.new()
 		self.test_move(self.global_transform, Vector3(0,translate_y_if_possible,0), result)
 		self.position.y += result.get_travel().y
-		%Head.position.y -= result.get_travel().y
-		%Head.position.y = clampf(%Head.position.y, -CROUCH_TRANSLATE, 0)
+		_head_crouch_y -= result.get_travel().y
+		_head_crouch_y = clampf(_head_crouch_y, -CROUCH_TRANSLATE, 0)
 	
-	%Head.position.y = move_toward(%Head.position.y, -CROUCH_TRANSLATE if is_crouching else 0.0, 7.0 * delta)
+	_head_crouch_y = move_toward(_head_crouch_y, -CROUCH_TRANSLATE if is_crouching else 0.0, 7.0 * delta)
+	_apply_head_height()
 	$CollisionShape3D.shape.height = _original_capsule_height - CROUCH_TRANSLATE if is_crouching else _original_capsule_height
 	$CollisionShape3D.position.y = $CollisionShape3D.shape.height / 2
+
+
+# ================================================================ água
+
+## Está dentro de alguma área do grupo "water_area" (WaterVolume)?
+func _is_in_water() -> bool:
+	for area in get_tree().get_nodes_in_group(&"water_area"):
+		if area is Area3D and area.overlaps_body(self):
+			return true
+	return false
+
+
+## Nadar: anda para onde a câmera olha, pulo sobe, agachar desce, a água freia tudo.
+func _handle_water_physics(delta: float, cam_direction: Vector3, speed: float) -> void:
+	if not is_on_floor():
+		velocity.y -= gravity * water_gravity_scale * delta
+	velocity += cam_direction * speed * delta * water_drag
+	if Input.is_action_pressed("jump"):
+		velocity.y += swim_up_speed * delta
+	if Input.is_action_pressed("crouch"):
+		velocity.y -= swim_down_speed * delta
+	velocity = velocity.lerp(Vector3.ZERO, water_drag * delta)
+
+
+# ================================================================ noclip
+
+func _handle_noclip(delta: float, cam_direction: Vector3) -> bool:
+	if OS.has_feature("debug") and InputMap.has_action(&"noclip") and Input.is_action_just_pressed(&"noclip"):
+		noclip = not noclip
+		velocity = Vector3.ZERO
+	$CollisionShape3D.disabled = noclip
+	if not noclip:
+		return false
+	var speed := walk_speed * noclip_speed_mult
+	if Input.is_action_pressed("sprint"):
+		speed *= 3.0
+	var dir := cam_direction
+	if Input.is_action_pressed("jump"):
+		dir += Vector3.UP
+	if Input.is_action_pressed("crouch"):
+		dir += Vector3.DOWN
+	velocity = dir.limit_length(1.0) * speed
+	global_position += velocity * delta
+	return true
+
+
+# ================================================================ escadas
+
+var _snapped_to_stairs_last_frame := false
+var _last_frame_was_on_floor := -INF
+var _stairs_below: RayCast3D
+var _stairs_ahead: RayCast3D
+var _stair_camera_offset := 0.0   # câmera ainda "atrasada" depois de um degrau (some aos poucos)
+
+
+## Cria os dois raycasts dos degraus (não precisa mexer na cena).
+func _setup_stair_rays() -> void:
+	_stairs_below = RayCast3D.new()
+	_stairs_below.name = "StairsBelowRayCast3D"
+	_stairs_below.target_position = Vector3(0, -(max_step_height + 0.25), 0)
+	_stairs_ahead = RayCast3D.new()
+	_stairs_ahead.name = "StairsAheadRayCast3D"
+	_stairs_ahead.target_position = Vector3(0, -(max_step_height + 0.05), 0)
+	for ray in [_stairs_below, _stairs_ahead]:
+		ray.collision_mask = collision_mask
+		ray.add_exception(self)
+		ray.enabled = false   # só atualiza quando chamado
+		add_child(ray, false, Node.INTERNAL_MODE_BACK)
+
+
+func is_surface_too_steep(normal: Vector3) -> bool:
+	return normal.angle_to(Vector3.UP) > floor_max_angle
+
+
+func _is_stair_collider(collider: Object) -> bool:
+	return collider is StaticBody3D or collider is CSGShape3D or collider is GridMap
+
+
+## Descendo degraus: cola no chão em vez de "voar" do degrau.
+func _snap_down_to_stairs_check() -> void:
+	var did_snap := false
+	_stairs_below.force_raycast_update()
+	var floor_below: bool = _stairs_below.is_colliding() and not is_surface_too_steep(_stairs_below.get_collision_normal())
+	var was_on_floor_last_frame: bool = Engine.get_physics_frames() == _last_frame_was_on_floor
+	if not is_on_floor() and velocity.y <= 0 and (was_on_floor_last_frame or _snapped_to_stairs_last_frame) and floor_below:
+		var body_test_result := KinematicCollision3D.new()
+		if test_move(global_transform, Vector3(0, -max_step_height, 0), body_test_result):
+			_offset_camera_for_step(body_test_result.get_travel().y)
+			position.y += body_test_result.get_travel().y
+			apply_floor_snap()
+			did_snap = true
+	_snapped_to_stairs_last_frame = did_snap
+
+
+## Subindo degraus: se há um degrau baixo à frente, teleporta para cima dele.
+func _snap_up_stairs_check(delta: float) -> bool:
+	if not is_on_floor() and not _snapped_to_stairs_last_frame:
+		return false
+	if velocity.y > 0 or (velocity * Vector3(1, 0, 1)).length() == 0:
+		return false
+	var expected_move_motion := velocity * Vector3(1, 0, 1) * delta
+	var step_pos_with_clearance := global_transform.translated(expected_move_motion + Vector3(0, max_step_height * 2, 0))
+	var down_check_result := KinematicCollision3D.new()
+	if test_move(step_pos_with_clearance, Vector3(0, -max_step_height * 2, 0), down_check_result) \
+			and _is_stair_collider(down_check_result.get_collider()):
+		var step_height := ((step_pos_with_clearance.origin + down_check_result.get_travel()) - global_position).y
+		if step_height > max_step_height or step_height <= 0.01 \
+				or (down_check_result.get_position() - global_position).y > max_step_height:
+			return false
+		_stairs_ahead.global_position = down_check_result.get_position() + Vector3(0, max_step_height, 0) \
+				+ expected_move_motion.normalized() * 0.1
+		_stairs_ahead.force_raycast_update()
+		if _stairs_ahead.is_colliding() and not is_surface_too_steep(_stairs_ahead.get_collision_normal()):
+			var new_pos := step_pos_with_clearance.origin + down_check_result.get_travel()
+			_offset_camera_for_step(new_pos.y - global_position.y)
+			global_position = new_pos
+			apply_floor_snap()
+			_snapped_to_stairs_last_frame = true
+			return true
+	return false
+
+
+## O corpo pulou `dy` num degrau: a câmera fica onde estava e desliza até o lugar.
+func _offset_camera_for_step(dy: float) -> void:
+	_stair_camera_offset = clampf(_stair_camera_offset - dy, -max_step_height * 2.0, max_step_height * 2.0)
+	_apply_head_height()
+
+
+func _slide_camera_smooth_back_to_origin(delta: float) -> void:
+	if _stair_camera_offset == 0.0:
+		return
+	var move_amount := maxf(velocity.length() * delta, stair_camera_speed * delta)
+	_stair_camera_offset = move_toward(_stair_camera_offset, 0.0, move_amount)
+	_apply_head_height()
+
+
+## Head.y = agachar + deslize do degrau. (O Neck fica livre para a animação de respiração.)
+func _apply_head_height() -> void:
+	head.position.y = _head_crouch_y + _stair_camera_offset
+
 
 func deactivate_shaders() -> void:
 	for i in %Shaders.get_children():

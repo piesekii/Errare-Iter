@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nwqwareixtl6"
-path="res://.godot/imported/Base.png-438880653708eea8affd595721d60812.ctex"
+uid="uid://b23xofyss2v3d"
+path="res://.godot/imported/inventory_background.png-b9d454be7af86cd337a7b2bcc98ada5e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Levels/FirstCavern/textures/Base.png"
-dest_files=["res://.godot/imported/Base.png-438880653708eea8affd595721d60812.ctex"]
+source_file="res://Textures/Inventory/inventory_background.png"
+dest_files=["res://.godot/imported/inventory_background.png-b9d454be7af86cd337a7b2bcc98ada5e.ctex"]
 
 [params]
 

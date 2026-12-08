@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Assets/Water/water_volume.gd" id="1_script"]
+[ext_resource type="Shader" path="res://Assets/Water/water_fog.gdshader" id="2_fog"]
+[ext_resource type="Shader" path="res://Assets/Water/water_overlay.gdshader" id="3_overlay"]
+[ext_resource type="Script" path="res://Assets/Water/water_fog_fade.gd" id="4_fade"]
+
+[sub_resource type="FastNoiseLite" id="Noise"]
+resource_local_to_scene = true
+
+[sub_resource type="NoiseTexture2D" id="NormalTex"]
+resource_local_to_scene = true
+seamless = true
+as_normal_map = true
+noise = SubResource("Noise")
+
+[sub_resource type="NoiseTexture2D" id="RefractTex"]
+resource_local_to_scene = true
+seamless = true
+as_normal_map = true
+noise = SubResource("Noise")
+
+[sub_resource type="StandardMaterial3D" id="WaterMat"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 1
+albedo_color = Color(0.31, 0.54, 0.87, 0.39)
+roughness = 0.0
+normal_enabled = true
+normal_texture = SubResource("NormalTex")
+refraction_enabled = true
+refraction_texture = SubResource("RefractTex")
+uv1_scale = Vector3(0.04, 0.04, 0.04)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxShape3D" id="AreaShape"]
+resource_local_to_scene = true
+size = Vector3(4, 2, 4)
+
+[sub_resource type="BoxShape3D" id="CamShape"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="ShaderMaterial" id="FogMat"]
+resource_local_to_scene = true
+shader = ExtResource("2_fog")
+shader_parameter/density = 1.0
+shader_parameter/albedo = Color(0, 0.043, 0.157, 1)
+shader_parameter/emission = Color(0, 0.043, 0.157, 1)
+shader_parameter/height_falloff = 0.0
+shader_parameter/edge_fade = 1.1
+shader_parameter/fade_plane = Vector4(0, 1, 0, -999)
+
+[sub_resource type="ShaderMaterial" id="OverlayMat"]
+resource_local_to_scene = true
+shader = ExtResource("3_overlay")
+
+[sub_resource type="PlaceholderTexture2D" id="Placeholder"]
+
+[node name="WaterVolume" type="CSGBox3D"]
+process_priority = 999
+size = Vector3(4, 2, 4)
+material = SubResource("WaterMat")
+script = ExtResource("1_script")
+
+[node name="SwimmableArea3D" type="Area3D" parent="." groups=["water_area"]]
+unique_name_in_owner = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SwimmableArea3D"]
+unique_name_in_owner = true
+shape = SubResource("AreaShape")
+
+[node name="CameraPosShapeCast3D" type="ShapeCast3D" parent="."]
+unique_name_in_owner = true
+enabled = false
+shape = SubResource("CamShape")
+target_position = Vector3(0, 0, 0)
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="FogVolume" type="FogVolume" parent="."]
+unique_name_in_owner = true
+size = Vector3(4, 2, 4)
+material = SubResource("FogMat")
+script = ExtResource("4_fade")
+
+[node name="WaterRippleOverlay" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = -10
+z_as_relative = false
+material = SubResource("OverlayMat")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("Placeholder")
+expand_mode = 1
