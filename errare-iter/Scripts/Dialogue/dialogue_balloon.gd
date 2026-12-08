@@ -14,7 +14,7 @@ extends CanvasLayer
 @export var anim_tag: String = "anim"
 
 @onready var balloon: Control = %Balloon
-@onready var name_panel: Control = %NamePanel
+@onready var name_panel: Control = %NamePanel   # placa do nome (some quando a fala não tem nome)
 @onready var character_label: Label = %CharacterLabel
 @onready var dialogue_label: DialogueLabel = %DialogueLabel
 @onready var responses_menu: DialogueResponsesMenu = %ResponsesMenu
@@ -81,6 +81,7 @@ func _apply_line() -> void:
 			else (component.get_speaker_name() if component != null else "")
 	character_label.text = tr(speaker, "dialogue")
 	name_panel.visible = not speaker.is_empty()
+	character_label.visible = name_panel.visible
 
 	if dialogue_line.has_tag(anim_tag):
 		play_animation(dialogue_line.get_tag_value(anim_tag))
