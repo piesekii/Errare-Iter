@@ -2,15 +2,16 @@
 if times_talked() > 1
 	Dead body: The body is still here. It hasn't moved... you think.
 else
-	Dead body: There is a dead body laying in front of you.
-- Investigate
-	Dead body: You kneel beside it. Something glints under its hand. [#anim=TTwitch]
-	if flag("body_searched")
-		Dead body: There is nothing else.
-	else
-		do set_flag("body_searched")
-		do give_item("Shuriken")
-		Dead body: You found a shuriken.
+	Dead body: There is a dead body laying in front of you. 
+	It seens like it been killed by getting skull bashed with this mace.
+#- Investigate
+#	Dead body: You kneel beside it. Something glints under its hand. [#anim=TTwitch]
+#	if flag("body_searched")
+#		Dead body: There is nothing else.
+#	else
+#		do set_flag("body_searched")
+#		do give_item("Shuriken")
+#		Dead body: You found a shuriken.
 - Leave it
 	Dead body: You leave it be.
 => END

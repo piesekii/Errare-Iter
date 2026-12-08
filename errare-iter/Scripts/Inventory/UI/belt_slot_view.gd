@@ -14,6 +14,19 @@ signal item_hovered(item: InventoryItem)
 ## Ligado: só mostra (HUD do jogo), ignora o mouse.
 @export var display_only := false
 
+@export_group("Texturas")
+## Moldura do slot. Vazio = desenha com as cores abaixo.
+@export var slot_texture: Texture2D:
+	set(value):
+		slot_texture = value
+		queue_redraw()
+## Sombra atrás do slot (0,0 = sem sombra).
+@export var shadow_offset := Vector2.ZERO:
+	set(value):
+		shadow_offset = value
+		queue_redraw()
+@export var shadow_color := Color(0, 0, 0, 0.55)
+
 @export_group("Cores")
 @export var bg_color := Color(0.11, 0.1, 0.09, 0.95)
 @export var line_color := Color(0.45, 0.39, 0.28)
@@ -40,9 +53,16 @@ func data() -> ItemData:
 
 func _draw() -> void:
 	var r := Rect2(Vector2.ZERO, size)
-	draw_rect(r, bg_color)
+	if shadow_offset != Vector2.ZERO:
+		draw_rect(Rect2(shadow_offset, size), shadow_color)
 	var selected := inventory != null and inventory.belt.selected == index
-	draw_rect(r, selected_color if selected else line_color, false, 2.0 if selected else 1.0)
+	if slot_texture != null:
+		draw_texture_rect(slot_texture, r, false)
+		if selected:
+			draw_rect(r, selected_color, false, 2.0)
+	else:
+		draw_rect(r, bg_color)
+		draw_rect(r, selected_color if selected else line_color, false, 2.0 if selected else 1.0)
 	var font := ThemeDB.fallback_font
 	var d := data()
 	if d != null:

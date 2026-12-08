@@ -14,6 +14,21 @@ signal item_context(item: InventoryItem, screen_position: Vector2)
 		tooltip_text = Equipment.SLOT_NAMES.get(slot, "")
 		queue_redraw()
 
+@export_group("Texturas")
+## Moldura do slot. Vazio = desenha com as cores abaixo.
+@export var slot_texture: Texture2D:
+	set(value):
+		slot_texture = value
+		queue_redraw()
+## Escurece a textura quando o slot está bloqueado.
+@export var blocked_tint := Color(0, 0, 0, 0.65)
+## Sombra atrás do slot (0,0 = sem sombra).
+@export var shadow_offset := Vector2.ZERO:
+	set(value):
+		shadow_offset = value
+		queue_redraw()
+@export var shadow_color := Color(0, 0, 0, 0.55)
+
 @export_group("Cores")
 @export var bg_color := Color(0.11, 0.1, 0.09, 0.95)
 @export var blocked_color := Color(0.05, 0.05, 0.05, 0.9)
@@ -43,8 +58,15 @@ func item() -> InventoryItem:
 func _draw() -> void:
 	var r := Rect2(Vector2.ZERO, size)
 	var blocked := inventory != null and inventory.equipment.is_blocked(slot)
-	draw_rect(r, blocked_color if blocked else bg_color)
-	draw_rect(r, line_color, false, 1.0)
+	if shadow_offset != Vector2.ZERO:
+		draw_rect(Rect2(shadow_offset, size), shadow_color)
+	if slot_texture != null:
+		draw_texture_rect(slot_texture, r, false)
+		if blocked:
+			draw_rect(r, blocked_tint)
+	else:
+		draw_rect(r, blocked_color if blocked else bg_color)
+		draw_rect(r, line_color, false, 1.0)
 	var it := item()
 	if it != null:
 		ItemIcon.draw_item(self, r, it.data, it.count, false, true)

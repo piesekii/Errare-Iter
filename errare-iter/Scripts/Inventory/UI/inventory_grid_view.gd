@@ -7,6 +7,8 @@ extends Control
 signal item_hovered(item: InventoryItem)
 signal item_clicked(item: InventoryItem)
 signal item_context(item: InventoryItem, screen_position: Vector2)
+## Emitido quando o tamanho da célula muda (modo "Ajustar ao tamanho").
+signal cell_size_changed(px: float)
 
 ## Tamanho de uma célula, em pixels.
 @export var cell_size: float = 56.0:
@@ -18,6 +20,32 @@ signal item_context(item: InventoryItem, screen_position: Vector2)
 	set(value):
 		editor_preview_cells = value
 		_update_min_size()
+
+## Ligado: calcula cell_size para o grid caber no tamanho deste node (centralizado na horizontal,
+## alinhado em cima). Use com o node ancorado na área do grid.
+@export var fit_to_size := false:
+	set(value):
+		fit_to_size = value
+		_update_min_size()
+
+@export_group("Texturas")
+## Texturas das células. Com mais de uma, cada célula sorteia uma (sempre a mesma por posição).
+## Vazio = desenha com as cores abaixo.
+@export var cell_textures: Array[Texture2D] = []:
+	set(value):
+		cell_textures = value
+		queue_redraw()
+## Muda o sorteio das variações.
+@export var cell_texture_seed: int = 0:
+	set(value):
+		cell_texture_seed = value
+		queue_redraw()
+## Sombra atrás do grid inteiro (0,0 = sem sombra).
+@export var shadow_offset := Vector2.ZERO:
+	set(value):
+		shadow_offset = value
+		queue_redraw()
+@export var shadow_color := Color(0, 0, 0, 0.55)
 
 @export_group("Cores")
 @export var cell_color := Color(0.09, 0.085, 0.08, 0.9)
@@ -33,6 +61,7 @@ var _drop_cell := Vector2i(-1, -1)
 var _drop_size := Vector2i.ZERO
 var _drop_ok := false
 var _pressed_item: InventoryItem
+var _origin := Vector2.ZERO   # canto do grid dentro do node (modo ajustar)
 
 
 func bind(p_inventory: PlayerInventory) -> void:
@@ -54,32 +83,66 @@ func _cells() -> Vector2i:
 
 
 func _update_min_size() -> void:
-	custom_minimum_size = Vector2(_cells()) * cell_size
+	if fit_to_size:
+		custom_minimum_size = Vector2.ZERO
+		_fit()
+	else:
+		_origin = Vector2.ZERO
+		custom_minimum_size = Vector2(_cells()) * cell_size
 	queue_redraw()
 
 
+func _fit() -> void:
+	var cells := _cells()
+	if cells.x <= 0 or cells.y <= 0 or size.x <= 0.0 or size.y <= 0.0:
+		return
+	var px := maxf(floorf(minf(size.x / cells.x, size.y / cells.y)), 8.0)
+	if not is_equal_approx(px, cell_size):
+		cell_size = px   # o setter chama _update_min_size de novo, já com o valor certo
+		cell_size_changed.emit(cell_size)
+	_origin = Vector2(floorf((size.x - cells.x * cell_size) * 0.5), 0.0)
+
+
 func cell_at(local_pos: Vector2) -> Vector2i:
-	return Vector2i(floori(local_pos.x / cell_size), floori(local_pos.y / cell_size))
+	var p := local_pos - _origin
+	return Vector2i(floori(p.x / cell_size), floori(p.y / cell_size))
+
+
+func _cell_rect(cell: Vector2i, cells: Vector2i = Vector2i.ONE) -> Rect2:
+	return Rect2(_origin + Vector2(cell) * cell_size, Vector2(cells) * cell_size)
+
+
+func _cell_texture(x: int, y: int) -> Texture2D:
+	if cell_textures.is_empty():
+		return null
+	return cell_textures[absi(hash(Vector3i(x, y, cell_texture_seed))) % cell_textures.size()]
 
 
 # ---------------------------------------------------------------- desenho
 
 func _draw() -> void:
 	var cells := _cells()
+	if shadow_offset != Vector2.ZERO:
+		var full := _cell_rect(Vector2i.ZERO, cells)
+		draw_rect(Rect2(full.position + shadow_offset, full.size), shadow_color)
 	for y in cells.y:
 		for x in cells.x:
-			var r := Rect2(Vector2(x, y) * cell_size, Vector2.ONE * cell_size)
-			draw_rect(r, cell_color)
-			draw_rect(r, line_color, false, 1.0)
+			var r := _cell_rect(Vector2i(x, y))
+			var tex := _cell_texture(x, y)
+			if tex != null:
+				draw_texture_rect(tex, r, false)
+			else:
+				draw_rect(r, cell_color)
+				draw_rect(r, line_color, false, 1.0)
 	if inventory == null:
 		return
 	for item in inventory.grid.items:
-		var r := Rect2(Vector2(item.cell) * cell_size, Vector2(item.size()) * cell_size)
+		var r := _cell_rect(item.cell, item.size())
 		ItemIcon.draw_item(self, r, item.data, item.count, item.rotated)
 		if item == _hover_item:
 			draw_rect(r, hover_color)
 	if _drop_cell.x >= 0:
-		draw_rect(Rect2(Vector2(_drop_cell) * cell_size, Vector2(_drop_size) * cell_size),
+		draw_rect(_cell_rect(_drop_cell, _drop_size),
 				drop_ok_color if _drop_ok else drop_bad_color)
 
 
@@ -105,6 +168,8 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED and fit_to_size:
+		_update_min_size()
 	if inventory == null:
 		return
 	if what == NOTIFICATION_MOUSE_EXIT:

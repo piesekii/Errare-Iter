@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dg3o0av0pbn17" path="res://Player/Hand/RightHand/right_hand_scene.tscn" id="6_fhl08"]
 [ext_resource type="Script" uid="uid://ctrjcywixc7wy" path="res://Scripts/Inventory/Logic/player_inventory.gd" id="11_b1ygp"]
 [ext_resource type="Script" uid="uid://bl5g4ekunbf27" path="res://Scripts/Inventory/Stats/stats_component.gd" id="12_o28un"]
+[ext_resource type="Texture2D" uid="uid://dmueayt106dc8" path="res://Assets/UI/Inventory/MainUi ColorBackground.png" id="13_c6x0f"]
 [ext_resource type="Script" uid="uid://qq6cu4a07ams" path="res://Scripts/Inventory/UI/inventory_ui.gd" id="13_n471f"]
 [ext_resource type="Script" uid="uid://b40yfb3b3nprm" path="res://Scripts/Inventory/UI/equipment_slot_view.gd" id="15_8mwp6"]
 [ext_resource type="Script" uid="uid://dim378u8tm3co" path="res://Scripts/Inventory/UI/belt_slot_view.gd" id="16_qemgg"]
@@ -24,11 +25,18 @@
 [ext_resource type="Script" uid="uid://bpsvocsn6d8vm" path="res://Scripts/Inventory/UI/action_log.gd" id="al_log"]
 [ext_resource type="Script" uid="uid://dda82qjibrxv8" path="res://Scripts/Components/HealthComponent.gd" id="hc_health"]
 [ext_resource type="Script" uid="uid://dp44iselawyo1" path="res://Scripts/Components/hit_receiver_component.gd" id="hr_receiver"]
+[ext_resource type="Texture2D" uid="uid://vubvfys50th7" path="res://Assets/UI/Inventory/inventory_equip_slot.png" id="inv_equip"]
+[ext_resource type="Texture2D" uid="uid://bxa2p17ubtiac" path="res://Assets/UI/Inventory/inventory_hand_slot.png" id="inv_hand"]
+[ext_resource type="Texture2D" uid="uid://7jrkfklwy6u6" path="res://Assets/UI/Inventory/inventory_pillar.png" id="inv_pillar"]
+[ext_resource type="Texture2D" uid="uid://b7l3ecalp6lws" path="res://Assets/UI/Inventory/inventory_pillar_right.png" id="inv_pillar_r"]
+[ext_resource type="Texture2D" uid="uid://bedeij2hwlnrq" path="res://Assets/UI/Inventory/inventory_slot_01.png" id="inv_slot1"]
 [ext_resource type="PackedScene" uid="uid://b5v141g5xoc1g" path="res://Player/Hand/LeftHand/left_hand_scene.tscn" id="lh_scene"]
 [ext_resource type="Script" uid="uid://csgbknmqu3qbd" path="res://Scripts/Components/melee_feedback.gd" id="mf_script"]
 [ext_resource type="Script" uid="uid://bxd6fttpi1ckg" path="res://Scripts/Classes/OffHand/offhand_controller.gd" id="oh_ctrl"]
 [ext_resource type="Script" uid="uid://56fp2nh2x432" path="res://Scripts/UI/stamina_bar.gd" id="sb_bar"]
 [ext_resource type="Script" uid="uid://cydp1wt358tia" path="res://Scripts/Components/StaminaComponent.gd" id="sc_stamina"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_info"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_linha"]
 content_margin_left = 28.0
@@ -449,190 +457,353 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0, 0, 0, 0.6)
 
-[node name="Centro" type="CenterContainer" parent="InventoryUI/Tela" unique_id=347177092]
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
+[node name="Moldura" type="AspectRatioContainer" parent="InventoryUI/Tela" unique_id=795425564]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.02
+anchor_top = 0.02
+anchor_right = 0.98
+anchor_bottom = 0.98
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+ratio = 1.7476
+
+[node name="Quadro" type="Control" parent="InventoryUI/Tela/Moldura" unique_id=2135525362]
+layout_mode = 2
 mouse_filter = 2
 
-[node name="Painel" type="PanelContainer" parent="InventoryUI/Tela/Centro" unique_id=554859350]
-layout_mode = 2
+[node name="Fundo" type="TextureRect" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=423946139]
+modulate = Color(0.6542321, 0.6542321, 0.654232, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.018975
+anchor_right = 1.0
+anchor_bottom = 0.940228
+offset_left = -38.426476
+offset_top = -43.76397
+offset_right = 40.426514
+offset_bottom = 56.142944
+mouse_filter = 2
+texture = ExtResource("13_c6x0f")
+expand_mode = 1
 
-[node name="Margem" type="MarginContainer" parent="InventoryUI/Tela/Centro/Painel" unique_id=1202113677]
-layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
+[node name="ColunaEsquerda" type="TextureRect" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=947876999]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32519
+anchor_right = 0.427796
+anchor_bottom = 1.0
+offset_left = -18.95581
+offset_top = 365.03998
+offset_right = -9.503601
+offset_bottom = 19.950623
+mouse_filter = 2
+texture = ExtResource("inv_pillar")
+expand_mode = 1
 
-[node name="Colunas" type="HBoxContainer" parent="InventoryUI/Tela/Centro/Painel/Margem" unique_id=2126619544]
-layout_mode = 2
-theme_override_constants/separation = 20
+[node name="ColunaEsquerda3" type="TextureRect" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=401878566]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32519
+anchor_right = 0.427796
+anchor_bottom = 1.0
+offset_left = -18.95581
+offset_top = 102.04
+offset_right = -9.503601
+offset_bottom = -243.04935
+mouse_filter = 2
+texture = ExtResource("inv_pillar")
+expand_mode = 1
 
-[node name="ColunaGrid" type="VBoxContainer" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas" unique_id=314032037]
-layout_mode = 2
+[node name="ColunaEsquerda4" type="TextureRect" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=279530780]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32519
+anchor_right = 0.427796
+anchor_bottom = 1.0
+offset_left = -18.95581
+offset_top = -172.95999
+offset_right = -9.503601
+offset_bottom = -518.0493
+mouse_filter = 2
+texture = ExtResource("inv_pillar")
+expand_mode = 1
 
-[node name="TituloInventário" type="Label" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaGrid" unique_id=1334456994]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
-theme_override_font_sizes/font_size = 16
-text = "Inventário"
+[node name="ColunaEsquerda2" type="TextureRect" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=143262615]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32519
+anchor_right = 0.427796
+anchor_bottom = 1.0
+offset_left = -423.9558
+offset_top = -110.96
+offset_right = -390.4594
+offset_bottom = 75.84277
+mouse_filter = 2
+texture = ExtResource("inv_pillar")
+expand_mode = 1
 
-[node name="Grid" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaGrid" unique_id=954544788]
-custom_minimum_size = Vector2(448, 336)
-layout_mode = 2
+[node name="ColunaDireita" type="TextureRect" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=1497871144]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.589034
+anchor_right = 0.69164
+anchor_bottom = 1.0
+offset_left = -20.79303
+offset_top = -113.96
+offset_right = 15.65918
+offset_bottom = 89.32666
+mouse_filter = 2
+texture = ExtResource("inv_pillar_r")
+expand_mode = 1
+flip_h = true
+
+[node name="ColunaDireita2" type="TextureRect" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=1282566359]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.589034
+anchor_right = 0.69164
+anchor_bottom = 1.0
+offset_left = 388.2069
+offset_top = -110.96
+offset_right = 424.65912
+offset_bottom = 92.32666
+mouse_filter = 2
+texture = ExtResource("inv_pillar_r")
+expand_mode = 1
+flip_h = true
+
+[node name="Grid" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=954544788]
+layout_mode = 1
+anchor_left = 0.067318
+anchor_top = 0.119545
+anchor_right = 0.317047
+anchor_bottom = 0.888046
 script = ExtResource("17_8viyr")
+cell_size = 45.0
+editor_preview_cells = Vector2i(6, 6)
+fit_to_size = true
+cell_textures = Array[Texture2D]([ExtResource("inv_slot1")])
+shadow_offset = Vector2(5, 7)
 
-[node name="ColunaEquipamento" type="VBoxContainer" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas" unique_id=1028163379]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="TituloEquipamento" type="Label" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento" unique_id=155626313]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
-theme_override_font_sizes/font_size = 16
-text = "Equipamento"
-
-[node name="Armadura" type="GridContainer" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento" unique_id=650872121]
-layout_mode = 2
-columns = 2
-
-[node name="Cabeça" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Armadura" unique_id=133261193]
-custom_minimum_size = Vector2(89.6, 89.6)
-layout_mode = 2
+[node name="Cabeça" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=133261193]
+layout_mode = 1
+anchor_left = 0.444625
+anchor_top = 0.062619
+anchor_right = 0.501629
+anchor_bottom = 0.164137
 tooltip_text = "Cabeça"
 script = ExtResource("15_8mwp6")
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
 
-[node name="Peitoral" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Armadura" unique_id=517380694]
-custom_minimum_size = Vector2(89.6, 89.6)
-layout_mode = 2
+[node name="Peitoral" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=517380694]
+layout_mode = 1
+anchor_left = 0.507058
+anchor_top = 0.062619
+anchor_right = 0.564061
+anchor_bottom = 0.164137
 tooltip_text = "Peitoral"
 script = ExtResource("15_8mwp6")
 slot = 3
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
 
-[node name="Pernas" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Armadura" unique_id=1701456787]
-custom_minimum_size = Vector2(89.6, 89.6)
-layout_mode = 2
+[node name="Pernas" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=1701456787]
+layout_mode = 1
+anchor_left = 0.444625
+anchor_top = 0.171727
+anchor_right = 0.501629
+anchor_bottom = 0.273245
 tooltip_text = "Pernas"
 script = ExtResource("15_8mwp6")
 slot = 4
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
 
-[node name="Botas" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Armadura" unique_id=2127879978]
-custom_minimum_size = Vector2(89.6, 89.6)
-layout_mode = 2
+[node name="Botas" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=2127879978]
+layout_mode = 1
+anchor_left = 0.507058
+anchor_top = 0.171727
+anchor_right = 0.564061
+anchor_bottom = 0.273245
 tooltip_text = "Botas"
 script = ExtResource("15_8mwp6")
 slot = 5
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
 
-[node name="TituloMãos" type="Label" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento" unique_id=1639123483]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
-theme_override_font_sizes/font_size = 16
-text = "Mãos"
-
-[node name="Maos" type="HBoxContainer" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento" unique_id=201144513]
-layout_mode = 2
-
-[node name="Mãoesquerda" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Maos" unique_id=972501015]
-custom_minimum_size = Vector2(89.6, 134.40001)
-layout_mode = 2
+[node name="Mãoesquerda" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=972501015]
+layout_mode = 1
+anchor_left = 0.440825
+anchor_top = 0.351992
+anchor_right = 0.501629
+anchor_bottom = 0.516129
 tooltip_text = "Mão esquerda"
 script = ExtResource("15_8mwp6")
 slot = 1
+slot_texture = ExtResource("inv_hand")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
 
-[node name="Mãodireita" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Maos" unique_id=1439316541]
-custom_minimum_size = Vector2(89.6, 134.40001)
-layout_mode = 2
+[node name="Mãodireita" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=1439316541]
+layout_mode = 1
+anchor_left = 0.507058
+anchor_top = 0.351992
+anchor_right = 0.567861
+anchor_bottom = 0.516129
 tooltip_text = "Mão direita"
 script = ExtResource("15_8mwp6")
 slot = 0
+slot_texture = ExtResource("inv_hand")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
 
-[node name="TituloAnéis" type="Label" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento" unique_id=361232964]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
-theme_override_font_sizes/font_size = 16
-text = "Anéis"
-
-[node name="Aneis" type="HBoxContainer" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento" unique_id=1189811994]
-layout_mode = 2
-
-[node name="Anel1" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Aneis" unique_id=50054317]
-custom_minimum_size = Vector2(50.399998, 50.399998)
-layout_mode = 2
+[node name="Anel1" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=50054317]
+layout_mode = 1
+anchor_left = 0.448969
+anchor_top = 0.555977
+anchor_right = 0.482628
+anchor_bottom = 0.614801
 tooltip_text = "Anel 1"
 script = ExtResource("15_8mwp6")
 slot = 6
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
 
-[node name="Anel2" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Aneis" unique_id=530995385]
-custom_minimum_size = Vector2(50.399998, 50.399998)
-layout_mode = 2
+[node name="Anel2" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=530995385]
+layout_mode = 1
+anchor_left = 0.488056
+anchor_top = 0.555977
+anchor_right = 0.521716
+anchor_bottom = 0.614801
 tooltip_text = "Anel 2"
 script = ExtResource("15_8mwp6")
 slot = 7
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
 
-[node name="Anel3" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Aneis" unique_id=1180087657]
-custom_minimum_size = Vector2(50.399998, 50.399998)
-layout_mode = 2
+[node name="Anel3" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=1180087657]
+layout_mode = 1
+anchor_left = 0.527144
+anchor_top = 0.555977
+anchor_right = 0.560803
+anchor_bottom = 0.614801
 tooltip_text = "Anel 3"
 script = ExtResource("15_8mwp6")
 slot = 8
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
 
-[node name="Anel4" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Aneis" unique_id=1479650610]
-custom_minimum_size = Vector2(50.399998, 50.399998)
-layout_mode = 2
+[node name="Anel4" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=1479650610]
+layout_mode = 1
+anchor_left = 0.468512
+anchor_top = 0.624288
+anchor_right = 0.502172
+anchor_bottom = 0.683112
 tooltip_text = "Anel 4"
 script = ExtResource("15_8mwp6")
 slot = 9
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
 
-[node name="Anel5" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Aneis" unique_id=1779365325]
-custom_minimum_size = Vector2(50.399998, 50.399998)
-layout_mode = 2
+[node name="Anel5" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=1779365325]
+layout_mode = 1
+anchor_left = 0.5076
+anchor_top = 0.624288
+anchor_right = 0.54126
+anchor_bottom = 0.683112
 tooltip_text = "Anel 5"
 script = ExtResource("15_8mwp6")
 slot = 10
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
 
-[node name="TituloCinto" type="Label" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento" unique_id=255600952]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
-theme_override_font_sizes/font_size = 16
-text = "Cinto"
-
-[node name="Cinto" type="HBoxContainer" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento" unique_id=1009668164]
-layout_mode = 2
-
-[node name="Cinto1" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Cinto" unique_id=953932567]
-custom_minimum_size = Vector2(50.399998, 50.399998)
-layout_mode = 2
+[node name="Cinto1" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=203694312]
+layout_mode = 1
+anchor_left = 0.436482
+anchor_top = 0.759962
+anchor_right = 0.498914
+anchor_bottom = 0.828273
+offset_top = -14.717194
 script = ExtResource("16_qemgg")
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+number_color = Color(0.93, 0.86, 0.7, 0.8)
 
-[node name="Cinto2" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Cinto" unique_id=1487060297]
-custom_minimum_size = Vector2(50.399998, 50.399998)
-layout_mode = 2
+[node name="Cinto2" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=255555737]
+layout_mode = 1
+anchor_left = 0.505972
+anchor_top = 0.759962
+anchor_right = 0.568404
+anchor_bottom = 0.828273
+offset_top = -14.717194
 script = ExtResource("16_qemgg")
 index = 1
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+number_color = Color(0.93, 0.86, 0.7, 0.8)
 
-[node name="Cinto3" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Cinto" unique_id=1072616639]
-custom_minimum_size = Vector2(50.399998, 50.399998)
-layout_mode = 2
+[node name="Cinto3" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=1863673106]
+layout_mode = 1
+anchor_left = 0.436482
+anchor_top = 0.833966
+anchor_right = 0.498914
+anchor_bottom = 0.902277
+offset_bottom = 12.751465
 script = ExtResource("16_qemgg")
 index = 2
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+number_color = Color(0.93, 0.86, 0.7, 0.8)
 
-[node name="Cinto4" type="Control" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/ColunaEquipamento/Cinto" unique_id=1561273127]
-custom_minimum_size = Vector2(50.399998, 50.399998)
-layout_mode = 2
+[node name="Cinto4" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=1250797845]
+layout_mode = 1
+anchor_left = 0.505972
+anchor_top = 0.833966
+anchor_right = 0.568404
+anchor_bottom = 0.902277
+offset_bottom = 12.751465
 script = ExtResource("16_qemgg")
 index = 3
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+number_color = Color(0.93, 0.86, 0.7, 0.8)
 
-[node name="Informacoes" type="PanelContainer" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas" unique_id=1206630197]
+[node name="Informacoes" type="PanelContainer" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=1206630197]
 z_index = 10
-custom_minimum_size = Vector2(340, 0)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.702497
+anchor_top = 0.124288
+anchor_right = 0.971227
+anchor_bottom = 0.883302
+theme_override_styles/panel = SubResource("StyleBoxEmpty_info")
 script = ExtResource("18_sm0op")
 
-[node name="Texto" type="RichTextLabel" parent="InventoryUI/Tela/Centro/Painel/Margem/Colunas/Informacoes" unique_id=1723531766]
+[node name="Texto" type="RichTextLabel" parent="InventoryUI/Tela/Moldura/Quadro/Informacoes" unique_id=1723531766]
 z_index = 10
 layout_mode = 2
 mouse_filter = 2
+theme_override_colors/default_color = Color(0.93, 0.86, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
 theme_override_font_sizes/normal_font_size = 15
 theme_override_font_sizes/bold_font_size = 18
 bbcode_enabled = true

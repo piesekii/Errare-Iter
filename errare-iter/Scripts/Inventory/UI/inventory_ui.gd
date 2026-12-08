@@ -147,6 +147,7 @@ func _bind_nodes() -> bool:
 
 	for view in _all_of(self, func(n: Node) -> bool: return n is EquipmentSlotView):
 		view.bind(inventory, _grid_view.cell_size)
+		_grid_view.cell_size_changed.connect(func(px: float) -> void: view.drag_cell_size = px)
 		_connect_item_signals(view)
 	for view in _all_of(self, func(n: Node) -> bool: return n is BeltSlotView):
 		view.bind(inventory)

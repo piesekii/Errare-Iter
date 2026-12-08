@@ -404,10 +404,10 @@ height = 2.0751953
 
 [node name="DeadBody" parent="." unique_id=49235733 instance=ExtResource("1_b72eh")]
 
-[node name="rig-deadbody_001" parent="DeadBody" index="0" unique_id=1092340826]
+[node name="rig-deadbody_001" parent="DeadBody" index="0" unique_id=1523153520]
 transform = Transform3D(0.023565106, 0, 0.26934984, 0, 0.27037874, 0, -0.26934984, 0, 0.023565106, 0, 1.5099832, 0)
 
-[node name="Skeleton3D" parent="DeadBody/rig-deadbody_001" index="0" unique_id=1207971668]
+[node name="Skeleton3D" parent="DeadBody/rig-deadbody_001" index="0" unique_id=1774604377]
 bones/0/position = Vector3(1.0042367, -3.4272394, 6.121463)
 bones/0/rotation = Quaternion(0.45542082, 0.023993108, 0.073154576, 0.8869412)
 bones/1/position = Vector3(-3.0980577, -2.9076402, 5.2079577)
@@ -572,22 +572,22 @@ bones/308/rotation = Quaternion(0.051079907, 0.973252, -0.16738807, -0.14883822)
 bones/320/rotation = Quaternion(0.99007386, -0.10764126, -0.031589877, -0.08467197)
 bones/337/rotation = Quaternion(0.69158024, -0.014394767, 0.72156733, -0.029157583)
 
-[node name="Cabeça" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="0" unique_id=1841628058]
+[node name="Cabeça" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="0" unique_id=1173068531]
 surface_material_override/0 = SubResource("ShaderMaterial_e0wxm")
 
-[node name="DeadBodyBody" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="1" unique_id=304187279]
+[node name="DeadBodyBody" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="1" unique_id=1715151240]
 surface_material_override/0 = SubResource("ShaderMaterial_h4gfm")
 
-[node name="DeadBodyHair" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="2" unique_id=1808962471]
+[node name="DeadBodyHair" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="2" unique_id=1484807761]
 surface_material_override/0 = SubResource("ShaderMaterial_a0ixp")
 
-[node name="DeadBodyPants" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="3" unique_id=777396780]
+[node name="DeadBodyPants" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="3" unique_id=1787136907]
 surface_material_override/0 = SubResource("ShaderMaterial_tjals")
 
-[node name="DeadBodyShirt" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="4" unique_id=1244631573]
+[node name="DeadBodyShirt" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="4" unique_id=1961353768]
 surface_material_override/0 = SubResource("ShaderMaterial_qhieg")
 
-[node name="AnimationPlayer" parent="DeadBody" index="1" unique_id=230851769]
+[node name="AnimationPlayer" parent="DeadBody" index="1" unique_id=878776216]
 autoplay = &"Dead"
 
 [node name="InteractableComponent" type="Node" parent="." unique_id=1200949150]
