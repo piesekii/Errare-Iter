@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpl1r275jbgbc"
-path.s3tc="res://.godot/imported/Unha.png-b0f4761d1ccdd618180de3f6aa4e3cf9.s3tc.ctex"
+uid="uid://ux277tkwnc55"
+path.s3tc="res://.godot/imported/DefaultCharacter_Sombra.png-93b540686c32037c60d9a6219a6486dc.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "eadd86c41ca9d9613b7819800f0c2951"
+}
 
 [deps]
 
-source_file="res://Enemies/textures/Unha.png"
-dest_files=["res://.godot/imported/Unha.png-b0f4761d1ccdd618180de3f6aa4e3cf9.s3tc.ctex"]
+source_file="res://Enemies/DefaultCharacter_Sombra.png"
+dest_files=["res://.godot/imported/DefaultCharacter_Sombra.png-93b540686c32037c60d9a6219a6486dc.s3tc.ctex"]
 
 [params]
 

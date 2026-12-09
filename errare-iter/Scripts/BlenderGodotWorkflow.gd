@@ -25,6 +25,10 @@ const LEVER_PREFIX := "I_Lever"
 ## aponta para ele (Custom Property "target" na alavanca).
 const ANIMATED_PREFIX := "A_"
 const ANIMATED_SCRIPT := "res://Scripts/Components/TriggeredAnimation.gd"
+## Zona de gatilho (TR_DescerPonte): vira uma Area3D invisível do tamanho da mesh que aciona os alvos
+## da property "target" quando o player e/ou outros corpos entram.
+const TRIGGER_ZONE_PREFIX := "TR_"
+const TRIGGER_ZONE_SCRIPT := "res://Scripts/Components/TriggerZone.gd"
 
 # --- Shaders automáticos por tag no nome: "_ShaderPSX_", "-ShaderPSX", "ShaderPSX_"... em qualquer posição,
 # separada por - _ ou espaço (maiúsculas/minúsculas tanto faz). Combinável com -col/-box/-invis/I_PK...
@@ -57,6 +61,8 @@ const LEVER_ANIM_SUFFIX := "Pulled"   # action da alavanca: I_LeverPonte -> "I_L
 # A_ animado: animation = "nome da action" (opcional: sem ela usa a 1ª action que mexe no objeto),
 #        one_shot (padrão true), toggle, collision (padrão true),
 #        interactable (padrão false: true = o player também ativa direto, ganha InteractableComponent)
+# Zona TR_: target, one_shot (padrão true), toggle, toggle_on_exit (com toggle: sair aciona de novo;
+#        sem: cada entrada alterna), triggered_by_player (padrão true), triggered_by_npc (padrão false)
 
 # --- AreaLight3D das lâmpadas ---
 const LAMP_ENERGY := 2.0
@@ -163,6 +169,7 @@ func _post_import(scene: Node) -> Object:
 	_organize(scene)
 	_replace_with_scenes(scene)
 	_build_grass(scene)
+	var created_zones := _build_trigger_zones(scene)
 
 	var pickables: Array[MeshInstance3D] = []
 	var statics: Array[MeshInstance3D] = []
@@ -180,7 +187,8 @@ func _post_import(scene: Node) -> Object:
 	for mesh_node in switches:
 		_replace_with_light_switch(scene, mesh_node)
 
-	var created_buttons: Array[StaticBody3D] = []
+	var created_buttons: Array[Node3D] = []
+	created_buttons.append_array(created_zones)
 	for mesh_node in buttons:
 		var btn := _replace_with_button(scene, mesh_node, anim_player)
 		if btn:
@@ -1180,6 +1188,73 @@ func _set_owner_recursive(node: Node, owner_node: Node) -> void:
 	node.owner = owner_node
 	for c in node.get_children():
 		_set_owner_recursive(c, owner_node)
+
+
+# =====================================================================
+# ZONA DE GATILHO (TR_)
+# =====================================================================
+func _build_trigger_zones(scene: Node) -> Array[Node3D]:
+	var found: Array[MeshInstance3D] = []
+	_find_trigger_zone_meshes(scene, found)
+	var zones: Array[Node3D] = []
+	for mesh_node in found:
+		var zone := _replace_with_trigger_zone(scene, mesh_node)
+		if zone:
+			zones.append(zone)
+	return zones
+
+
+func _find_trigger_zone_meshes(node: Node, out: Array[MeshInstance3D]) -> void:
+	if node is MeshInstance3D and String(node.name).begins_with(TRIGGER_ZONE_PREFIX):
+		out.append(node)
+		return
+	for c in node.get_children():
+		_find_trigger_zone_meshes(c, out)
+
+
+## A mesh vira só a forma da zona (caixa do tamanho dela) e some.
+func _replace_with_trigger_zone(scene: Node, mesh_node: MeshInstance3D) -> Area3D:
+	var parent := mesh_node.get_parent()
+	if parent == null or mesh_node.mesh == null:
+		return null
+	var xf := mesh_node.transform
+	var obj_scale := xf.basis.get_scale().abs()
+	var aabb := mesh_node.mesh.get_aabb()
+
+	var index := mesh_node.get_index()
+	var zone_name := _strip_static_suffix(String(mesh_node.name))
+	parent.remove_child(mesh_node)   # antes de criar a zona, para ela herdar o nome
+
+	var zone := Area3D.new()
+	zone.set_script(load(TRIGGER_ZONE_SCRIPT))
+	zone.name = zone_name
+	zone.transform = Transform3D(xf.basis.orthonormalized(), xf.origin)
+	parent.add_child(zone)
+	parent.move_child(zone, index)
+	zone.owner = scene
+
+	var col := CollisionShape3D.new()
+	col.name = "CollisionShape3D"
+	var box := BoxShape3D.new()
+	box.size = (aabb.size * obj_scale).max(Vector3.ONE * 0.01)
+	col.shape = box
+	col.position = aabb.get_center() * obj_scale
+	zone.add_child(col)
+	col.owner = scene
+
+	zone.set("one_shot", _to_bool(_get_prop(mesh_node, "one_shot", true)))
+	zone.set("toggle", _to_bool(_get_prop(mesh_node, "toggle", false)))
+	zone.set("toggle_on_exit", _to_bool(_get_prop(mesh_node, "toggle_on_exit", false)))
+	zone.set("triggered_by_player", _to_bool(_get_prop(mesh_node, "triggered_by_player", true)))
+	zone.set("triggered_by_npc", _to_bool(_get_prop(mesh_node, "triggered_by_npc", false)))
+	var targets := str(_get_prop(mesh_node, "target", "")).strip_edges()
+	if targets != "":
+		zone.set_meta(&"_pi_targets", targets)
+	else:
+		push_warning("[PostImport] %s: zona sem a property 'target'." % zone.name)
+
+	mesh_node.queue_free()
+	return zone
 
 
 # =====================================================================
