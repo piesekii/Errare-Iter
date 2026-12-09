@@ -56,6 +56,7 @@ var _closed_xf: Transform3D
 func _ready():
 	basis_fechada = basis
 	_closed_xf = global_transform
+	_restore_state()
 	sync_to_physics = true   # movimento por script sem atravessar/empurrar o player errado
 	if nav_link:
 		nav_link.enabled = aberta
@@ -82,6 +83,7 @@ func _on_interacted(character: Node3D = null):
 		_destrancar()
 	if open_side != SIDE_ANY:
 		open_side = SIDE_ANY   # abriu pelo lado certo: agora vale dos dois lados
+		_save_state()
 	_alternar()
 
 
@@ -111,6 +113,7 @@ func _tem_chave() -> bool:
 
 func _destrancar():
 	requires_key = false
+	_save_state()
 	if consume_key:
 		GlobalInventory.remove_item(need_item)
 	if sound_unlock:
@@ -143,10 +146,33 @@ func _tremida(t: float):
 	_aplicar_angulo(ang_atual + off)
 
 
+# ---------------------------------------------------------- PERSISTÊNCIA (GlobalSave)
+# Aberta, destrancada e "já abriu pelo lado certo" continuam assim depois de descansar/morrer.
+
+func _save_state() -> void:
+	GlobalSave.set_state(self, {"open": aberta, "unlocked": not requires_key, "side_any": open_side == SIDE_ANY})
+
+
+func _restore_state() -> void:
+	var s = GlobalSave.get_state(self)
+	if not (s is Dictionary):
+		return
+	if s.get("unlocked", false):
+		requires_key = false
+	if s.get("side_any", false):
+		open_side = SIDE_ANY
+	if s.get("open", false):
+		aberta = true
+		_set_angulo(deg_to_rad(angle))
+	if nav_link:
+		nav_link.enabled = aberta
+
+
 # ---------------------------------------------------------- ABRIR / FECHAR
 
 func _alternar():
 	aberta = not aberta
+	_save_state()
 	if tw_rattle and tw_rattle.is_valid():
 		tw_rattle.kill()
 	if tw and tw.is_valid():

@@ -814,6 +814,7 @@ theme_override_font_sizes/bold_font_size = 18
 bbcode_enabled = true
 
 [node name="MenuAcoes" type="PopupMenu" parent="InventoryUI/Tela" unique_id=1402850711]
+oversampling_override = 1.0
 
 [node name="Historico" type="VBoxContainer" parent="InventoryUI" unique_id=251243704]
 anchors_preset = -1

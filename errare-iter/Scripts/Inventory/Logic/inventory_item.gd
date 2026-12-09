@@ -9,11 +9,15 @@ var count: int = 1
 var cell: Vector2i = Vector2i.ZERO
 ## Girado 90° no grid (largura e altura trocadas).
 var rotated: bool = false
+## Cargas restantes (itens com ItemData.max_charges > 0, ex.: estus).
+var charges: int = 0
 
 
 func _init(p_data: ItemData = null, p_count: int = 1) -> void:
 	data = p_data
 	count = p_count
+	if data != null:
+		charges = data.max_charges
 
 
 ## Tamanho ocupado no grid, considerando a rotação atual.

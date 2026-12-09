@@ -27,6 +27,23 @@ func _ready() -> void:
 	var interactable := get_node_or_null("InteractableComponent")
 	if interactable and interactable.has_signal(&"interacted"):
 		interactable.interacted.connect(trigger)
+	_restore_state()
+
+
+## Depois de descansar/morrer: ponte que caiu continua caída (pula para o fim da animação).
+func _restore_state() -> void:
+	var s = GlobalSave.get_state(self)
+	if not (s is Dictionary):
+		return
+	_used = s.get("used", false)
+	is_on = s.get("on", false)
+	if one_shot and _used:
+		var interactable := get_node_or_null("InteractableComponent")
+		if interactable:
+			interactable.set("playerCanInteract", false)
+	if is_on and animation_player != null and animation_player.has_animation(animation_name):
+		animation_player.play(animation_name)
+		animation_player.seek(animation_player.get_animation(animation_name).length, true)
 
 
 func trigger() -> void:
@@ -42,6 +59,7 @@ func trigger() -> void:
 		if interactable:
 			interactable.set("playerCanInteract", false)
 	is_on = not is_on if (toggle and not one_shot) else true
+	GlobalSave.set_state(self, {"on": is_on, "used": _used})
 	if is_on:
 		animation_player.play(animation_name)
 	else:

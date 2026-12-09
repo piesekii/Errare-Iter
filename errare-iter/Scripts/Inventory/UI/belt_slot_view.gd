@@ -69,6 +69,10 @@ func _draw() -> void:
 		var count := inventory.count_item(d)
 		ItemIcon.draw_item(self, r, d, 0, false, true)
 		var t := str(count)
+		if d.max_charges > 0:   # item com cargas (estus): mostra as cargas do primeiro no inventário
+			var first := inventory.grid.first_of(d)
+			count = first.charges if first else 0
+			t = "%d/%d" % [count, d.max_charges]
 		draw_string(font, r.end - Vector2(font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 4, 4),
 				t, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE if count > 0 else Color(0.8, 0.3, 0.3))
 	draw_string(font, Vector2(4, 13), str(index + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, number_color)

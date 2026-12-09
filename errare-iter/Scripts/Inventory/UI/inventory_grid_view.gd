@@ -138,7 +138,7 @@ func _draw() -> void:
 		return
 	for item in inventory.grid.items:
 		var r := _cell_rect(item.cell, item.size())
-		ItemIcon.draw_item(self, r, item.data, item.count, item.rotated)
+		ItemIcon.draw_item(self, r, item.data, item.count, item.rotated, false, item.charges)
 		if item == _hover_item:
 			draw_rect(r, hover_color)
 	if _drop_cell.x >= 0:

@@ -17,4 +17,4 @@ func _init(p_drag: ItemDragData, p_cell_px: float) -> void:
 func _draw() -> void:
 	var s := Vector2(drag.size()) * cell_px
 	var rect := Rect2(Vector2(-cell_px, -cell_px) * 0.5, s)
-	ItemIcon.draw_item(self, rect, drag.item.data, drag.item.count, drag.rotated)
+	ItemIcon.draw_item(self, rect, drag.item.data, drag.item.count, drag.rotated, false, drag.item.charges)

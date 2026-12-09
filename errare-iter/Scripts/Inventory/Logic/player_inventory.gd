@@ -101,10 +101,14 @@ func _ready() -> void:
 		health.damaged.connect(_on_damaged)
 	_setup_stats()
 
-	for data in starting_items:
-		if data != null:
-			add_item(data)
 	GlobalInventory.inventory = self
+	if GlobalSave.inventory.is_empty():
+		for data in starting_items:
+			if data != null:
+				add_item(data)
+		_belt_charged_items()
+	else:
+		_restore_snapshot.call_deferred(GlobalSave.inventory)   # depois de armas/mãos ficarem prontas
 
 
 func _process(delta: float) -> void:
@@ -282,6 +286,9 @@ func use_item(item: InventoryItem) -> bool:
 	var data := item.data
 	if not data.is_usable():
 		return false
+	if data.max_charges > 0 and item.charges <= 0:
+		notify("%s está vazio. Descanse numa fogueira." % data.display_name)
+		return false
 	var used := false
 	for effect in data.use_effects:
 		if effect != null and effect.on_use(self, item):
@@ -289,7 +296,11 @@ func use_item(item: InventoryItem) -> bool:
 	if not used:
 		return false
 	item_used.emit(data)
-	if data.consume_on_use:
+	if data.max_charges > 0:
+		item.charges -= 1
+		grid.changed.emit()
+		belt.changed.emit()
+	elif data.consume_on_use:
 		item.count -= 1
 		if item.count <= 0:
 			grid.remove(item)
@@ -372,6 +383,7 @@ func store_carried_item() -> bool:
 	if add_item(body.id_item) > 0:
 		return false
 	body.drop()
+	GlobalSave.mark_taken(body)
 	body.queue_free()
 	notify(text_stored % body.id_item.display_name, "", 0.0, &"stored")
 	return true
@@ -394,6 +406,60 @@ func toggle_holster() -> void:
 
 
 ## Bônus temporário (poções). Some sozinho depois de `seconds` (o tempo pausa junto com o jogo).
+# ================================================================ save (GlobalSave)
+
+## Tudo o que o jogador carrega, para sobreviver ao recarregamento da fase e ir para o save.
+func get_snapshot() -> Dictionary:
+	var g: Array = []
+	for it in grid.items:
+		g.append({"data": it.data, "count": it.count, "cell": it.cell, "rot": it.rotated, "charges": it.charges})
+	var eq := {}
+	for slot in Equipment.SlotId.values():
+		var it := equipment.get_item(slot)
+		if it != null:
+			eq[slot] = {"data": it.data, "count": it.count, "charges": it.charges}
+	return {"grid_size": Vector2i(grid.width, grid.height), "grid": g, "equip": eq,
+			"belt": belt.slots.duplicate(), "belt_sel": belt.selected}
+
+
+func _restore_snapshot(snap: Dictionary) -> void:
+	var size: Vector2i = snap.get("grid_size", grid_size)
+	if size != Vector2i(grid.width, grid.height):
+		grid.resize(size.x, size.y)
+	for e in snap.get("grid", []):
+		var it := InventoryItem.new(e.data, e.count)
+		it.charges = e.get("charges", it.charges)
+		if not grid.place(it, e.cell, e.rot):
+			grid.add(e.data, e.count)
+	for slot in snap.get("equip", {}):
+		var e: Dictionary = snap.equip[slot]
+		var it := InventoryItem.new(e.data, e.count)
+		it.charges = e.get("charges", it.charges)
+		_set_slot(int(slot), it)
+	var slots: Array = snap.get("belt", [])
+	for i in mini(slots.size(), belt.size()):
+		belt.slots[i] = slots[i]
+	belt.selected = clampi(int(snap.get("belt_sel", 0)), 0, maxi(belt.size() - 1, 0))
+	belt.changed.emit()
+
+
+## Descansar: enche as cargas de todos os itens com cargas (estus).
+func refill_charges() -> void:
+	for it in grid.items:
+		it.charges = it.data.max_charges
+	for it in equipment.equipped_items():
+		it.charges = it.data.max_charges
+	grid.changed.emit()
+	belt.changed.emit()
+
+
+## Jogo novo: itens com cargas vão sozinhos para o cinto.
+func _belt_charged_items() -> void:
+	for it in grid.items:
+		if it.data.max_charges > 0 and it.data.is_usable():
+			assign_to_belt(it.data)
+
+
 func add_timed_modifiers(modifiers: Array, seconds: float) -> void:
 	var token := RefCounted.new()
 	stats.add_modifiers(token, modifiers)

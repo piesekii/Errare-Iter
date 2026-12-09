@@ -21,6 +21,7 @@ GlobalDialogue="*uid://djosd1wp7h0cx"
 GlobalGameSettings="*uid://cljj8flqwi5bs"
 GlobalPlayerVariables="*uid://ds15lhxxpjvme"
 GlobalInventory="*uid://dwmlkbc0yarhu"
+GlobalSave="*res://Scripts/Global/GlobalSave.gd"
 DialogueManager="*uid://c3rodes2l3gxb"
 
 [display]

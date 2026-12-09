@@ -30,6 +30,7 @@ var _saved_can_sleep := true
 
 
 func _ready() -> void:
+	GlobalSave.register_pickable(self)
 	# Garante a conexão com o InteractableComponent (sem duplicar)
 	var comp := get_node_or_null("InteractableComponent")
 	if comp and not comp.interacted.is_connected(_on_interactable_component_interacted):
@@ -188,6 +189,7 @@ func _on_interactable_component_interacted() -> void:
 	# Igual ao item de uma das mãos (ex.: adaga de arremesso cravada): vai direto para a pilha da mão.
 	if id_item != null and GlobalInventory.inventory != null \
 			and GlobalInventory.inventory.add_to_equipped_stack(id_item):
+		GlobalSave.mark_taken(self)
 		queue_free()
 		return
 	pick_up()

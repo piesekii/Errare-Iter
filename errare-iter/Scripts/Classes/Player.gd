@@ -110,6 +110,7 @@ func _ready() -> void:
 	
 	GlobalGameSettings.changed.connect(_apply_settings)
 	_apply_settings()
+	GlobalSave.player_ready(self)
 
 func _process(delta: float) -> void:
 	#RenderingServer.global_shader_parameter_set("player_pos", global_position)
@@ -135,7 +136,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		_last_frame_was_on_floor = Engine.get_physics_frames()
-	if GlobalDialogue.is_in_dialogue:
+	if is_on_floor():
+		_last_safe_position = global_position
+	if GlobalDialogue.is_in_dialogue or GlobalSave.menu_open:
 		if not is_on_floor() and not noclip:
 			velocity.y -= gravity * delta
 		_slide_camera_smooth_back_to_origin(delta)
@@ -222,8 +225,11 @@ func get_interactable_component_at_shapecast() -> InteractableComponent:
 		return null
 
 
+## Último lugar com chão embaixo (as almas caem aqui, não no fundo de um buraco).
+var _last_safe_position := Vector3.ZERO
+
 func die():
-	get_tree().reload_current_scene()
+	GlobalSave.player_died(self, _last_safe_position if _last_safe_position != Vector3.ZERO else global_position)
 
 # Chamada pelas armas. amount vai de 0.0 a 1.0.
 func add_camera_shake(amount: float) -> void:

@@ -99,7 +99,9 @@ func show_item(item: InventoryItem, lore_mode: bool) -> void:
 		return
 	var d := item.data
 	var t := "[b][color=%s]%s[/color][/b]" % [GOLD, d.display_name]
-	if item.count > 1:
+	if d.max_charges > 0:
+		t += "  %d/%d" % [item.charges, d.max_charges]
+	elif item.count > 1:
 		t += "  x%d" % item.count
 	t += "\n[color=%s]%s  ·  %dx%d[/color]" % [DIM, d.get_type_label(), d.size.x, d.size.y]
 	if inventory.is_equipped(item):

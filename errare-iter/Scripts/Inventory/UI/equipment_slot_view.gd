@@ -69,7 +69,7 @@ func _draw() -> void:
 		draw_rect(r, line_color, false, 1.0)
 	var it := item()
 	if it != null:
-		ItemIcon.draw_item(self, r, it.data, it.count, false, true)
+		ItemIcon.draw_item(self, r, it.data, it.count, false, true, it.charges)
 	else:
 		var label: String = Equipment.SLOT_NAMES.get(slot, "")
 		if blocked:

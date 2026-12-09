@@ -10,7 +10,7 @@ script = ExtResource("2_mnmb0")
 consumes_stamina = false
 charge_animation = &"LH_Shuriken_Charging"
 throw_animation = &"LH_Shuriken_Throwing"
-spin_degrees = Vector3(0, 0, 1440)
+spin_degrees = Vector3(100, 0, 0)
 weapon_type = "LeftHand"
 metadata/_custom_type_script = "uid://clfr3tj7qekcu"
 

@@ -39,6 +39,7 @@ var _token := 0
 
 
 func _ready() -> void:
+	_restore_state()
 	var component := get_node_or_null("InteractableComponent")
 	if component == null:
 		push_warning("%s: InteractableComponent não encontrado." % name)
@@ -61,6 +62,7 @@ func _on_interacted() -> void:
 		return
 	_used = true
 	is_on = not is_on if toggle else true
+	GlobalSave.set_state(self, {"on": is_on, "used": _used})
 	pressed.emit()
 	_trigger_target(target_interactable)
 	for t in targets:
@@ -113,6 +115,18 @@ func _play() -> void:
 		return
 	_playing = false
 	animation_finished.emit()
+
+
+## Depois de descansar/morrer: alavanca puxada continua puxada (sem tocar a animação de novo).
+func _restore_state() -> void:
+	var s = GlobalSave.get_state(self)
+	if not (s is Dictionary):
+		return
+	_used = s.get("used", false)
+	is_on = s.get("on", false)
+	if toggle and is_on and animation_player != null and animation_player.has_animation(animation_name):
+		animation_player.play(animation_name)
+		animation_player.seek(animation_player.get_animation(animation_name).length, true)
 
 
 func _find_interact_signal(component: Object) -> StringName:

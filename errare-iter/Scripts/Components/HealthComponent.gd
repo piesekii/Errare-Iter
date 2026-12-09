@@ -20,6 +20,12 @@ signal died(hit: HitData)
 ## Imune: o golpe só faz faísca.
 @export var invulnerable := false
 
+@export_group("Almas e persistência")
+## Almas que o player ganha quando isto morre.
+@export var souls := 0
+## Morto continua morto mesmo depois de descansar na fogueira (bosses, inimigos únicos).
+@export var stays_dead := false
+
 @export_group("Feedback")
 @export var use_blood_particles := false
 @export var use_spark_particles := false
@@ -32,6 +38,8 @@ var is_dead := false
 
 func _ready() -> void:
 	health = max_health
+	if stays_dead and GlobalSave.get_state(get_parent()) == "dead":
+		get_parent().queue_free.call_deferred()
 
 
 ## Chamado pelo HitReceiver, já com os multiplicadores de parte do corpo, costas e resistência.
@@ -65,6 +73,7 @@ func kill() -> void:
 	health = 0.0
 	is_dead = true
 	health_changed.emit(health, max_health)
+	_on_death()
 	died.emit(null)
 
 
@@ -85,7 +94,16 @@ func _apply(amount: float, point: Vector3, hit: HitData) -> void:
 	health_changed.emit(health, max_health)
 	if health <= 0.0:
 		is_dead = true
+		_on_death()
 		died.emit(hit)
+
+
+func _on_death() -> void:
+	if get_parent() is Player:
+		return
+	GlobalSave.add_souls(souls)
+	if stays_dead:
+		GlobalSave.set_state(get_parent(), "dead")
 
 
 func _play_sound() -> void:

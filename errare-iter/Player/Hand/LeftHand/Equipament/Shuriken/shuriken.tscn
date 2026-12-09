@@ -16,7 +16,7 @@ texture_filter = 0
 
 [node name="Shuriken2" parent="." unique_id=547094930 instance=ExtResource("1_nh2xe")]
 
-[node name="Shuriken" parent="Shuriken2" index="0" unique_id=41264392]
+[node name="Shuriken" parent="Shuriken2" index="0" unique_id=1367489277]
 surface_material_override/0 = SubResource("StandardMaterial3D_nissq")
 
 [node name="WeaponHitPoint" type="Marker3D" parent="Shuriken2" unique_id=1817420575]

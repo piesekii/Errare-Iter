@@ -9,7 +9,8 @@ const BORDER := Color(0.55, 0.47, 0.32)
 
 
 ## Desenha `data` dentro de `rect`. `rotated`: o ícone foi desenhado em pé e é girado 90°.
-static func draw_item(canvas: CanvasItem, rect: Rect2, data: ItemData, count: int, rotated: bool, fit: bool = false) -> void:
+## `charges` >= 0 mostra "cargas/máximo" (itens com cargas, ex.: estus) no lugar da quantidade.
+static func draw_item(canvas: CanvasItem, rect: Rect2, data: ItemData, count: int, rotated: bool, fit: bool = false, charges: int = -1) -> void:
 	var r := rect.grow(-2.0)
 	canvas.draw_rect(r, BG)
 	canvas.draw_rect(r, BORDER, false, 1.0)
@@ -33,7 +34,13 @@ static func draw_item(canvas: CanvasItem, rect: Rect2, data: ItemData, count: in
 		var text_size := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE + 4)
 		canvas.draw_string(font, r.get_center() - Vector2(text_size.x * 0.5, -text_size.y * 0.3),
 				label, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE + 4, Color(0.85, 0.8, 0.7))
-	if count > 1:
+	if charges >= 0 and data.max_charges > 0:
+		var font := ThemeDB.fallback_font
+		var t := "%d/%d" % [charges, data.max_charges]
+		var w := font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE).x
+		canvas.draw_string(font, r.end - Vector2(w + 4.0, 4.0), t, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE,
+				Color.WHITE if charges > 0 else Color(0.8, 0.3, 0.3))
+	elif count > 1:
 		var font := ThemeDB.fallback_font
 		var t := "x%d" % count
 		var w := font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE).x

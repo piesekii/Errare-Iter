@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cgeikq6qj3bsp"]
+
+[ext_resource type="Script" uid="uid://bw2e6f610qk3t" path="res://Scripts/Inventory/Data/item_data.gd" id="1_item"]
+[ext_resource type="Script" uid="uid://bnejt7puhppyy" path="res://Scripts/Inventory/Effects/heal_effect.gd" id="2_heal"]
+[ext_resource type="Script" uid="uid://hvqqin4ruwsm" path="res://Scripts/Inventory/Effects/item_effect.gd" id="3_effect"]
+
+[sub_resource type="Resource" id="Heal"]
+script = ExtResource("2_heal")
+amount = 40.0
+percent = true
+
+[resource]
+script = ExtResource("1_item")
+id = &"estus_flask"
+display_name = "Frasco de Estus"
+size = Vector2i(1, 2)
+can_rotate = false
+type_label = "Cura"
+description = "Recupera 40% da vida. As cargas enchem ao descansar numa fogueira."
+use_effects = Array[ExtResource("3_effect")]([SubResource("Heal")])
+consume_on_use = false
+max_charges = 5

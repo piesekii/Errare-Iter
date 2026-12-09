@@ -38,6 +38,8 @@ extends Resource
 @export var use_effects: Array[ItemEffect] = []
 ## Gasta 1 unidade ao usar.
 @export var consume_on_use: bool = true
+## > 0: item com cargas (estus). Usar gasta 1 carga em vez do item; descansar na fogueira enche.
+@export_range(0, 99) var max_charges: int = 0
 
 
 func is_usable() -> bool:
