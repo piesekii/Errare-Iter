@@ -192,19 +192,19 @@ joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00019407262, 0.000138044
 body_offset = Transform3D(4.000002, 2.0861626e-07, 4.172325e-07, 0, 4.000002, 2.5640475e-08, -1.9185245e-07, -1.0614167e-07, 4.000002, -0.0007762909, -0.00055217743, -0.00043976307)
 
 [node name="PB_Cabeca" parent="ScavangerBug/ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" parent_id_path=PackedInt32Array(1216769599, 1794341299) index="3" unique_id=736060996]
-transform = Transform3D(-1.698947e-07, 9.1287893e-07, 4, -4, 2.145767e-06, -1.6989519e-07, -2.145767e-06, -4, 9.128788e-07, 1.9073486e-06, 0.07606578, -4.582962)
+transform = Transform3D(-1.6955453e-07, 9.1423965e-07, 4, -4, 2.145767e-06, -1.6955502e-07, -2.145767e-06, -4, 9.1423954e-07, 1.9073486e-06, 0.07606578, -4.582962)
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.72529e-09, -1.9073482e-06, -1.1920927e-07)
-body_offset = Transform3D(4.0000005, 4.5474735e-13, -4.950571e-09, 0, 4.000001, -1.980203e-08, 4.9505116e-09, 1.980203e-08, 4.0000005, 1.4901161e-08, 7.6293945e-06, 4.7683716e-07)
+body_offset = Transform3D(4.0000005, 4.5474735e-13, -5.2907367e-09, 0, 4.000001, -2.1162748e-08, 5.290691e-09, 2.1162748e-08, 4.0000005, 1.4901161e-08, 7.6293945e-06, 4.7683716e-07)
 
 [node name="PB_Bunda" parent="ScavangerBug/ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" parent_id_path=PackedInt32Array(1216769599, 1794341299) index="4" unique_id=483981919]
-transform = Transform3D(-1.6989365e-07, 9.1288234e-07, 4, -4, 2.145767e-06, -1.6989414e-07, -2.145767e-06, -4, 9.1288223e-07, 0, 0.20867682, -0.6046219)
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.421301e-20, -4.7683704e-07, 2.361073e-15)
-body_offset = Transform3D(4.0000005, 4.5474735e-13, -4.9515942e-09, 0, 4.000001, -1.9806123e-08, 4.9515347e-09, 1.9806123e-08, 4.0000005, 0, 1.9073486e-06, 0)
+transform = Transform3D(-1.6955347e-07, 9.1424306e-07, 4, -4, 2.145767e-06, -1.6955397e-07, -2.145767e-06, -4, 9.1424295e-07, 0, 0.20867682, -0.6046219)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.421343e-20, -4.7683704e-07, 2.523283e-15)
+body_offset = Transform3D(4.0000005, 4.5474735e-13, -5.29176e-09, 0, 4.000001, -2.116684e-08, 5.291714e-09, 2.116684e-08, 4.0000005, 0, 1.9073486e-06, 0)
 
 [node name="PB_Meio" parent="ScavangerBug/ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" parent_id_path=PackedInt32Array(1216769599, 1794341299) index="5" unique_id=136532898]
-transform = Transform3D(-1.6989368e-07, 9.128828e-07, 4, -4, 2.145767e-06, -1.6989416e-07, -2.145767e-06, -4, 9.128827e-07, 0, 0.10921836, -2.759552)
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.352761e-08, 1.1805365e-15, 2.3841855e-07)
-body_offset = Transform3D(4.0000005, 4.5474735e-13, -4.9515942e-09, 0, 4.000001, -1.9806123e-08, 4.9515347e-09, 1.9806123e-08, 4.0000005, 1.3411045e-07, 0, -9.536743e-07)
+transform = Transform3D(-1.695535e-07, 9.142435e-07, 4, -4, 2.145767e-06, -1.69554e-07, -2.145767e-06, -4, 9.142434e-07, 0, 0.10921836, -2.759552)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.352761e-08, 1.2616415e-15, 2.3841855e-07)
+body_offset = Transform3D(4.0000005, 4.5474735e-13, -5.29176e-09, 0, 4.000001, -2.116684e-08, 5.291714e-09, 2.116684e-08, 4.0000005, 1.3411045e-07, 0, -9.536743e-07)
 
 [node name="PB_BasePernaAtras_R" parent="ScavangerBug/ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" parent_id_path=PackedInt32Array(1216769599, 1794341299) index="6" unique_id=923387735]
 transform = Transform3D(5.423009e-06, 3.7563992, 1.3745786, -1.2636216e-05, 1.3745786, -3.7563992, -4, 7.503786e-07, 1.3730256e-05, 1.4392614, 0.17967372, -0.78966904)
@@ -230,8 +230,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16644314, -0.17492056, -2.
 [node name="PickableRustedMace" parent="." unique_id=1597323609 instance=ExtResource("8_jk8py")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.164194, 0.69763935, 8.75034)
 
-[node name="CB_Dummy" parent="." unique_id=1538846328 instance=ExtResource("9_gfj26")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8406367, 25.354012)
+[node name="enemy_ScavangerSavage" parent="." unique_id=1538846328 instance=ExtResource("9_gfj26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2013624, -0.08320415, 26.302631)
 
 [editable path="NavigationRegion3D/Gym1"]
 [editable path="ScavangerBug"]

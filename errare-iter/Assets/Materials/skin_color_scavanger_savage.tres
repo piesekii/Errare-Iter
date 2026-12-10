@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d3yv8ujhbbp15"]
+
+[ext_resource type="Texture2D" uid="uid://b0qsflgadj10p" path="res://Assets/Blends/textures/T_ScavangerSavage_Corpo Color.png" id="1_rvcjd"]
+
+[resource]
+albedo_texture = ExtResource("1_rvcjd")
+roughness = 0.74
+texture_filter = 0

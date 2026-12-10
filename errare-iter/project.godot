@@ -38,6 +38,13 @@ window/vsync/vsync_mode=2
 
 enabled=PackedStringArray("res://addons/anthonyec.camera_preview/plugin.cfg", "res://addons/dialogue_manager/plugin.cfg")
 
+[importer_defaults]
+
+scene={
+&"blender/materials/export_materials": 2,
+&"gltf/embedded_image_handling": 0
+}
+
 [input]
 
 jump={

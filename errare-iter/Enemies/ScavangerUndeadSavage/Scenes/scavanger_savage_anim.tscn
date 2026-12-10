@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://hdwpabxo1qc3"]
 
-[ext_resource type="PackedScene" uid="uid://bitxm4wj6nj84" path="res://Enemies/ScavangerUndeadSavage/GLB/ScavangerSavage.glb" id="1_gjfoo"]
+[ext_resource type="PackedScene" uid="uid://bitxm4wj6nj84" path="res://Enemies/ScavangerUndeadSavage/GLB/ScavangerUndeadSavage/ScavangerSavage.glb" id="1_gjfoo"]
 
 [node name="ScavangerSavage" type="Node3D" unique_id=461372613]
 

@@ -226,6 +226,11 @@ func _has_generated() -> bool:
 func _ensure_modifier() -> void:
 	for c in skeleton.get_children():
 		if c is HitReactionModifier:
+			# Já colocado na cena (ex.: para o debug no editor): só completa o que falta.
+			if c.hit_receiver == null:
+				c.hit_receiver = hit_receiver
+			if c.profile == null:
+				c.profile = reaction_profile
 			return
 	var m := HitReactionModifier.new()
 	m.name = "HitReactionModifier"

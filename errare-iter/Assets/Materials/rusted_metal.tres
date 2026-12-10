@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c6wsabwo7tpgq"]
+
+[ext_resource type="Texture2D" uid="uid://b0er5vy258bur" path="res://Assets/Blends/textures/T_RustMetal_01-Dithered.png" id="1_0q2gn"]
+
+[resource]
+albedo_texture = ExtResource("1_0q2gn")
+metallic = 0.4
+texture_filter = 0

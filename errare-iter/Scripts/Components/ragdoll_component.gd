@@ -43,6 +43,22 @@ const META_GENERATED := &"ragdoll_generated"
 @export var settle_speed := 0.08
 @export var settle_time := 0.8
 
+@export_group("Rig sem hierarquia (Auto-Rig Pro etc.)")
+## Pai "de verdade" de cada osso físico, quando o GLB exporta os ossos soltos (sem hierarquia).
+## "{s}" = lado (l/r). Onde o pai do esqueleto não é este, a junta é criada aqui em jogo.
+## Vazio = usa só a hierarquia do esqueleto.
+@export var logical_parents: Dictionary = {
+	"spine_02.x": "spine_01.x", "spine_03.x": "spine_02.x", "neck.x": "spine_03.x", "head.x": "neck.x",
+	"arm_stretch.{s}": "spine_03.x", "forearm_stretch.{s}": "arm_stretch.{s}", "hand.{s}": "forearm_stretch.{s}",
+	"thigh_stretch.{s}": "spine_01.x", "leg_stretch.{s}": "thigh_stretch.{s}", "foot.{s}": "leg_stretch.{s}",
+}
+## Ossos que deformam a malha mas não têm osso físico: durante o ragdoll, seguem rígidos o osso indicado.
+## "{s}" = lado (l/r). Ex.: quadril (root.x) segue a spine_01; o twist do braço segue o arm_stretch.
+@export var followers: Dictionary = {
+	"root.x": "spine_01.x", "shoulder.{s}": "spine_03.x",
+	"c_arm_twist_offset.{s}": "arm_stretch.{s}", "thigh_twist.{s}": "thigh_stretch.{s}",
+}
+
 @export_group("Montagem (editor)")
 ## Camada dos ossos físicos. Fora da própria máscara = os ossos não colidem entre si.
 @export_flags_3d_physics var ragdoll_layer := 16
@@ -66,6 +82,18 @@ var _velocity: Dictionary = {}   # PhysicalBone3D -> Vector3
 var _ragdolling := false
 var _muscles := false
 var _settle_t := 0.0
+var _custom_joint: Array[PhysicalBone3D] = []   # ossos que ganham junta criada aqui (pai lógico)
+var _joints: Array[Joint3D] = []
+var _follow: Array = []          # [{bone, leader, offset: Transform3D}] na ordem raiz -> ponta
+var _follow_mod: SkeletonModifier3D
+
+
+## Roda depois do PhysicalBoneSimulator3D: faz os seguidores acompanharem os ossos físicos.
+class _FollowModifier extends SkeletonModifier3D:
+	var comp
+	func _process_modification() -> void:
+		if comp != null:
+			comp._apply_followers()
 
 
 func _ready() -> void:
@@ -100,9 +128,11 @@ func start(hit: HitData = null) -> bool:
 		if c is SkeletonModifier3D and c != _sim:
 			(c as SkeletonModifier3D).active = false
 
+	_capture_followers()
 	_sim.active = true
 	_sim.influence = 1.0
 	_sim.physical_bones_start_simulation()
+	_make_custom_joints()
 	if inherit_velocity:
 		for pb in _bones:
 			pb.linear_velocity = _velocity.get(pb, Vector3.ZERO)
@@ -441,12 +471,22 @@ func _cache_bones() -> void:
 		_bones.append(pb)
 		_bone_idx[pb] = b
 		by_bone[b] = pb
+	_custom_joint.clear()
 	for pb in _bones:
+		var native: PhysicalBone3D = null
 		var p := skeleton.get_bone_parent(_bone_idx[pb])
 		while p >= 0 and not by_bone.has(p):
 			p = skeleton.get_bone_parent(p)
 		if p >= 0:
-			_parent_pb[pb] = by_bone[p]
+			native = by_bone[p]
+		var logical := _logical_parent_pb(pb.bone_name, by_bone)
+		var parent_pb: PhysicalBone3D = logical if logical != null else native
+		if parent_pb != null:
+			_parent_pb[pb] = parent_pb
+		if logical != null and logical != native:
+			# O Godot ligaria este osso no pai errado (ou em nenhum): a junta é feita por _make_custom_joints.
+			pb.joint_type = PhysicalBone3D.JOINT_TYPE_NONE
+			_custom_joint.append(pb)
 
 func _skeleton_scale() -> float:
 	if not skeleton.is_inside_tree():
@@ -467,3 +507,117 @@ func _safe(s: String) -> String:
 	for ch in [".", ":", "@", "/", "\"", "%"]:
 		s = s.replace(ch, "_")
 	return s
+
+
+# ---------------------------------------------------------------- rig sem hierarquia
+
+static func _side_key(bone: String) -> Array:
+	if bone.ends_with(".l"):
+		return [bone.trim_suffix(".l") + ".{s}", "l"]
+	if bone.ends_with(".r"):
+		return [bone.trim_suffix(".r") + ".{s}", "r"]
+	return [bone, ""]
+
+
+## Valor da tabela para este osso ("{s}" trocado pelo lado). "" se não houver.
+func _lookup(table: Dictionary, bone: String) -> String:
+	if table.has(bone):
+		return String(table[bone])
+	var sk := _side_key(bone)
+	if table.has(sk[0]):
+		return String(table[sk[0]]).replace("{s}", sk[1])
+	return ""
+
+
+## Sobe pela tabela de pais lógicos até achar um osso com PhysicalBone3D.
+func _logical_parent_pb(bone: String, by_bone: Dictionary) -> PhysicalBone3D:
+	var cur := _lookup(logical_parents, bone)
+	var guard := 0
+	while cur != "" and guard < 16:
+		var b := skeleton.find_bone(cur)
+		if b >= 0 and by_bone.has(b):
+			return by_bone[b]
+		cur = _lookup(logical_parents, cur)
+		guard += 1
+	return null
+
+
+## Juntas cone entre ossos que o esqueleto não liga (pai lógico). Criadas em jogo, não ficam na cena.
+func _make_custom_joints() -> void:
+	for pb in _custom_joint:
+		var parent: PhysicalBone3D = _parent_pb.get(pb)
+		if parent == null:
+			continue
+		var bone_g := skeleton.global_transform * skeleton.get_bone_global_pose(_bone_idx[pb])
+		var j := ConeTwistJoint3D.new()
+		j.name = "Joint_" + pb.name
+		_sim.add_child(j)
+		# Eixo X da junta (twist) = direção do osso (Y do osso).
+		var y := bone_g.basis.y.normalized()
+		var z := bone_g.basis.z.normalized()
+		var x := y
+		var yy := z.cross(x).normalized()
+		var zz := x.cross(yy).normalized()
+		j.global_transform = Transform3D(Basis(x, yy, zz), bone_g.origin)
+		var swing := default_swing_deg
+		var twist := default_twist_deg
+		var sv = pb.get("joint_constraints/swing_span")
+		var tv = pb.get("joint_constraints/twist_span")
+		if sv != null and float(sv) > 0.0:
+			swing = float(sv)
+		if tv != null and float(tv) > 0.0:
+			twist = float(tv)
+		j.set_param(ConeTwistJoint3D.PARAM_SWING_SPAN, deg_to_rad(swing))
+		j.set_param(ConeTwistJoint3D.PARAM_TWIST_SPAN, deg_to_rad(twist))
+		j.exclude_nodes_from_collision = true
+		j.node_a = j.get_path_to(parent)
+		j.node_b = j.get_path_to(pb)
+		_joints.append(j)
+
+
+## Guarda, na pose da morte, onde cada seguidor está em relação ao seu osso físico.
+func _capture_followers() -> void:
+	_follow.clear()
+	if followers.is_empty():
+		return
+	var list := []
+	for b in skeleton.get_bone_count():
+		var bname := skeleton.get_bone_name(b)
+		var leader_name := _lookup(followers, bname)
+		if leader_name == "":
+			continue
+		var l := skeleton.find_bone(leader_name)
+		if l < 0 or l == b:
+			continue
+		var depth := 0
+		var p := skeleton.get_bone_parent(b)
+		while p >= 0:
+			depth += 1
+			p = skeleton.get_bone_parent(p)
+		var offset := skeleton.get_bone_global_pose(l).affine_inverse() * skeleton.get_bone_global_pose(b)
+		list.append({bone = b, leader = l, offset = offset, depth = depth})
+	list.sort_custom(func(a, c): return a.depth < c.depth)
+	_follow = list
+	if _follow.is_empty():
+		return
+	if _follow_mod == null:
+		_follow_mod = _FollowModifier.new()
+		_follow_mod.name = "RagdollFollowers"
+		_follow_mod.comp = self
+		skeleton.add_child(_follow_mod)   # depois do simulador: roda por último
+	_follow_mod.active = true
+
+
+## Seguidor vai junto com o líder; os filhos diretos dele mantêm a posição (ossos físicos não pulam).
+func _apply_followers() -> void:
+	if not _ragdolling:
+		return
+	for f: Dictionary in _follow:
+		var b: int = f.bone
+		var kids := skeleton.get_bone_children(b)
+		var keep := []
+		for k in kids:
+			keep.append(skeleton.get_bone_global_pose(k))
+		skeleton.set_bone_global_pose(b, skeleton.get_bone_global_pose(f.leader) * (f.offset as Transform3D))
+		for i in kids.size():
+			skeleton.set_bone_global_pose(kids[i], keep[i])

@@ -1,3 +1,4 @@
+@tool
 class_name HitReactionProfile
 extends Resource
 ## Parâmetros de "feel" da reação ao hit + tabelas do esqueleto padrão (Auto-Rig Pro / Dummy.glb).
