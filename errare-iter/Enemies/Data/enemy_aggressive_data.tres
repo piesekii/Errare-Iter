@@ -15,24 +15,7 @@ cooldown = 1.4
 
 [resource]
 script = ExtResource("1")
-id = &"soldier"
+id = &"ScavangerSavage"
+display_name = "Scavanger Savage"
+turn_speed_deg = 150.0
 attacks = Array[ExtResource("2")]([SubResource("Resource_atk")])
-engage_distance = 1.015
-damage_multiplier = null
-stagger_multiplier = null
-flee_health_ratio = null
-flee_safe_distance = null
-keep_distance_min = null
-keep_distance_max = null
-patrol_radius = null
-idle_time_min = null
-idle_time_max = null
-anim_idle = null
-anim_walk = null
-anim_run = null
-anim_hit = null
-anim_death = null
-anim_look_around = null
-corpse_time = null
-repath_interval = null
-straight_line_fallback = null

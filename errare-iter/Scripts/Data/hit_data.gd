@@ -32,6 +32,12 @@ var blocked: bool = false                 # defendido: dano reduzido
 var parried: bool = false                 # aparado: dano zero, nada chega ao alvo
 var guard_broken: bool = false            # a defesa quebrou neste golpe (faltou estamina)
 var blocked_damage: float = 0.0           # quanto de dano a defesa segurou
+var deflected: bool = false               # a arma do atacante ricocheteia (armadura, guarda do inimigo)
+
+# Armadura (ArmorPiece) e riposte
+var armor_damage: float = 0.0             # dano que foi para a armadura
+var armor_broken: bool = false            # este golpe quebrou uma peça de armadura
+var riposte: bool = false                 # golpe num inimigo atordoado (dano de riposte)
 
 # Preenchido pelo HealthComponent
 var killed: bool = false                  # true se ESTE golpe zerou a vida (escolha a animação de morte)

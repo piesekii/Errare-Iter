@@ -7,6 +7,7 @@ extends Node
 ## (ex.: arma instanciada dentro de BA_hand_r). Durante a janela de dano cada forma é varrida
 ## do frame anterior ao atual, como o MeleeController faz com os WeaponHitPoint do jogador.
 ## Sem WeaponHitbox o golpe NÃO causa dano (aviso no Output).
+## EnemyAttackData.hitbox_groups escolhe quais WeaponHitbox (pelo "group") o golpe usa; vazio = todas.
 
 signal started(attack: EnemyAttackData)
 signal hit_landed(hit: HitData)
@@ -132,16 +133,22 @@ func _try_recoil(space: PhysicsDirectSpaceState3D, q: PhysicsShapeQueryParameter
 ## Refeito a cada golpe, então trocar a arma em jogo funciona.
 func _collect_shapes() -> void:
 	_shapes.clear()
+	var groups: Array[StringName] = current.hitbox_groups if current != null else []
 	for n in enemy.find_children("*", "Area3D", true, false):
 		if not (n is WeaponHitbox or String(n.name).begins_with("weapon_hitbox")):
 			continue
+		if not groups.is_empty():
+			var g: StringName = n.group if n is WeaponHitbox else &""
+			if not groups.has(g):
+				continue
 		for c in n.find_children("*", "CollisionShape3D", true, false):
 			var cs := c as CollisionShape3D
 			if cs.shape != null and not cs.disabled:
 				_shapes.append(cs)
 	if _shapes.is_empty() and not _warned_no_hitbox:
 		_warned_no_hitbox = true
-		push_warning("Inimigo '%s': nenhum WeaponHitbox com CollisionShape3D; os golpes não vão causar dano." % enemy.name)
+		push_warning("Inimigo '%s': nenhum WeaponHitbox com CollisionShape3D%s; os golpes não vão causar dano." % [
+				enemy.name, (" no(s) grupo(s) %s" % [groups]) if not groups.is_empty() else ""])
 
 
 ## Transform sem escala (consultas de física ignoram escala; ela vai para a forma em _query_shape).

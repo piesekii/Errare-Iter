@@ -310,6 +310,8 @@ func _push(ctrl: OffHandController) -> void:
 			continue
 		done[target.get_instance_id()] = true
 		var dir := to.normalized() if to.length_squared() > 0.0001 else look
+		if target.has_method("shoved"):
+			target.shoved()   # drena a guarda do inimigo (EnemyGuard)
 		if target.has_method("apply_knockback"):
 			target.apply_knockback(dir * push_force, 0.0)
 		elif target is RigidBody3D:

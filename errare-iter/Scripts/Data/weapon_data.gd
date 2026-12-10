@@ -1,5 +1,6 @@
 @tool
 class_name WeaponData extends Resource
+
 ## Como algo é SEGURADO e USADO na mão: arma, tocha, vela, escudo... (ou o punho vazio: scene = null).
 ## A MÃO anima tudo (golpes, idle, sacar, guardar); a `scene` é só o modelo que gruda na mão.
 ## A identidade de inventário (nome, ícone, tamanho, ID) fica no HandItemData que aponta para cá;
@@ -10,6 +11,10 @@ enum HandUse {
 	OFF_HAND,   ## Só mão esquerda (vela, escudo, adaga curta).
 	EITHER,     ## Qualquer mão.
 }
+
+## Manejo: largura das barras de direção da mira (veja bar_width_deg()).
+enum Handling { EASY, MEDIUM, HARD, CUSTOM }
+const HANDLING_BAR_DEG := {Handling.EASY: 85.0, Handling.MEDIUM: 60.0, Handling.HARD: 35.0}
 
 @export var scene: PackedScene                 # modelo da arma; null = mão vazia
 ## Tipo da arma (lista em WeaponAnimCatalog.WEAPON_TYPES). Filtra as animações dos campos abaixo
@@ -24,6 +29,16 @@ enum HandUse {
 	set(value):
 		light_chain = value
 		_sync_attacks()
+
+@export_group("Manejo (mira direcional)")
+## Dificuldade da arma: largura das barras de direção em volta da mira. Fácil = barras largas (quase
+## emendadas); Difícil = barras estreitas com buracos. Clicar num buraco solta um golpe desajeitado.
+@export var handling: Handling = Handling.MEDIUM:
+	set(value):
+		handling = value
+		notify_property_list_changed()
+## Largura de cada barra (graus) quando o manejo é Personalizado. 90 = sem buracos.
+@export_range(10.0, 90.0, 1.0, "suffix:°") var custom_bar_width_deg: float = 60.0
 
 @export_group("Mão")
 ## Em que mão pode ir.
@@ -196,6 +211,9 @@ func _get_anim(player: AnimationPlayer, short_name: StringName) -> Animation:
 
 func _validate_property(property: Dictionary) -> void:
 	var pname := String(property.name)
+	if pname == "custom_bar_width_deg" and handling != Handling.CUSTOM:
+		property.usage = PROPERTY_USAGE_NO_EDITOR | PROPERTY_USAGE_STORAGE
+		return
 	if pname == "weapon_type":
 		WeaponAnimCatalog.apply_type_enum(property, weapon_type)
 	elif pname == "idle_animation" or pname == "draw_animation" or pname == "holster_animation":
@@ -216,3 +234,8 @@ func _set(property: StringName, value: Variant) -> bool:
 		&"id":                           # removido: o ID fica só no item (HandItemData)
 			return true
 	return false
+
+
+## Largura das barras de direção da mira (graus), pelo manejo.
+func bar_width_deg() -> float:
+	return custom_bar_width_deg if handling == Handling.CUSTOM else float(HANDLING_BAR_DEG[handling])

@@ -1,3 +1,4 @@
+@tool
 class_name EnemyAttackData
 extends Resource
 ## Um golpe de inimigo. O cérebro (BehaviorTree) só pede "ataque"; QUAL golpe sai e como ele machuca vem daqui.
@@ -21,6 +22,11 @@ extends Resource
 ## Golpes pesados com valor baixo deixam o player contornar o inimigo.
 @export var turn_speed_deg: float = -1.0
 
+@export_group("Arma (WeaponHitbox)")
+## Quais WeaponHitbox este golpe usa, pelo campo "group" delas (ex.: "espada", "pe_direito").
+## Vazio = todas as WeaponHitbox do inimigo.
+@export var hitbox_groups: Array[StringName] = []
+
 @export_group("Alcance do acerto")
 ## Distância à frente do inimigo onde fica o centro do acerto.
 @export var reach: float = 1.2
@@ -35,6 +41,10 @@ extends Resource
 @export var knockback_force: float = 4.0
 @export var launch_force: float = 0.0
 @export var stagger_time: float = 0.4
+
+@export_group("Direção")
+## Direção do golpe (telegrafada pela própria animação). Usada pelo escudo/feedback do player.
+@export var direction: AttackData.Direction = AttackData.Direction.ANY
 
 @export_group("Recoil (parede)")
 ## A arma bater numa parede durante a janela de dano cancela o golpe e atordoa o inimigo.
@@ -63,6 +73,23 @@ extends Resource
 var _attack_data: AttackData
 
 ## AttackData equivalente (o HitReceiver/HitData esperam esse formato). Criado uma vez só.
+# Listas do editor (preenchidas pelo EnemyData dono); não são salvas.
+var editor_anims := PackedStringArray()
+var editor_groups := PackedStringArray()
+
+
+func _validate_property(property: Dictionary) -> void:
+	if not Engine.is_editor_hint():
+		return
+	match property.name:
+		&"animation":
+			var names := editor_anims if not editor_anims.is_empty() else EnemyAnimList.last_anims
+			EnemyAnimList.make_dropdown(property, names, animation)
+		&"hitbox_groups":
+			var groups := editor_groups if not editor_groups.is_empty() else EnemyAnimList.last_groups
+			EnemyAnimList.make_array_dropdown(property, groups)
+
+
 func to_attack_data() -> AttackData:
 	if _attack_data == null:
 		_attack_data = AttackData.new()
@@ -73,4 +100,5 @@ func to_attack_data() -> AttackData:
 		_attack_data.stagger_time = stagger_time
 		_attack_data.hit_radius = radius
 		_attack_data.backstab_multiplier = 1.0   # bônus de costas é mecânica do jogador, não do inimigo
+		_attack_data.direction = direction
 	return _attack_data

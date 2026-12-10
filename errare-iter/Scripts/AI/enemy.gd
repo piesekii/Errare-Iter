@@ -45,6 +45,8 @@ var _hurt_player: AudioStreamPlayer3D
 var _critical_player: AudioStreamPlayer3D
 var _last_index := {}   # lista de sons -> último índice sorteado
 var stagger: float = 0.0
+## Tempo restante de stun (StunFX): o próximo golpe do player vira riposte.
+var stun_left: float = 0.0
 var is_dead := false
 
 var _knock := Vector3.ZERO
@@ -100,6 +102,9 @@ func _ready() -> void:
 	_critical_player = AudioStreamPlayer3D.new()   # separado: toca junto com o hurt
 	_critical_player.name = "CriticalSound"
 	add_child(_critical_player)
+	var receiver := HitReceiver.find_for(self)
+	if receiver:
+		receiver.add_guard(_riposte_guard)
 
 
 func _first(root: Node, type_name: String) -> Node:
@@ -377,12 +382,32 @@ func stun(time: float) -> void:
 		attacker.cancel()
 	var st := time * data.stagger_multiplier
 	stagger = maxf(stagger, st)
+	stun_left = maxf(stun_left, st)
 	var anim := data.anim_stunned
 	if anim == &"":
 		anim = data.anim_parried if data.anim_parried != &"" else data.anim_hit
 	_play(anim, true)
 	StunFX.stars(self, stagger, data.stun_stars_height)
 	staggered.emit(st)
+
+
+## Riposte: o primeiro golpe do player num inimigo atordoado é crítico (EnemyData.riposte_multiplier).
+func _riposte_guard(hit: HitData) -> void:
+	if stun_left <= 0.0 or is_dead or hit.blocked or not (hit.attacker is Player):
+		return
+	hit.damage *= data.riposte_multiplier
+	hit.critical = true
+	hit.riposte = true
+	stun_left = 0.0   # um riposte por stun
+	if GlobalInventory.inventory:
+		GlobalInventory.inventory.notify("Riposte em %s!" % data.get_display_name(), "", 0.0, &"parried")
+
+
+## Empurrão do escudo do player: drena a guarda (EnemyGuard), se houver.
+func shoved() -> void:
+	for c in get_children():
+		if c is EnemyGuard:
+			c.shoved()
 
 
 ## O golpe atual pode ser aparado?
@@ -479,6 +504,7 @@ func _physics_process(delta: float) -> void:
 	_publish_blackboard()
 
 	stagger = maxf(stagger - delta, 0.0)
+	stun_left = maxf(stun_left - delta, 0.0)
 	_knock = _knock.move_toward(Vector3.ZERO, data.knockback_friction * delta)
 
 	var want := _intent

@@ -53,10 +53,22 @@ enum State { IDLE, ATTACKING, SWITCHING, CHARGING, RECOIL }
 @export var hitstop_time_scale: float = 0.05
 
 @export_group("Ataque direcional (mouse)")
-## Quanto o mouse precisa andar (pixels, recentes) para escolher uma direção. Abaixo disso = estocada.
-@export var aim_deadzone_px: float = 10.0
-## Por quanto tempo o movimento do mouse "conta" (segundos). Menor = precisa mover logo antes do clique.
-@export var aim_memory_time: float = 0.15
+## Cursor solto (estilo Mordhau): o mouse move um pontinho dentro de um círculo em volta da mira e ele
+## volta devagar para o centro. O golpe sai na direção da barra em que o pontinho está no clique.
+## Quanto o cursor anda por pixel de mouse (1 = borda do círculo).
+@export var cursor_sensitivity: float = 0.025
+## Velocidade com que o cursor volta ao centro (raios por segundo).
+@export var cursor_return_speed: float = 1.6
+## Raio da zona da estocada no centro (fração do círculo).
+@export_range(0.05, 0.9) var stab_zone: float = 0.35
+
+@export_group("Golpe desajeitado (cursor fora das barras)")
+## Clicar num buraco entre as barras solta o golpe da barra mais próxima, porém fraco.
+@export_range(0.0, 1.0) var clumsy_damage_multiplier: float = 0.6
+## Velocidade da animação do golpe desajeitado.
+@export_range(0.1, 1.0) var clumsy_speed_multiplier: float = 0.75
+## Golpe desajeitado não encadeia combo.
+@export var clumsy_breaks_combo: bool = true
 ## Retícula com os tracinhos das direções. Vazio = sem retícula.
 @export var direction_reticle_scene: PackedScene = preload("res://Assets/UI/HUD/directional_reticle.tscn")
 
@@ -93,8 +105,10 @@ var _switch_token: int = 0
 var _shape := SphereShape3D.new()
 var _hitstop_token: int = 0
 var _recoil_timer := 0.0
-var _aim := Vector2.ZERO              # movimento recente do mouse (decai com aim_memory_time)
+var _cursor := Vector2.ZERO           # cursor solto da mira (comprimento 0..1; y para baixo)
 var _pressed_dir: int = AttackData.Direction.STAB   # direção no momento do clique
+var _pressed_clumsy := false         # clique fora das barras
+var _clumsy := false                 # o golpe em andamento é desajeitado
 var _last_attack: AttackData
 var _charge_attack: AttackData
 var _reticle: Control
@@ -363,7 +377,7 @@ func _play_idle(blend: float = 0.1) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		_aim += (event as InputEventMouseMotion).relative
+		_cursor = (_cursor + (event as InputEventMouseMotion).relative * cursor_sensitivity).limit_length(1.0)
 	if attack_action == &"":
 		return
 	if event.is_action_pressed(attack_action):
@@ -374,7 +388,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Equivale a apertar o botão de ataque (bufferizado; segurar carrega, se a arma permitir).
 func press_attack() -> void:
-	_pressed_dir = aimed_direction()   # direção decidida NO clique (mesmo se o golpe sair depois, no combo)
+	var aim := aim_result()   # direção decidida NO clique (mesmo se o golpe sair depois, no combo)
+	_pressed_dir = aim.dir
+	_pressed_clumsy = aim.clumsy
 	_buffer_timer = input_buffer_time
 	_attack_held = true
 
@@ -399,7 +415,7 @@ func play_idle(blend: float = 0.1) -> void:
 
 func _physics_process(delta: float) -> void:
 	_buffer_timer = maxf(_buffer_timer - delta, 0.0)
-	_aim *= exp(-delta / maxf(aim_memory_time, 0.01))
+	_cursor = _cursor.move_toward(Vector2.ZERO, cursor_return_speed * delta)
 	if weapon == null or weapon.light_chain.is_empty():
 		return
 
@@ -527,14 +543,42 @@ func available_directions() -> Array[int]:
 	return out
 
 
-## Direção que o mouse aponta agora (movimento recente). Abaixo da zona morta = STAB.
-## Mover para a esquerda = golpe da esquerda; para cima = por cima; para baixo = por baixo.
+## Ângulo central (graus, 0 = direita, 90 = cima) de cada barra de direção.
+const DIRECTION_ANGLE := {
+	AttackData.Direction.RIGHT: 0.0, AttackData.Direction.OVERHEAD: 90.0,
+	AttackData.Direction.LEFT: 180.0, AttackData.Direction.UNDERHAND: 270.0,
+}
+
+
+## Onde o cursor solto está: {dir, clumsy}. Centro = estocada; dentro de uma barra = aquela direção;
+## num buraco entre barras = a barra mais próxima, com clumsy = true (golpe desajeitado).
+func aim_result() -> Dictionary:
+	if _cursor.length() < stab_zone:
+		return {"dir": AttackData.Direction.STAB, "clumsy": false}
+	var dirs := available_directions().filter(func(d): return DIRECTION_ANGLE.has(d))
+	if dirs.is_empty():
+		return {"dir": AttackData.Direction.STAB, "clumsy": false}
+	var ang := rad_to_deg(atan2(-_cursor.y, _cursor.x))
+	var half := (weapon.bar_width_deg() if weapon else 60.0) * 0.5
+	var best: int = dirs[0]
+	var best_diff := 999.0
+	for d in dirs:
+		var diff := absf(angle_difference(deg_to_rad(ang), deg_to_rad(DIRECTION_ANGLE[d])))
+		diff = rad_to_deg(diff)
+		if diff < best_diff:
+			best_diff = diff
+			best = d
+	return {"dir": best, "clumsy": best_diff > half}
+
+
+## Direção que o cursor aponta agora (veja aim_result).
 func aimed_direction() -> int:
-	if _aim.length() < aim_deadzone_px:
-		return AttackData.Direction.STAB
-	if absf(_aim.x) >= absf(_aim.y):
-		return AttackData.Direction.LEFT if _aim.x < 0.0 else AttackData.Direction.RIGHT
-	return AttackData.Direction.OVERHEAD if _aim.y < 0.0 else AttackData.Direction.UNDERHAND
+	return aim_result().dir
+
+
+## Posição do cursor solto (comprimento 0..1, y para baixo). Usado pela retícula.
+func cursor_position() -> Vector2:
+	return _cursor
 
 
 ## Golpe que sai agora: sem direção = o próximo da lista; com direção = sorteado entre os da direção
@@ -584,14 +628,16 @@ func _update_reticle() -> void:
 	_reticle.visible = show
 	if show and _reticle.has_method(&"set_state"):
 		var avail := available_directions()
-		var aimed := aimed_direction()
-		if not avail.has(aimed):
-			aimed = AttackData.Direction.STAB   # direção sem golpe cai na estocada (igual ao clique)
+		var aim := aim_result()
+		var aimed: int = aim.dir
+		var clumsy: bool = aim.clumsy
 		if state == State.ATTACKING and current_attack:
 			aimed = current_attack.direction   # mostra o golpe em andamento
+			clumsy = _clumsy
 		elif state == State.CHARGING and _charge_attack:
 			aimed = _charge_attack.direction
-		_reticle.set_state(avail, aimed)
+			clumsy = _pressed_clumsy
+		_reticle.set_state(avail, aimed, _cursor, weapon.bar_width_deg(), stab_zone, clumsy)
 
 ## `charged` = saiu de uma carga (a estamina já foi gasta aos poucos, não zera). `power` multiplica dano e empurrão.
 func _start_attack_data(attack: AttackData, index: int, charged: bool, power: float) -> void:
@@ -606,9 +652,11 @@ func _start_attack_data(attack: AttackData, index: int, charged: bool, power: fl
 	_hit_phase = 0
 	_already_hit.clear()
 	_hit_reactive_this_swing = false
+	_clumsy = _pressed_clumsy and is_directional()
+	_pressed_clumsy = false
 	_shape.radius = current_attack.hit_radius
 	animation_player.play(attack_anim, current_attack.blend_in,
-			current_attack.speed * weapon.attack_speed)
+			current_attack.speed * weapon.attack_speed * (clumsy_speed_multiplier if _clumsy else 1.0))
 	attack_started.emit(current_attack)
 
 func _update_attack() -> void:
@@ -623,7 +671,8 @@ func _update_attack() -> void:
 			_hit_phase = 2
 
 	# Chain: input bufferizado dentro da janela dispara o próximo golpe.
-	if _buffer_timer > 0.0 and t >= current_attack.chain_open and t <= current_attack.chain_close:
+	if _buffer_timer > 0.0 and t >= current_attack.chain_open and t <= current_attack.chain_close \
+			and not (_clumsy and clumsy_breaks_combo):
 		var next := combo_index + 1
 		if next < weapon.light_chain.size():
 			_attack_or_charge(next)
@@ -697,6 +746,8 @@ func _sweep() -> void:
 			for key in candidates:
 				_already_hit[key] = true
 				_apply_hit(candidates[key].col, p, motion)
+				if state != State.ATTACKING:
+					return   # ricocheteou: o golpe acabou aqui
 	_last_points = current
 
 ## Identifica "quem" foi atingido: o HitReceiver (se houver) ou o próprio collider.
@@ -760,7 +811,8 @@ func _apply_hit(col: Node, sample_pos: Vector3, motion: Vector3) -> void:
 	hit.point = point
 	hit.normal = normal
 	hit.angle_factor = angle_factor
-	hit.damage = atk.damage * weapon.damage_multiplier * angle_factor * _power * outgoing_damage_multiplier
+	hit.damage = atk.damage * weapon.damage_multiplier * angle_factor * _power * outgoing_damage_multiplier \
+			* (clumsy_damage_multiplier if _clumsy else 1.0)
 	hit.knockback = (dir * atk.knockback_force + Vector3.UP * atk.launch_force) \
 			* weapon.knockback_multiplier * angle_factor * _power
 	hit.stagger_time = atk.stagger_time
@@ -773,7 +825,9 @@ func _apply_hit(col: Node, sample_pos: Vector3, motion: Vector3) -> void:
 		_hit_reactive_this_swing = true
 		_hitstop(atk.hitstop)
 	hit_landed.emit(hit)
-	if not hit.reactive and _should_recoil(col, normal):
+	if hit.deflected and state == State.ATTACKING:
+		_recoil(point, normal, 0.0, false)   # armadura/guarda: a arma volta, sem atordoar
+	elif not hit.reactive and _should_recoil(col, normal):
 		_recoil(point, normal)
 
 
@@ -800,7 +854,8 @@ static func is_world_geometry(col: Node) -> bool:
 
 
 ## A arma volta para trás, faísca, e o dono fica atordoado (StunFX).
-func _recoil(point: Vector3, normal: Vector3) -> void:
+## `stun_time` < 0 = recoil_stun_time do golpe; 0 = só volta, sem stun. `fx` = faísca + som aqui.
+func _recoil(point: Vector3, normal: Vector3, stun_time := -1.0, fx := true) -> void:
 	var atk := current_attack
 	state = State.RECOIL
 	_hit_phase = 2
@@ -809,10 +864,13 @@ func _recoil(point: Vector3, normal: Vector3) -> void:
 	var anim := weapon.anim_name(atk.animation)
 	if animation_player.current_animation == anim:
 		animation_player.play(anim, -1, -recoil_rewind_speed)
-	StunFX.impact(self, point, normal, recoil_sounds if not recoil_sounds.is_empty() else [], recoil_volume_db)
+	if fx:
+		StunFX.impact(self, point, normal, recoil_sounds if not recoil_sounds.is_empty() else [], recoil_volume_db)
 	_hitstop(atk.hitstop)
 	recoiled.emit(point, normal)
-	StunFX.stun(owner_body, atk.recoil_stun_time)
+	var t := atk.recoil_stun_time if stun_time < 0.0 else stun_time
+	if t > 0.0:
+		StunFX.stun(owner_body, t)
 
 
 ## Cancela golpe/carga em andamento (ex.: o dono foi atordoado). O recoil termina sozinho.

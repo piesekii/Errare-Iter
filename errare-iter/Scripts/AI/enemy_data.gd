@@ -1,3 +1,4 @@
+@tool
 class_name EnemyData
 extends Resource
 ## Os NÚMEROS de um inimigo. O mesmo cérebro (BehaviorTree) serve para vários inimigos: o que muda é este .tres.
@@ -44,6 +45,12 @@ extends Resource
 @export var idle_time_max: float = 3.5
 
 @export_group("Animações")
+## Cena do inimigo (.tscn ou .glb) com o AnimationPlayer. Só serve para o EDITOR: os campos de
+## animação abaixo (e os dos golpes) viram uma lista para escolher. Não muda nada no jogo.
+@export var animation_source: PackedScene:
+	set(v):
+		animation_source = v
+		notify_property_list_changed()
 @export var anim_idle: StringName = &"Idle"
 @export var anim_walk: StringName = &"Walk"
 @export var anim_run: StringName = &"Run"
@@ -54,6 +61,8 @@ extends Resource
 @export var anim_stunned: StringName = &""
 ## Altura das estrelinhas de atordoado acima da origem do inimigo.
 @export var stun_stars_height: float = 1.8
+## Golpe do player num inimigo atordoado (parry, guarda quebrada...) = riposte: dano x este valor.
+@export var riposte_multiplier: float = 2.5
 @export var anim_death: StringName = &"Death"
 @export var anim_look_around: StringName = &""
 
@@ -78,6 +87,27 @@ extends Resource
 @export var repath_interval: float = 0.3
 ## Sem NavigationRegion3D no nível, anda em linha reta (útil para testar). Desligue para exigir navmesh.
 @export var straight_line_fallback: bool = true
+
+
+func _validate_property(property: Dictionary) -> void:
+	if not Engine.is_editor_hint():
+		return
+	var pname := String(property.name)
+	if pname.begins_with("anim_") and property.type == TYPE_STRING_NAME:
+		EnemyAnimList.make_dropdown(property, _editor_info().anims, get(pname))
+
+
+## Lê a cena de origem e passa a lista para os golpes (dropdown deles).
+func _editor_info() -> Dictionary:
+	var info := EnemyAnimList.read_scene(animation_source)
+	if not info.anims.is_empty():
+		EnemyAnimList.last_anims = info.anims
+		EnemyAnimList.last_groups = info.groups
+	for a in attacks:
+		if a != null:
+			a.editor_anims = info.anims
+			a.editor_groups = info.groups
+	return info
 
 
 func get_display_name() -> String:

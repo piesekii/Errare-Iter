@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://hdwpabxo1qc3"]
+
+[ext_resource type="PackedScene" uid="uid://bitxm4wj6nj84" path="res://Enemies/ScavangerUndeadSavage/GLB/ScavangerSavage.glb" id="1_gjfoo"]
+
+[node name="ScavangerSavage" type="Node3D" unique_id=461372613]
+
+[node name="ScavangerSavageAjusteTamanho" type="Node3D" parent="." unique_id=19602255]
+transform = Transform3D(0.27, 0, 0, 0, 0.27, 0, 0, 0, 0.27, 3.1987524, 0.085532814, 0)
+
+[node name="ScavangerSavage" parent="ScavangerSavageAjusteTamanho" unique_id=972654502 instance=ExtResource("1_gjfoo")]

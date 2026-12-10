@@ -8,6 +8,10 @@ class_name WeaponHitbox extends Area3D
 ## Ajuste o TAMANHO pela forma (raio, altura...), não pelo scale do nó: consultas de física ignoram escala.
 ## Compatível com nome: Area3D chamada "weapon_hitbox*" também vale.
 
+## Grupo desta área (ex.: "espada", "escudo", "pe_direito"). Cada golpe (EnemyAttackData.hitbox_groups)
+## escolhe quais grupos usa. Vazio = só entra em golpes que usam todas as áreas.
+@export var group: StringName = &""
+
 
 func _ready() -> void:
 	monitoring = false

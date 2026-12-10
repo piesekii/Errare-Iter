@@ -24,3 +24,7 @@ func apply_part_modifiers(hit: HitData) -> void:
 	
 	if bonus_stun_chance > 0.0 and randf() <= bonus_stun_chance:
 		hit.stagger_time = maxf(hit.stagger_time, bonus_stun_duration)
+	# Armadura nesta parte (ArmorPiece filho): ricocheteia, absorve e pode quebrar.
+	var armor := ArmorPiece.find_on(self)
+	if armor:
+		armor.absorb(hit)
