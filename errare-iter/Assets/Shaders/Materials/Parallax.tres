@@ -1,7 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://crip3oonni8em"]
 
 [ext_resource type="Shader" uid="uid://bxxftf1pqt5i6" path="res://Assets/Shaders/ParallaxHole.gdshader" id="1_q3g7n"]
-[ext_resource type="Texture2D" uid="uid://d3nd2ubtv6xfn" path="res://Textures/T_RustMetal_01.jpg" id="2_p582a"]
+[ext_resource type="Texture2D" uid="uid://d3nd2ubtv6xfn" path="res://Assets/Blends/textures/T_RustMetal_01.jpg" id="2_p582a"]
 
 [resource]
 render_priority = 0

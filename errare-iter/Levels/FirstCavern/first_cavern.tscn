@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c8noy80tq7kds"]
 
-[ext_resource type="PackedScene" uid="uid://cmtge80a24b0t" path="res://Levels/FirstCavern/FirstCavern.blend" id="1_fxqwl"]
+[ext_resource type="PackedScene" uid="uid://cmtge80a24b0t" path="res://Assets/Blends/FirstCavern.blend" id="1_fxqwl"]
 [ext_resource type="PackedScene" uid="uid://cqdwk51ip0enc" path="res://Levels/Assets/Interactables/rose dead body/rose_dead_body.tscn" id="1_jsdw0"]
 [ext_resource type="PackedScene" uid="uid://bxai0tougsw4o" path="res://Player/player.tscn" id="2_d5p5w"]
 [ext_resource type="Material" uid="uid://0fb206pldg5n" path="res://Assets/Shaders/Materials/PaintingShaderCave.tres" id="2_o5bvo"]
@@ -192,10 +192,10 @@ freeze = true
 
 [node name="FirstCavern" parent="." unique_id=1145575652 instance=ExtResource("1_fxqwl")]
 
-[node name="OmniLight3D4" parent="FirstCavern/sm-GlowingShelfMushroom35" parent_id_path=PackedInt32Array(1145575652, 141119570) index="4" unique_id=287765889]
+[node name="OmniLight3D4" parent="FirstCavern/sm-GlowingShelfMushroom35" parent_id_path=PackedInt32Array(1145575652, 646132664) index="4" unique_id=287765889]
 transform = Transform3D(0.8092984, -7.450581e-09, -1.3411045e-07, 3.7252903e-09, 0.8092986, -2.7939677e-09, 1.3411045e-07, -9.313226e-10, 0.8092985, -1.545021, 0.70716, 0.89456415)
 
-[node name="SM_CavernMesh" parent="FirstCavern" index="104" unique_id=474767655]
+[node name="SM_CavernMesh" parent="FirstCavern" index="104" unique_id=244268747]
 surface_material_override/0 = ExtResource("2_o5bvo")
 
 [node name="Player" parent="." unique_id=1380664325 instance=ExtResource("2_d5p5w")]

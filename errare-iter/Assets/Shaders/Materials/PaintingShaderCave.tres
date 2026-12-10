@@ -1,7 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://0fb206pldg5n"]
 
 [ext_resource type="Shader" uid="uid://bs4ckdatgnqy3" path="res://Assets/Shaders/Painting.gdshader" id="1_a2rv1"]
-[ext_resource type="Texture2D" uid="uid://c1f5r5cww8qmi" path="res://Textures/T_Cavern002.png" id="2_irbr2"]
+[ext_resource type="Texture2D" uid="uid://c1f5r5cww8qmi" path="res://Assets/Blends/textures/T_Cavern002.png" id="2_irbr2"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_i3pvf"]
 

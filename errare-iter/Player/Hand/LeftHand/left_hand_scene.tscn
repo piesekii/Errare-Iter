@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dd4bbg0bqy6hl" path="res://Player/Hand/LeftHand/GLB/LeftHand.glb" id="1_02qyr"]
 [ext_resource type="Script" uid="uid://ccjnhq6277u5w" path="res://Scripts/Tools/clip_fix.gd" id="1_4fte6"]
 [ext_resource type="Shader" uid="uid://bs4ckdatgnqy3" path="res://Assets/Shaders/Painting.gdshader" id="2_4fte6"]
-[ext_resource type="Texture2D" uid="uid://b78fjm6bf7870" path="res://Textures/T_RightHandV3-Dithered.png" id="3_fsbgt"]
+[ext_resource type="Texture2D" uid="uid://b78fjm6bf7870" path="res://Assets/Blends/textures/T_RightHandV3-Dithered.png" id="3_fsbgt"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_v15fa"]
 noise_type = 2

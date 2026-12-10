@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bodv6h7a6o6ju"]
 
 [ext_resource type="PackedScene" uid="uid://gnmnci1dql1i" path="res://Player/Hand/LeftHand/Equipament/Shield/GLB/RustedShield.glb" id="1_ysu6g"]
-[ext_resource type="Texture2D" uid="uid://bp04kjuvx0ka4" path="res://Textures/RustedShieldBaked-DitheredV3.png" id="2_qaaju"]
+[ext_resource type="Texture2D" uid="uid://bp04kjuvx0ka4" path="res://Assets/Blends/textures/RustedShieldBaked-DitheredV3.png" id="2_qaaju"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g7b3e"]
 albedo_texture = ExtResource("2_qaaju")

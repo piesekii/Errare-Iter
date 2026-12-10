@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bdocbgbtuu8of"]
 
 [ext_resource type="PackedScene" uid="uid://cb45by1veno1o" path="res://Player/Hand/LeftHand/Equipament/HandCandle/GLB/HandCandle.glb" id="1_j6b2e"]
-[ext_resource type="Texture2D" uid="uid://bsm3lc2b3q2vk" path="res://Textures/VelaColorBaked-Dithered.png" id="2_nu47c"]
+[ext_resource type="Texture2D" uid="uid://bsm3lc2b3q2vk" path="res://Assets/Blends/textures/VelaColorBaked-Dithered.png" id="2_nu47c"]
 [ext_resource type="Texture2D" uid="uid://ddwuxb0hnhv15" path="res://Levels/FirstCavern/textures/Ucupaint-Vela Metallic.png" id="3_ejjgt"]
 [ext_resource type="Script" uid="uid://cchau30b787gs" path="res://Scripts/Classes/weapon_hitpoint.gd" id="4_nu47c"]
 

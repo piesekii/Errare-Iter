@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b0jj3svh4ouw0"]
 
 [ext_resource type="PackedScene" uid="uid://d3bh53rtabxg5" path="res://Player/Hand/LeftHand/Equipament/Shuriken/GLB/Shuriken.glb" id="1_nh2xe"]
-[ext_resource type="Texture2D" uid="uid://bi1s8qek4kub1" path="res://Textures/ShurikenColor-Dithered.png" id="2_sx35f"]
+[ext_resource type="Texture2D" uid="uid://bi1s8qek4kub1" path="res://Assets/Blends/textures/ShurikenColor-Dithered.png" id="2_sx35f"]
 [ext_resource type="Script" uid="uid://cchau30b787gs" path="res://Scripts/Classes/weapon_hitpoint.gd" id="3_xr00m"]
 [ext_resource type="Script" uid="uid://bcl0k8h1yv7u6" path="res://Scripts/Classes/weapon_grip.gd" id="4_y5ccl"]
 

@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://dp43gas8b7wn" path="res://Scripts/AI/enemy_attack_data.gd" id="2_8iw0c"]
 [ext_resource type="AudioStream" uid="uid://b2mkot12m05wv" path="res://Assets/Sounds/BoneSnap4.wav" id="3_4jp8f"]
 [ext_resource type="AudioStream" uid="uid://se4rp6fc80le" path="res://Assets/Sounds/InsectCall2(1).wav" id="3_fl2pf"]
-[ext_resource type="Texture2D" uid="uid://dh3ktkg75ulrw" path="res://Textures/T_ScavangeBug Color.png" id="3_t7fnc"]
+[ext_resource type="Texture2D" uid="uid://dh3ktkg75ulrw" path="res://Assets/Blends/textures/T_ScavangeBug Color.png" id="3_t7fnc"]
 [ext_resource type="Script" uid="uid://b0f6q0soa6qgj" path="res://Scripts/AI/enemy_data.gd" id="3_uoe76"]
 [ext_resource type="AudioStream" uid="uid://c1ogfy5jt6nsu" path="res://Assets/Sounds/InsectCall2.wav" id="4_4jp8f"]
 [ext_resource type="Script" uid="uid://bdhk4bmwao6xe" path="res://Scripts/Classes/hurtbox_part.gd" id="4_t7fnc"]

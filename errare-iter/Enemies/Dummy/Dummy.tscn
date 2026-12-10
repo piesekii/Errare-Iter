@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://idhkn7qrtdjx"]
 
-[ext_resource type="PackedScene" uid="uid://deibd03qov6wy" path="res://Enemies/Dummy/Blend/Dummy.blend" id="1_sraua"]
+[ext_resource type="PackedScene" uid="uid://deibd03qov6wy" path="res://Assets/Blends/Dummy.blend" id="1_sraua"]
 [ext_resource type="Script" uid="uid://c4vwmvbvh16d" path="res://Scripts/AI/enemy.gd" id="1_tajgd"]
 [ext_resource type="Script" uid="uid://dp44iselawyo1" path="res://Scripts/Components/hit_receiver_component.gd" id="2_8y06q"]
 [ext_resource type="Resource" uid="uid://d0fsruoa1nnl8" path="res://Enemies/Data/enemy_aggressive_data.tres" id="2_b6glk"]
@@ -701,7 +701,7 @@ body_offset = Transform3D(3.6985157, 0, -5.293956e-23, 3.970467e-23, 3.698516, 3
 mass = 0.58762085
 bone_name = "neck.x"
 joint_constraints/swing_span = 30.0
-joint_constraints/twist_span = 9.999999
+joint_constraints/twist_span = 9.999998
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -774,7 +774,7 @@ body_offset = Transform3D(3.6985164, -1.7881393e-07, 5.9604645e-08, 1.1920929e-0
 mass = 0.55740833
 bone_name = "hand.l"
 joint_constraints/swing_span = 30.0
-joint_constraints/twist_span = 9.999999
+joint_constraints/twist_span = 9.999998
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -791,7 +791,7 @@ body_offset = Transform3D(3.6985164, -2.3841858e-07, 2.1234155e-07, -1.1920929e-
 mass = 0.55740833
 bone_name = "hand.r"
 joint_constraints/swing_span = 30.0
-joint_constraints/twist_span = 9.999999
+joint_constraints/twist_span = 9.999998
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
