@@ -3,6 +3,19 @@ class_name AttackData extends Resource
 ## Um golpe individual. Um combo é uma lista de AttackData dentro da WeaponData.
 ## Use UM AttackData por arma (para reaproveitar, clique em "Make Unique"): o tipo da arma vem do WeaponData dono.
 
+## Direção do golpe escolhida pelo mouse (estilo Mordhau/Chivalry). Ex.: LEFT = começa na esquerda e vai
+## para a direita (mova o mouse para a esquerda e clique). STAB = clicar sem mover o mouse.
+## ANY = sem direção (combo antigo, na ordem da lista).
+enum Direction { ANY, LEFT, RIGHT, OVERHEAD, UNDERHAND, STAB }
+
+@export_group("Direção (mouse)")
+## Direção que escolhe este golpe. Se a arma tiver golpes com direção, cada clique sorteia um golpe da
+## direção apontada pelo mouse; a retícula mostra um tracinho para cada direção disponível.
+@export var direction: Direction = Direction.ANY
+## Limite de giro da câmera do começo do golpe até o fim do dano (graus/s). Dá para acelerar ou
+## atrasar o golpe girando o mouse, sem girar instantaneamente. 0 = sem limite.
+@export var turn_cap_deg: float = 10.0
+
 @export_group("Animação")
 ## Tipo da arma dona deste golpe. Preenchido pelo WeaponData (somente leitura):
 ## é ele que filtra a lista de animações abaixo.
@@ -45,6 +58,7 @@ class_name AttackData extends Resource
 @export_group("Ângulo do golpe")
 ## Direção do golpe no espaço da CÂMERA: +X direita, +Y cima, -Z frente.
 ## Jab reto = (0,0,-1) | gancho direito→esquerda = (-1,0,-0.3) | uppercut = (0,1,-0.5)
+## Com `direction` definida e este valor no padrão (0,0,-1), usa o vetor da direção automaticamente.
 @export var swing_direction: Vector3 = Vector3(0, 0, -1)
 ## 0 = usa só swing_direction, 1 = usa só o movimento real da mão.
 @export_range(0.0, 1.0) var motion_influence: float = 1.0
@@ -85,3 +99,15 @@ func _validate_property(property: Dictionary) -> void:
 		property.usage |= PROPERTY_USAGE_READ_ONLY   # quem manda é o WeaponData
 	elif pname == "animation" and WeaponAnimCatalog.active():
 		WeaponAnimCatalog.apply_enum(property, weapon_type, animation)
+
+
+## Direção do golpe no espaço da câmera, considerando `direction` (veja swing_direction).
+func get_swing_direction() -> Vector3:
+	if swing_direction != Vector3(0, 0, -1):
+		return swing_direction
+	match direction:
+		Direction.LEFT: return Vector3(1, 0, -0.3)        # da esquerda para a direita
+		Direction.RIGHT: return Vector3(-1, 0, -0.3)
+		Direction.OVERHEAD: return Vector3(0, -1, -0.3)   # de cima para baixo
+		Direction.UNDERHAND: return Vector3(0, 1, -0.3)
+	return swing_direction

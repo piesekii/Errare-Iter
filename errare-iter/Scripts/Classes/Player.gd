@@ -142,13 +142,23 @@ func _process(delta: float) -> void:
 	#RenderingServer.global_shader_parameter_set("player_pos", global_position)
 	_update_camera_shake(delta)
 	_update_attack_slowdown()
+	_update_turn_cap(delta)
 	_update_stun(delta)
 	_apply_camera_rotation()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
-		rotate_y(-event.relative.x * mouse_sensitivity)
-		head.rotate_x(-event.relative.y * mouse_sensitivity)
+		var yaw: float = -event.relative.x * mouse_sensitivity
+		var pitch: float = -event.relative.y * mouse_sensitivity
+		if _turn_cap_active:
+			# Turn cap: durante o golpe a câmera gira no máximo X graus/s (o excesso é descartado).
+			# Girar o mouse acelera ou atrasa o golpe (accel/drag) sem virar instantaneamente.
+			yaw = clampf(yaw, -_yaw_budget, _yaw_budget)
+			pitch = clampf(pitch, -_pitch_budget, _pitch_budget)
+			_yaw_budget -= absf(yaw)
+			_pitch_budget -= absf(pitch)
+		rotate_y(yaw)
+		head.rotate_x(pitch)
 		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-89), deg_to_rad(89))
 
 	if Input.is_action_just_pressed("drop_item"):
@@ -294,6 +304,19 @@ func _find_melee() -> MeleeController:
 		if (m as MeleeController).owner_body == self:
 			return m
 	return found[0] as MeleeController if not found.is_empty() else null
+
+
+var _turn_cap_active := false
+var _yaw_budget := 0.0
+var _pitch_budget := 0.0
+
+## Orçamento de giro do próximo frame, pelo turn_cap_deg do golpe em andamento (AttackData).
+func _update_turn_cap(delta: float) -> void:
+	var cap := _melee.current_turn_cap() if _melee else 0.0
+	_turn_cap_active = cap > 0.0
+	if _turn_cap_active:
+		_yaw_budget = deg_to_rad(cap) * delta
+		_pitch_budget = _yaw_budget
 
 
 ## Atacando ou carregando um golpe: anda bem mais devagar.

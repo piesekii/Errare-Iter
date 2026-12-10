@@ -6,6 +6,8 @@
 
 [sub_resource type="Resource" id="Resource_iyawo"]
 script = ExtResource("1_iyawo")
+direction = 3
+turn_cap_deg = 0.0
 weapon_type = "Mace"
 animation = &"Mace_Slash01"
 blend_in = 0.1
@@ -21,6 +23,8 @@ metadata/_custom_type_script = "uid://bbe766jy8yavj"
 
 [sub_resource type="Resource" id="Resource_gk2lq"]
 script = ExtResource("1_iyawo")
+direction = 1
+turn_cap_deg = 0.0
 weapon_type = "Mace"
 animation = &"Mace_Slash02"
 blend_in = 0.08
@@ -37,6 +41,8 @@ metadata/_custom_type_script = "uid://bbe766jy8yavj"
 
 [sub_resource type="Resource" id="Resource_6cb8j"]
 script = ExtResource("1_iyawo")
+direction = 3
+turn_cap_deg = 0.0
 weapon_type = "Mace"
 animation = &"Mace_Slash03"
 hit_end = 1.0

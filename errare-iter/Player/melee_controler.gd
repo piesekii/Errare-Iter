@@ -52,6 +52,14 @@ enum State { IDLE, ATTACKING, SWITCHING, CHARGING, RECOIL }
 @export var sweep_steps: int = 3
 @export var hitstop_time_scale: float = 0.05
 
+@export_group("Ataque direcional (mouse)")
+## Quanto o mouse precisa andar (pixels, recentes) para escolher uma direção. Abaixo disso = estocada.
+@export var aim_deadzone_px: float = 10.0
+## Por quanto tempo o movimento do mouse "conta" (segundos). Menor = precisa mover logo antes do clique.
+@export var aim_memory_time: float = 0.15
+## Retícula com os tracinhos das direções. Vazio = sem retícula.
+@export var direction_reticle_scene: PackedScene = preload("res://Assets/UI/HUD/directional_reticle.tscn")
+
 @export_group("Recoil (arma batendo na parede)")
 ## Quanto tempo a animação volta para trás antes do stun assumir.
 @export var recoil_rewind_time: float = 0.25
@@ -85,6 +93,11 @@ var _switch_token: int = 0
 var _shape := SphereShape3D.new()
 var _hitstop_token: int = 0
 var _recoil_timer := 0.0
+var _aim := Vector2.ZERO              # movimento recente do mouse (decai com aim_memory_time)
+var _pressed_dir: int = AttackData.Direction.STAB   # direção no momento do clique
+var _last_attack: AttackData
+var _charge_attack: AttackData
+var _reticle: Control
 var _hit_reactive_this_swing := false
 var _validated: Dictionary = {}   # WeaponData já conferidas (avisa só uma vez por arma)
 var _weapon_grip: WeaponGrip
@@ -119,6 +132,7 @@ func _ready() -> void:
 ## Reencaixa a arma sozinha quando grip_position / grip_rotation_deg / grip_scale mudam.
 ## Funciona editando no Inspector da aba Remote com o jogo rodando.
 func _process(_delta: float) -> void:
+	_update_reticle()
 	if _weapon_instance == null or weapon == null:
 		return
 	if weapon.grip_position != _placed_pos or weapon.grip_rotation_deg != _placed_rot \
@@ -131,7 +145,7 @@ func _process(_delta: float) -> void:
 func _apply_tremble() -> void:
 	if not has_weapon_instance():
 		return
-	var atk := weapon.light_chain[_charge_index]
+	var atk := _charge_attack if _charge_attack else weapon.light_chain[_charge_index]
 	var k := _charge_level()
 	var pos := Vector3(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) \
 			* atk.tremble_position * k
@@ -348,6 +362,8 @@ func _play_idle(blend: float = 0.1) -> void:
 		animation_player.play(idle, blend)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		_aim += (event as InputEventMouseMotion).relative
 	if attack_action == &"":
 		return
 	if event.is_action_pressed(attack_action):
@@ -358,6 +374,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Equivale a apertar o botão de ataque (bufferizado; segurar carrega, se a arma permitir).
 func press_attack() -> void:
+	_pressed_dir = aimed_direction()   # direção decidida NO clique (mesmo se o golpe sair depois, no combo)
 	_buffer_timer = input_buffer_time
 	_attack_held = true
 
@@ -382,6 +399,7 @@ func play_idle(blend: float = 0.1) -> void:
 
 func _physics_process(delta: float) -> void:
 	_buffer_timer = maxf(_buffer_timer - delta, 0.0)
+	_aim *= exp(-delta / maxf(aim_memory_time, 0.01))
 	if weapon == null or weapon.light_chain.is_empty():
 		return
 
@@ -407,10 +425,13 @@ func _physics_process(delta: float) -> void:
 
 ## Segurar o botão com uma barra cheia carrega o golpe; senão ele sai normal na hora.
 func _attack_or_charge(index: int) -> void:
+	var atk := _resolve_attack(index)
+	if atk == null:
+		return
 	if _attack_held and _can_charge():
-		_begin_charge(index)
+		_begin_charge(index, atk)
 	else:
-		_start_attack(index)
+		_start_attack_data(atk, index, false, 1.0)
 
 ## Pode carregar: há pelo menos 1 barra de estamina cheia.
 func _can_charge() -> bool:
@@ -425,13 +446,13 @@ func _charge_level() -> float:
 	return clampf(_charge_spent / stamina.bar_size, 0.0, 1.0) if stamina != null else 0.0
 
 ## Trava no primeiro frame da animação do golpe e começa a consumir a barra.
-func _begin_charge(index: int) -> void:
+func _begin_charge(index: int, atk: AttackData) -> void:
 	state = State.CHARGING
 	_buffer_timer = 0.0
 	_charge_index = index
+	_charge_attack = atk
 	_charge_t = 0.0
 	_charge_spent = 0.0
-	var atk := weapon.light_chain[index]
 	var anim := weapon.anim_name(atk.animation)
 	if animation_player.has_animation(anim):
 		animation_player.play(anim, atk.blend_in, 0.0)
@@ -439,7 +460,7 @@ func _begin_charge(index: int) -> void:
 	charge_started.emit(atk)
 
 func _update_charge(delta: float) -> void:
-	var atk := weapon.light_chain[_charge_index]
+	var atk := _charge_attack
 	_charge_t += delta
 	# Consome no máximo UMA barra por golpe, no ritmo de charge_time.
 	var want := stamina.bar_size * delta / maxf(atk.charge_time, 0.01)
@@ -452,7 +473,7 @@ func _update_charge(delta: float) -> void:
 ## Solta o golpe. Toque curto = golpe normal (zera a estamina); senão sai com o bônus proporcional à carga.
 func _release_charge() -> void:
 	var index := _charge_index
-	var atk := weapon.light_chain[index]
+	var atk := _charge_attack
 	var tap := _charge_t < tap_threshold
 	var power := 1.0
 	if not tap:
@@ -478,7 +499,99 @@ func _cancel_charge() -> void:
 # ---------------------------------------------------------------- combo / estado
 
 func _start_attack(index: int) -> void:
-	_start_attack_data(weapon.light_chain[index], index, false, 1.0)
+	var atk := _resolve_attack(index)
+	if atk:
+		_start_attack_data(atk, index, false, 1.0)
+
+
+# ---------------------------------------------------------------- direção (mouse)
+
+## A arma tem golpes com direção? (senão vale o combo antigo, na ordem da lista)
+func is_directional() -> bool:
+	if weapon == null:
+		return false
+	for a in weapon.light_chain:
+		if a != null and a.direction != AttackData.Direction.ANY:
+			return true
+	return false
+
+
+## Direções com pelo menos um golpe nesta arma.
+func available_directions() -> Array[int]:
+	var out: Array[int] = []
+	if weapon == null:
+		return out
+	for a in weapon.light_chain:
+		if a != null and a.direction != AttackData.Direction.ANY and not out.has(a.direction):
+			out.append(a.direction)
+	return out
+
+
+## Direção que o mouse aponta agora (movimento recente). Abaixo da zona morta = STAB.
+## Mover para a esquerda = golpe da esquerda; para cima = por cima; para baixo = por baixo.
+func aimed_direction() -> int:
+	if _aim.length() < aim_deadzone_px:
+		return AttackData.Direction.STAB
+	if absf(_aim.x) >= absf(_aim.y):
+		return AttackData.Direction.LEFT if _aim.x < 0.0 else AttackData.Direction.RIGHT
+	return AttackData.Direction.OVERHEAD if _aim.y < 0.0 else AttackData.Direction.UNDERHAND
+
+
+## Golpe que sai agora: sem direção = o próximo da lista; com direção = sorteado entre os da direção
+## do clique. Direção sem golpe cai na estocada; sem estocada, qualquer golpe.
+func _resolve_attack(index: int) -> AttackData:
+	if weapon == null or weapon.light_chain.is_empty():
+		return null
+	if not is_directional():
+		return weapon.light_chain[clampi(index, 0, weapon.light_chain.size() - 1)]
+	var pool := _attacks_for(_pressed_dir)
+	if pool.is_empty():
+		pool = _attacks_for(AttackData.Direction.STAB)
+	if pool.is_empty():
+		pool = _attacks_for(AttackData.Direction.ANY)
+	if pool.is_empty():
+		pool = weapon.light_chain.filter(func(a): return a != null)
+	if pool.size() > 1 and pool.has(_last_attack):
+		pool.erase(_last_attack)   # não repete o mesmo golpe seguido
+	var atk: AttackData = pool[randi() % pool.size()]
+	_last_attack = atk
+	return atk
+
+
+func _attacks_for(dir: int) -> Array:
+	return weapon.light_chain.filter(func(a): return a != null and a.direction == dir)
+
+
+## Limite de giro da câmera agora (graus/s; 0 = livre): do começo do golpe até o fim do dano.
+func current_turn_cap() -> float:
+	if state != State.ATTACKING or current_attack == null:
+		return 0.0
+	if animation_player.current_animation_position > current_attack.hit_end:
+		return 0.0
+	return current_attack.turn_cap_deg
+
+
+func _update_reticle() -> void:
+	var show := weapon != null and not is_holstered() and is_directional() and state != State.SWITCHING
+	if _reticle == null:
+		if not show or direction_reticle_scene == null:
+			return
+		var layer := CanvasLayer.new()
+		layer.name = "DirectionReticleLayer"
+		add_child(layer)
+		_reticle = direction_reticle_scene.instantiate()
+		layer.add_child(_reticle)
+	_reticle.visible = show
+	if show and _reticle.has_method(&"set_state"):
+		var avail := available_directions()
+		var aimed := aimed_direction()
+		if not avail.has(aimed):
+			aimed = AttackData.Direction.STAB   # direção sem golpe cai na estocada (igual ao clique)
+		if state == State.ATTACKING and current_attack:
+			aimed = current_attack.direction   # mostra o golpe em andamento
+		elif state == State.CHARGING and _charge_attack:
+			aimed = _charge_attack.direction
+		_reticle.set_state(avail, aimed)
 
 ## `charged` = saiu de uma carga (a estamina já foi gasta aos poucos, não zera). `power` multiplica dano e empurrão.
 func _start_attack_data(attack: AttackData, index: int, charged: bool, power: float) -> void:
@@ -616,7 +729,7 @@ func _apply_hit(col: Node, sample_pos: Vector3, motion: Vector3) -> void:
 	var cam_basis := camera.global_transform.basis
 
 	# 1) Direção real do golpe: o que a animação "quer" + o que a mão realmente fez.
-	var swing := (cam_basis * atk.swing_direction).normalized()
+	var swing := (cam_basis * atk.get_swing_direction()).normalized()
 	var dir := swing
 	if motion.length() > 0.001:
 		dir = swing.lerp(motion.normalized(), atk.motion_influence).normalized()
@@ -651,7 +764,7 @@ func _apply_hit(col: Node, sample_pos: Vector3, motion: Vector3) -> void:
 	hit.knockback = (dir * atk.knockback_force + Vector3.UP * atk.launch_force) \
 			* weapon.knockback_multiplier * angle_factor * _power
 	hit.stagger_time = atk.stagger_time
-	hit.camera_kick = Vector2(atk.camera_kick.x, atk.camera_kick.y * signf(atk.swing_direction.x))
+	hit.camera_kick = Vector2(atk.camera_kick.x, atk.camera_kick.y * signf(atk.get_swing_direction().x))
 	hit.power = _power
 
 	# 5) Entrega ao alvo e dá feedback só se ele reagiu (parede não congela o jogo).
