@@ -114,6 +114,20 @@ func _physics_process(delta: float) -> void:
 		finished.emit(a, true)
 
 
+## A arma bateu em cenário (não no chão): cancela o golpe, faísca e atordoa o inimigo.
+func _try_recoil(space: PhysicsDirectSpaceState3D, q: PhysicsShapeQueryParameters3D) -> bool:
+	var info := space.get_rest_info(q)
+	if info.is_empty():
+		return false
+	var normal: Vector3 = info.normal
+	if normal.y > 0.7:
+		return false   # chão
+	var stun_time := current.recoil_stun_time
+	StunFX.impact(enemy, info.point, normal)
+	StunFX.stun(enemy, stun_time)   # Enemy.stun cancela o golpe
+	return true
+
+
 ## Formas de acerto: CollisionShape3D ativas dentro dos WeaponHitbox do inimigo.
 ## Refeito a cada golpe, então trocar a arma em jogo funciona.
 func _collect_shapes() -> void:
@@ -214,6 +228,10 @@ func _sweep() -> void:
 				if collider == null:
 					continue
 				var receiver := HitReceiver.find_for(collider)
+				if receiver == null and a.recoil_on_wall and not _hit_done and MeleeController.is_world_geometry(collider):
+					if _try_recoil(space, q):
+						return
+					continue
 				if receiver == null or receiver.get_parent() == enemy or receiver.get_parent() is Enemy:
 					continue   # sem fogo amigo (e ignora a própria hurtbox)
 				var key := receiver.get_instance_id()

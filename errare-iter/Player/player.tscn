@@ -56,9 +56,6 @@ radius = 0.05
 radius = 0.3178711
 height = 0.6727295
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_fhl08"]
-radius = 0.08
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qemgg"]
 albedo_texture = ExtResource("20_qemgg")
 metallic = 0.38
@@ -944,7 +941,6 @@ mesh = SubResource("CapsuleMesh_k53q1")
 [node name="SpringArm3D" type="SpringArm3D" parent="Neck/Head" unique_id=590958538]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 collision_mask = 9
-shape = SubResource("SphereShape3D_fhl08")
 
 [node name="HandSway" type="Node3D" parent="Neck/Head/SpringArm3D" unique_id=1902708766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24790195, -0.17812085, 0.9786348)

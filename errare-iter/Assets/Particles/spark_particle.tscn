@@ -41,6 +41,5 @@ amount = 26
 one_shot = true
 explosiveness = 1.0
 transform_align = 3
-trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_uud5k")
 draw_pass_1 = SubResource("RibbonTrailMesh_1gxau")

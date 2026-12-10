@@ -50,6 +50,10 @@ extends Resource
 @export var anim_hit: StringName = &"Hit"
 ## Golpe aparado pelo escudo do jogador. Vazio = usa anim_hit.
 @export var anim_parried: StringName = &""
+## Atordoado (parry, recoil na parede...). Vazio = usa anim_parried, depois anim_hit.
+@export var anim_stunned: StringName = &""
+## Altura das estrelinhas de atordoado acima da origem do inimigo.
+@export var stun_stars_height: float = 1.8
 @export var anim_death: StringName = &"Death"
 @export var anim_look_around: StringName = &""
 

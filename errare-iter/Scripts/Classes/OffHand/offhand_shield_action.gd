@@ -232,6 +232,9 @@ func _guard(hit: HitData, ctrl: OffHandController) -> void:
 		if not ctrl.play(guard_break_animation, 0.05):
 			ctrl.melee.play_idle(lower_blend)
 		ctrl.play_sound(guard_break_sounds, sound_volume_db)
+		# efeito padrão de atordoado (o mesmo do recoil na parede)
+		StunFX.impact(ctrl, hit.point, hit.normal, [], sound_volume_db, guard_break_sounds.is_empty())
+		StunFX.stun(ctrl.get_player(), guard_break_time)
 		ctrl.shake(guard_break_shake)
 		ctrl.log_action(_fmt(ctrl.inventory.text_guard_broken, who), &"guard_broken")
 		return

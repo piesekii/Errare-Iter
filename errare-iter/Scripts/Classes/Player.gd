@@ -45,6 +45,30 @@ var in_water := false
 @export var shake_max_angle: float = 3.0
 var _trauma: float = 0.0
 
+@export_category("Combate")
+## Velocidade enquanto ataca ou carrega um golpe (estilo Skyrim). 1 = sem lentidão.
+@export_range(0.05, 1.0) var attack_move_multiplier: float = 0.4
+
+@export_category("Atordoado (stun)")
+## Velocidade enquanto atordoado (não ataca, não bloqueia, não usa itens).
+@export_range(0.0, 1.0) var stun_move_multiplier: float = 0.4
+## Inclinação máxima da câmera balançando (graus).
+@export var stun_tilt_deg: float = 7.0
+@export var stun_wobble_speed: float = 5.0
+## Força da vinheta (bordas escuras) no auge do stun.
+@export_range(0.0, 1.0) var stun_vignette_strength: float = 0.75
+@export var stun_vignette_color := Color(0.05, 0.0, 0.0)
+
+signal stunned(time: float)
+var stun_time_left := 0.0
+var _stun_total := 0.0
+var _stun_t := 0.0
+var _shake_rot := Vector3.ZERO
+var _vignette: ColorRect
+var _melee: MeleeController
+var _attack_mod_key := RefCounted.new()   # chaves das reduções de velocidade
+var _stun_mod_key := RefCounted.new()
+
 @export_category("Stealth")
 @export var stealth := 1.0
 
@@ -110,11 +134,16 @@ func _ready() -> void:
 	
 	GlobalGameSettings.changed.connect(_apply_settings)
 	_apply_settings()
+	_melee = _find_melee()
+	_build_vignette()
 	GlobalSave.player_ready(self)
 
 func _process(delta: float) -> void:
 	#RenderingServer.global_shader_parameter_set("player_pos", global_position)
 	_update_camera_shake(delta)
+	_update_attack_slowdown()
+	_update_stun(delta)
+	_apply_camera_rotation()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
@@ -246,7 +275,7 @@ func _update_camera_shake(delta: float) -> void:
 	var shake := _trauma * _trauma
 	var max_angle := deg_to_rad(shake_max_angle)
 
-	camera.rotation = Vector3(
+	_shake_rot = Vector3(
 		randf_range(-1.0, 1.0) * max_angle * shake,
 		randf_range(-1.0, 1.0) * max_angle * shake,
 		randf_range(-1.0, 1.0) * max_angle * shake * 0.5   # inclinação lateral mais leve
@@ -254,7 +283,99 @@ func _update_camera_shake(delta: float) -> void:
 
 	# Quando termina, volta a câmera exatamente ao centro
 	if _trauma <= 0.0:
-		camera.rotation = Vector3.ZERO
+		_shake_rot = Vector3.ZERO
+
+
+# ================================================================ combate: lentidão e stun
+
+func _find_melee() -> MeleeController:
+	var found := find_children("*", "MeleeController", true, false)
+	for m in found:
+		if (m as MeleeController).owner_body == self:
+			return m
+	return found[0] as MeleeController if not found.is_empty() else null
+
+
+## Atacando ou carregando um golpe: anda bem mais devagar.
+func _update_attack_slowdown() -> void:
+	var attacking := _melee != null and (_melee.state == MeleeController.State.ATTACKING \
+			or _melee.state == MeleeController.State.CHARGING or _melee.state == MeleeController.State.RECOIL)
+	if attacking and not is_stunned():   # atordoado já anda devagar: não acumula
+		set_speed_modifier(_attack_mod_key, attack_move_multiplier)
+	else:
+		clear_speed_modifier(_attack_mod_key)
+
+
+## Atordoa o player: anda devagar, não ataca, não bloqueia, câmera balança e as bordas escurecem.
+## Usado pelo recoil na parede e pela guarda quebrada (efeito padrão do jogo).
+func stun(time: float) -> void:
+	if time <= 0.0:
+		return
+	if stun_time_left <= 0.0:
+		_stun_t = 0.0
+	stun_time_left = maxf(stun_time_left, time)
+	_stun_total = maxf(_stun_total if stun_time_left > 0.0 else 0.0, stun_time_left)
+	set_speed_modifier(_stun_mod_key, stun_move_multiplier)
+	if _melee:
+		_melee.interrupt()
+	add_camera_shake(0.35)
+	stunned.emit(time)
+
+
+func is_stunned() -> bool:
+	return stun_time_left > 0.0
+
+
+func _update_stun(delta: float) -> void:
+	var strength := 0.0
+	if stun_time_left > 0.0:
+		stun_time_left = maxf(stun_time_left - delta, 0.0)
+		_stun_t += delta
+		# entra rápido, sai suave
+		strength = minf(_stun_t / 0.12, 1.0) * clampf(stun_time_left / 0.35, 0.0, 1.0)
+		if stun_time_left <= 0.0:
+			clear_speed_modifier(_stun_mod_key)
+			_stun_total = 0.0
+	if _vignette:
+		(_vignette.material as ShaderMaterial).set_shader_parameter(&"strength", strength * stun_vignette_strength)
+		_vignette.visible = strength > 0.001
+	_stun_strength = strength
+
+
+var _stun_strength := 0.0
+
+func _apply_camera_rotation() -> void:
+	var tilt := 0.0
+	var pitch := 0.0
+	if _stun_strength > 0.0:
+		tilt = sin(_stun_t * stun_wobble_speed) * deg_to_rad(stun_tilt_deg) * _stun_strength
+		pitch = sin(_stun_t * stun_wobble_speed * 0.7 + 1.3) * deg_to_rad(stun_tilt_deg * 0.3) * _stun_strength
+	camera.rotation = _shake_rot + Vector3(pitch, 0.0, tilt)
+
+
+func _build_vignette() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "StunVignette"
+	layer.layer = 5
+	add_child(layer)
+	_vignette = ColorRect.new()
+	_vignette.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_vignette.visible = false
+	var sh := Shader.new()
+	sh.code = """shader_type canvas_item;
+uniform float strength = 0.0;
+uniform vec4 tint : source_color = vec4(0.05, 0.0, 0.0, 1.0);
+void fragment() {
+	float d = distance(UV, vec2(0.5)) * 1.45;
+	float v = smoothstep(0.35, 1.0, d) * strength;
+	COLOR = vec4(tint.rgb, v);
+}"""
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
+	mat.set_shader_parameter(&"tint", stun_vignette_color)
+	_vignette.material = mat
+	layer.add_child(_vignette)
 
 func _update_stamina(delta: float, moving: bool) -> void:
 	var wants_sprint := Input.is_action_pressed("sprint") and not is_crouching and not stamina.is_exhausted

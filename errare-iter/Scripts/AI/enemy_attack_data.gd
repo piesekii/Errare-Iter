@@ -36,6 +36,11 @@ extends Resource
 @export var launch_force: float = 0.0
 @export var stagger_time: float = 0.4
 
+@export_group("Recoil (parede)")
+## A arma bater numa parede durante a janela de dano cancela o golpe e atordoa o inimigo.
+@export var recoil_on_wall: bool = true
+@export var recoil_stun_time: float = 0.8
+
 @export_group("Interrupção")
 ## Depois de começar, o golpe vai até o fim mesmo se o inimigo for acertado: ele não cambaleia
 ## nem toca a animação de dano (o dano em si continua valendo).

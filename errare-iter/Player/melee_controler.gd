@@ -11,13 +11,15 @@ class_name MeleeController extends Node
 signal attack_started(attack: AttackData)
 signal hit_landed(hit: HitData)
 signal combo_ended
+## A arma bateu numa parede e voltou (o dono fica atordoado).
+signal recoiled(point: Vector3, normal: Vector3)
 signal weapon_changed(weapon: WeaponData)
 ## Começou a carregar o próximo golpe (botão segurado com uma barra cheia).
 signal charge_started(attack: AttackData)
 ## Parou de carregar. `power` = multiplicador de dano/empurrão aplicado (1.0 = golpe normal; 0.0 = cancelado).
 signal charge_ended(power: float)
 
-enum State { IDLE, ATTACKING, SWITCHING, CHARGING }
+enum State { IDLE, ATTACKING, SWITCHING, CHARGING, RECOIL }
 
 @export var camera: Camera3D
 @export var animation_player: AnimationPlayer
@@ -50,6 +52,17 @@ enum State { IDLE, ATTACKING, SWITCHING, CHARGING }
 @export var sweep_steps: int = 3
 @export var hitstop_time_scale: float = 0.05
 
+@export_group("Recoil (arma batendo na parede)")
+## Quanto tempo a animação volta para trás antes do stun assumir.
+@export var recoil_rewind_time: float = 0.25
+## Velocidade da animação voltando (negativa = de trás para frente).
+@export var recoil_rewind_speed: float = 1.5
+## Som do impacto na parede. Vazio = som padrão (StunFX).
+@export var recoil_sounds: Array[AudioStream] = []
+@export var recoil_volume_db: float = 0.0
+## Superfícies com normal mais "para cima" que isto são chão: golpe no chão não ricocheteia.
+@export_range(0.0, 1.0) var recoil_floor_normal_y: float = 0.7
+
 ## Multiplicador de dano vindo dos atributos (equipamentos/efeitos, via PlayerInventory).
 var outgoing_damage_multiplier: float = 1.0
 ## Se definido, só começa um golpe quando devolver true (ex.: a outra mão está ocupada).
@@ -71,6 +84,8 @@ var _pending_holster := false   # pedido de guardar a arma e ficar sem nenhuma
 var _switch_token: int = 0
 var _shape := SphereShape3D.new()
 var _hitstop_token: int = 0
+var _recoil_timer := 0.0
+var _hit_reactive_this_swing := false
 var _validated: Dictionary = {}   # WeaponData já conferidas (avisa só uma vez por arma)
 var _weapon_grip: WeaponGrip
 # Valores grip_* usados no último encaixe: se mudarem (Inspector Remote, tuner, código), a arma é reencaixada.
@@ -373,7 +388,9 @@ func _physics_process(delta: float) -> void:
 	match state:
 		State.IDLE:
 			if _buffer_timer > 0.0:
-				if can_act.is_valid() and not can_act.call():
+				if _owner_stunned():
+					_buffer_timer = 0.0   # atordoado: não ataca
+				elif can_act.is_valid() and not can_act.call():
 					_buffer_timer = 0.0   # a outra mão está ocupada: o clique é descartado
 				else:
 					_attack_or_charge(0)
@@ -381,6 +398,10 @@ func _physics_process(delta: float) -> void:
 			_update_charge(delta)
 		State.ATTACKING:
 			_update_attack()
+		State.RECOIL:
+			_recoil_timer -= delta
+			if _recoil_timer <= 0.0:
+				_end_combo()
 
 # ---------------------------------------------------------------- golpe carregado
 
@@ -471,6 +492,7 @@ func _start_attack_data(attack: AttackData, index: int, charged: bool, power: fl
 	_buffer_timer = 0.0
 	_hit_phase = 0
 	_already_hit.clear()
+	_hit_reactive_this_swing = false
 	_shape.radius = current_attack.hit_radius
 	animation_player.play(attack_anim, current_attack.blend_in,
 			current_attack.speed * weapon.attack_speed)
@@ -494,6 +516,8 @@ func _update_attack() -> void:
 			_attack_or_charge(next)
 
 func _on_animation_finished(anim_name: StringName) -> void:
+	if state == State.RECOIL:
+		return   # o timer do recoil encerra
 	if state == State.ATTACKING and current_attack and anim_name == weapon.anim_name(current_attack.animation):
 		_end_combo()
 
@@ -633,8 +657,58 @@ func _apply_hit(col: Node, sample_pos: Vector3, motion: Vector3) -> void:
 	# 5) Entrega ao alvo e dá feedback só se ele reagiu (parede não congela o jogo).
 	hit.reactive = HitReceiver.deliver(col, hit)
 	if hit.reactive:
+		_hit_reactive_this_swing = true
 		_hitstop(atk.hitstop)
 	hit_landed.emit(hit)
+	if not hit.reactive and _should_recoil(col, normal):
+		_recoil(point, normal)
+
+
+# ---------------------------------------------------------------- recoil (parede)
+
+func _owner_stunned() -> bool:
+	return owner_body != null and owner_body.has_method(&"is_stunned") and owner_body.is_stunned()
+
+
+## Bateu em cenário parado (não em alvo, nem no chão), antes de acertar alguém neste golpe.
+func _should_recoil(col: Node, normal: Vector3) -> bool:
+	if state != State.ATTACKING or current_attack == null or not current_attack.recoil_on_wall:
+		return false
+	if _hit_reactive_this_swing or normal.y > recoil_floor_normal_y:
+		return false
+	return is_world_geometry(col)
+
+
+## Cenário: corpo estático (paredes, CSG, GridMap), sem HitReceiver.
+static func is_world_geometry(col: Node) -> bool:
+	if col == null or HitReceiver.find_for(col) != null:
+		return false
+	return col is StaticBody3D or col is CSGShape3D or col is GridMap   # portas e pontes (AnimatableBody3D) contam
+
+
+## A arma volta para trás, faísca, e o dono fica atordoado (StunFX).
+func _recoil(point: Vector3, normal: Vector3) -> void:
+	var atk := current_attack
+	state = State.RECOIL
+	_hit_phase = 2
+	_buffer_timer = 0.0
+	_recoil_timer = recoil_rewind_time
+	var anim := weapon.anim_name(atk.animation)
+	if animation_player.current_animation == anim:
+		animation_player.play(anim, -1, -recoil_rewind_speed)
+	StunFX.impact(self, point, normal, recoil_sounds if not recoil_sounds.is_empty() else [], recoil_volume_db)
+	_hitstop(atk.hitstop)
+	recoiled.emit(point, normal)
+	StunFX.stun(owner_body, atk.recoil_stun_time)
+
+
+## Cancela golpe/carga em andamento (ex.: o dono foi atordoado). O recoil termina sozinho.
+func interrupt() -> void:
+	match state:
+		State.CHARGING:
+			_cancel_charge()
+		State.ATTACKING:
+			_end_combo()
 
 ## Congela o jogo por um instante (impacto). Usado também pelo escudo (parry).
 func hitstop(duration: float) -> void:

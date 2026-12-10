@@ -61,6 +61,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	if action != null and not _lowered:
+		var p := get_player()
+		if p != null and p.has_method(&"is_stunned") and p.is_stunned():
+			return   # atordoado: a mão esquerda não age
 		action.process(self, delta)
 
 

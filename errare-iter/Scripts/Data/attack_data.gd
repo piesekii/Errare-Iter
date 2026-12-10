@@ -36,6 +36,12 @@ class_name AttackData extends Resource
 @export var launch_force: float = 0.0
 @export var stagger_time: float = 0.4
 
+@export_group("Recoil (parede)")
+## Bater numa parede/cenário durante a janela de dano faz a arma voltar e atordoa quem atacou.
+@export var recoil_on_wall: bool = true
+## Tempo atordoado depois de bater na parede (segundos).
+@export var recoil_stun_time: float = 0.8
+
 @export_group("Ângulo do golpe")
 ## Direção do golpe no espaço da CÂMERA: +X direita, +Y cima, -Z frente.
 ## Jab reto = (0,0,-1) | gancho direito→esquerda = (-1,0,-0.3) | uppercut = (0,1,-0.5)

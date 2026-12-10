@@ -365,13 +365,23 @@ func apply_knockback(vel: Vector3, stagger_time: float) -> void:
 
 ## Golpe aparado (parry do escudo): interrompe o ataque mesmo com hyper armor/uninterruptible e cambaleia.
 func parried(stagger_time: float) -> void:
-	if is_dead:
+	stun(stagger_time)
+
+
+## Atordoado (efeito padrão: parry, arma batendo na parede...). Interrompe qualquer golpe,
+## não anda nem ataca, e mostra estrelinhas sobre a cabeça.
+func stun(time: float) -> void:
+	if is_dead or time <= 0.0:
 		return
 	if attacker != null:
 		attacker.cancel()
-	var st := stagger_time * data.stagger_multiplier
+	var st := time * data.stagger_multiplier
 	stagger = maxf(stagger, st)
-	_play(data.anim_parried if data.anim_parried != &"" else data.anim_hit, true)
+	var anim := data.anim_stunned
+	if anim == &"":
+		anim = data.anim_parried if data.anim_parried != &"" else data.anim_hit
+	_play(anim, true)
+	StunFX.stars(self, stagger, data.stun_stars_height)
 	staggered.emit(st)
 
 
