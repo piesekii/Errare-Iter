@@ -15,7 +15,7 @@
 [ext_resource type="Script" uid="uid://b40yfb3b3nprm" path="res://Scripts/Inventory/UI/equipment_slot_view.gd" id="15_8mwp6"]
 [ext_resource type="Script" uid="uid://dim378u8tm3co" path="res://Scripts/Inventory/UI/belt_slot_view.gd" id="16_qemgg"]
 [ext_resource type="Script" uid="uid://cwjflvead4hp1" path="res://Scripts/Inventory/UI/inventory_grid_view.gd" id="17_8viyr"]
-[ext_resource type="Texture2D" uid="uid://3btddosh5ldh" path="res://Assets/Blends/textures/RenderUIMensagemV2.png" id="18_76lrf"]
+[ext_resource type="Texture2D" uid="uid://3btddosh5ldh" path="res://Assets/Blends/textures/Inventory/RenderUIMensagemV2.png" id="18_76lrf"]
 [ext_resource type="Script" uid="uid://cmehknqca4k33" path="res://Scripts/Inventory/UI/item_info_panel.gd" id="18_sm0op"]
 [ext_resource type="FontFile" uid="uid://bcgxyr2cxrqvy" path="res://Assets/Fonts/Augusta.ttf" id="19_76lrf"]
 [ext_resource type="Texture2D" uid="uid://b78fjm6bf7870" path="res://Assets/Blends/textures/T_RightHandV3-Dithered.png" id="20_qemgg"]

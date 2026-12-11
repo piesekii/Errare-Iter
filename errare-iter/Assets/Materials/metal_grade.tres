@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://htqm2or2u1ay"]
+
+[ext_resource type="Texture2D" uid="uid://cabtneegs1kji" path="res://Assets/Textures/TransparenteGradeMetal001.png" id="1_lqrou"]
+
+[resource]
+resource_name = "metal_grade"
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("1_lqrou")
+metallic = 1.0
+roughness = 0.97706425
+texture_filter = 2
+metadata/extras = {
+"yp": {
+"active_ypaint_node": "",
+"expand_content": 0.0
+}
+}
+metadata/_gltf_primary_texture_coord = 0

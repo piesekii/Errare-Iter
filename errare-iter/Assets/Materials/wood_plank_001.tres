@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cskchd5jbx5hf"]
+
+[ext_resource type="Texture2D" uid="uid://w5e7jo26vh36" path="res://Assets/Blends/textures/T_Wood_02-Dithered.png" id="1_k6qas"]
+
+[resource]
+albedo_texture = ExtResource("1_k6qas")
+texture_filter = 0

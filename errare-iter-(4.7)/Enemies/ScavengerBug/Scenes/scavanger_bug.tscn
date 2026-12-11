@@ -1,0 +1,424 @@
+[gd_scene format=3 uid="uid://rm2bebvf3dh5"]
+
+[ext_resource type="Script" uid="uid://c4vwmvbvh16d" path="res://Scripts/AI/enemy.gd" id="1_lokia"]
+[ext_resource type="PackedScene" uid="uid://dsq4t58kkhb3n" path="res://Enemies/ScavengerBug/GLB/ScavangerBug.glb" id="1_nnpm7"]
+[ext_resource type="Shader" uid="uid://bs4ckdatgnqy3" path="res://Assets/Shaders/Painting.gdshader" id="2_0whve"]
+[ext_resource type="Script" uid="uid://dp43gas8b7wn" path="res://Scripts/AI/enemy_attack_data.gd" id="2_8iw0c"]
+[ext_resource type="AudioStream" uid="uid://b2mkot12m05wv" path="res://Assets/Sounds/BoneSnap4.wav" id="3_4jp8f"]
+[ext_resource type="AudioStream" uid="uid://se4rp6fc80le" path="res://Assets/Sounds/InsectCall2(1).wav" id="3_fl2pf"]
+[ext_resource type="Texture2D" uid="uid://dh3ktkg75ulrw" path="res://Assets/Blends/textures/T_ScavangeBug Color.png" id="3_t7fnc"]
+[ext_resource type="Script" uid="uid://b0f6q0soa6qgj" path="res://Scripts/AI/enemy_data.gd" id="3_uoe76"]
+[ext_resource type="AudioStream" uid="uid://c1ogfy5jt6nsu" path="res://Assets/Sounds/InsectCall2.wav" id="4_4jp8f"]
+[ext_resource type="Script" uid="uid://bdhk4bmwao6xe" path="res://Scripts/Classes/hurtbox_part.gd" id="4_t7fnc"]
+[ext_resource type="Script" uid="uid://d1jybwug0df3x" path="res://Scripts/AI/insect_leg_ik.gd" id="5_pvgsp"]
+[ext_resource type="Script" uid="uid://dp44iselawyo1" path="res://Scripts/Components/hit_receiver_component.gd" id="5_tw6mk"]
+[ext_resource type="Script" uid="uid://dda82qjibrxv8" path="res://Scripts/Components/HealthComponent.gd" id="6_lokia"]
+[ext_resource type="Script" uid="uid://oogxqsk2vvqb" path="res://Scripts/AI/enemy_attacker.gd" id="8_e6plf"]
+[ext_resource type="Script" uid="uid://ddjeskm02v45r" path="res://Scripts/Classes/enemy_weapon_hitbox.gd" id="8_uoe76"]
+[ext_resource type="Script" uid="uid://cirjb7b5fvyg5" path="res://Scripts/Components/detection_component.gd" id="12_hgg0y"]
+[ext_resource type="BehaviorTree" uid="uid://pm767ksm35p8" path="res://Enemies/Data/Brains/brain_aggressive.tres" id="12_nq0u3"]
+[ext_resource type="Script" uid="uid://ctyuc48l8j7t6" path="res://Scripts/Components/ragdoll_component.gd" id="15_efjfo"]
+
+[sub_resource type="Resource" id="Resource_4tlhn"]
+script = ExtResource("2_8iw0c")
+id = &"attack_bite"
+animation = &"Attack"
+metadata/_custom_type_script = "uid://dp43gas8b7wn"
+
+[sub_resource type="Resource" id="Resource_6kgyo"]
+script = ExtResource("3_uoe76")
+id = &"Scavanger_Bug"
+attacks = Array[ExtResource("2_8iw0c")]([SubResource("Resource_4tlhn")])
+hurt_sounds = Array[AudioStream]([ExtResource("3_fl2pf"), ExtResource("4_4jp8f")])
+hurt_pitch_variation = 0.265
+critical_hurt_sounds = Array[AudioStream]([ExtResource("3_4jp8f")])
+metadata/_custom_type_script = "uid://b0f6q0soa6qgj"
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6jebe"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m6ymv"]
+render_priority = 0
+shader = ExtResource("2_0whve")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("3_t7fnc")
+shader_parameter/albedo_nearest = false
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_6jebe")
+shader_parameter/brush_triplanar = true
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = false
+shader_parameter/half_lambert = true
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 2
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.02
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.01
+shader_parameter/wiggle_scale = 1.0
+shader_parameter/wiggle_speed = Vector2(0.03, -0.02)
+shader_parameter/rim_enabled = true
+shader_parameter/rim_color = Color(9.866804e-07, 0.30941582, 0.41963315, 1)
+shader_parameter/rim_strength = 0.47600002261
+shader_parameter/rim_power = 0.526000001235
+shader_parameter/rim_threshold = 0.8610000408975
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = true
+shader_parameter/specular_color = Color(1, 0.6162207, 0.9758366, 1)
+shader_parameter/specular_size = 0.0
+shader_parameter/specular_strength = 0.10800000513
+shader_parameter/custom_ambient = true
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_c2wqx"]
+radius = 1.7048504
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_uud5k"]
+height = 2.8483887
+radius = 1.6762695
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_efjfo"]
+radius = 0.19299316
+height = 0.59942627
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_53xip"]
+radius = 0.19299316
+height = 0.59942627
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fl2pf"]
+radius = 0.19299316
+height = 0.59942627
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4jp8f"]
+radius = 0.4262126
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_w62at"]
+radius = 0.4262126
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wgvhf"]
+radius = 0.4262126
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_41w64"]
+radius = 0.19299316
+height = 0.59942627
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qvhxf"]
+radius = 0.19299316
+height = 0.59942627
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4uqa6"]
+radius = 0.19299316
+height = 0.59942627
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_6kgyo"]
+height = 0.10852051
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_sw56x"]
+
+[node name="ScavangerBug" type="CharacterBody3D" unique_id=1216769599 node_paths=PackedStringArray("animation_player", "detection", "health", "nav", "brain", "ragdoll", "attacker")]
+script = ExtResource("1_lokia")
+data = SubResource("Resource_6kgyo")
+animation_player = NodePath("ScavangerBug2/AnimationPlayer")
+detection = NodePath("DetectionComponent")
+health = NodePath("HealthComponent")
+nav = NodePath("NavigationAgent3D")
+brain = NodePath("BTPlayer")
+ragdoll = NodePath("RagdollComponent")
+attacker = NodePath("EnemyAttacker")
+metadata/_custom_type_script = "uid://c4vwmvbvh16d"
+
+[node name="ScavangerBug2" parent="." unique_id=745865675 instance=ExtResource("1_nnpm7")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+
+[node name="InsectLegIK" type="SkeletonModifier3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D" parent_id_path=PackedInt32Array(745865675, 196880418) index="0" unique_id=1959806392]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+rotation_edit_mode = 0
+rotation_order = 2
+top_level = false
+visible = true
+visibility_parent = NodePath("")
+active = true
+influence = 1.0
+script = ExtResource("5_pvgsp")
+legs = PackedStringArray("Fronte_L", "Meio_R", "Atras_L", "Fronte_R", "Meio_L", "Atras_R")
+group_a = PackedStringArray("Fronte_L", "Meio_R", "Atras_L")
+step_height = 0.5
+step_lead = 1.0
+metadata/_custom_type_script = "uid://d1jybwug0df3x"
+
+[node name="Cylinder" parent="ScavangerBug2/ScavangerBug/Skeleton3D" parent_id_path=PackedInt32Array(745865675, 196880418) index="1" unique_id=2016244546]
+surface_material_override/0 = SubResource("ShaderMaterial_m6ymv")
+
+[node name="BA_Cabeca" type="BoneAttachment3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D" parent_id_path=PackedInt32Array(745865675, 196880418) index="2" unique_id=1691030289]
+transform = Transform3D(-4.37113e-08, 2.2326917e-07, 0.9999999, -0.9999999, 5.3644175e-07, -4.3711434e-08, -5.364417e-07, -0.99999976, 2.2326917e-07, 1.5806155e-06, 0.07606579, -4.582955)
+bone_name = "Cabeca"
+bone_idx = 15
+
+[node name="HB_Cabeca" type="Area3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/BA_Cabeca" unique_id=380289261 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_t7fnc")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"Cabeca"
+metadata/_custom_type_script = "uid://bdhk4bmwao6xe"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/BA_Cabeca/HB_Cabeca" unique_id=1931515021]
+shape = SubResource("SphereShape3D_c2wqx")
+
+[node name="BA_Bunda" type="BoneAttachment3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D" parent_id_path=PackedInt32Array(745865675, 196880418) index="3" unique_id=68340479]
+transform = Transform3D(-4.3711292e-08, 2.23269e-07, 0.9999999, -0.9999999, 5.3644175e-07, -4.3711427e-08, -5.364417e-07, -0.99999976, 2.23269e-07, 1.7566953e-07, 0.20867682, -0.60462)
+bone_name = "Bunda"
+bone_idx = 1
+
+[node name="HB_Bunda" type="Area3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/BA_Bunda" unique_id=771378884 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_t7fnc")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"Bunda"
+damage_multiplier = 1.5
+bonus_stun_chance = 0.1
+is_critical = true
+metadata/_custom_type_script = "uid://bdhk4bmwao6xe"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/BA_Bunda/HB_Bunda" unique_id=1689335630]
+shape = SubResource("SphereShape3D_c2wqx")
+
+[node name="BA_Meio" type="BoneAttachment3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D" parent_id_path=PackedInt32Array(745865675, 196880418) index="4" unique_id=2106275618]
+transform = Transform3D(-4.37113e-08, 2.2326911e-07, 0.9999999, -0.9999999, 5.3644175e-07, -4.3711434e-08, -5.364417e-07, -0.99999976, 2.2326911e-07, 9.3297007e-07, 0.10921849, -2.7595515)
+bone_name = "Meio"
+bone_idx = 8
+
+[node name="HB_Meio" type="Area3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/BA_Meio" unique_id=1559963617 node_paths=PackedStringArray("hit_receiver")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_t7fnc")
+hit_receiver = NodePath("../../../../../HitReceiver")
+bone_name = &"Meio"
+metadata/_custom_type_script = "uid://bdhk4bmwao6xe"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/BA_Meio/HB_Meio" unique_id=59141860]
+shape = SubResource("SphereShape3D_c2wqx")
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D" parent_id_path=PackedInt32Array(745865675, 196880418) index="5" unique_id=998594197]
+transform = Transform3D(-4.37113e-08, 2.2326917e-07, 0.9999999, -0.9999999, 5.3644175e-07, -4.3711434e-08, -5.364417e-07, -0.99999976, 2.2326917e-07, 1.5806155e-06, 0.07606579, -4.582955)
+bone_name = "Cabeca"
+bone_idx = 15
+
+[node name="WeaponHitbox" type="Area3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/BoneAttachment3D" unique_id=1025236178]
+transform = Transform3D(1, 0, -2.5313952e-15, 0, 1, -1.4210855e-14, 4.5740592e-15, 1.4210855e-14, 1, 1.1771917e-06, 2.2012944, -4.9148116e-07)
+script = ExtResource("8_uoe76")
+metadata/_custom_type_script = "uid://ddjeskm02v45r"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/BoneAttachment3D/WeaponHitbox" unique_id=551377925]
+transform = Transform3D(-4.371079e-08, 7.5970866e-07, 1, 3.1317256e-07, 1, -7.5971224e-07, -1, 3.131726e-07, -4.3711037e-08, 5.9604645e-08, 0.42419434, 2.6033945e-08)
+shape = SubResource("CylinderShape3D_uud5k")
+
+[node name="PhysicalBoneSimulator3D" type="PhysicalBoneSimulator3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D" parent_id_path=PackedInt32Array(745865675, 196880418) index="6" unique_id=1794341299]
+metadata/ragdoll_generated = true
+metadata/built_scale = 0.25
+
+[node name="PB_BasePernaAtras_L" type="PhysicalBone3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" unique_id=497738473]
+transform = Transform3D(4.82897e-06, -3.7563984, -1.3745804, 1.0728835e-05, 1.3745803, -3.7563987, 4, 8.479725e-07, 1.1734897e-05, -1.4393183, 0.17970826, -0.78966796)
+collision_layer = 16
+joint_type = 2
+body_offset = Transform3D(4, -4.8123377e-07, 2.2860968e-07, 0, 4.000001, -1.192068e-07, 9.094947e-13, 2.3842108e-07, 4.000001, 0, 0, 0)
+mass = 16.525642
+bone_name = "BasePernaAtras_L"
+joint_constraints/swing_span = 30.0
+joint_constraints/twist_span = 9.999996
+joint_constraints/bias = 0.3
+joint_constraints/softness = 0.8
+joint_constraints/relaxation = 1.0
+
+[node name="Shape" type="CollisionShape3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D/PB_BasePernaAtras_L" unique_id=643196342]
+transform = Transform3D(1, -2.527486e-07, 3.89698e-08, 2.5513197e-07, 0.9964042, -0.08476478, -1.7384991e-08, 0.08476509, 0.9964021, -1.7881393e-07, 0.3102768, 0.03269068)
+shape = SubResource("CapsuleShape3D_efjfo")
+
+[node name="PB_BasePernaMeio_L" type="PhysicalBone3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1764794235]
+transform = Transform3D(0.06968637, -3.7556655, -1.3748171, -0.025499113, 1.3745807, -3.756312, 3.9993117, 0.07420509, 5.848048e-06, -1.0528295, 0.17970836, -2.6013308)
+collision_layer = 16
+joint_type = 2
+body_offset = Transform3D(4.0000005, 2.682209e-07, -1.7675166e-07, 0, 4.000001, -1.2992983e-07, -2.867182e-09, 5.855455e-07, 4.000001, 0, 0, 0)
+mass = 16.525642
+bone_name = "BasePernaMeio_L"
+joint_constraints/swing_span = 30.0
+joint_constraints/twist_span = 9.999996
+joint_constraints/bias = 0.3
+joint_constraints/softness = 0.8
+joint_constraints/relaxation = 1.0
+
+[node name="Shape" type="CollisionShape3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D/PB_BasePernaMeio_L" unique_id=1814531963]
+transform = Transform3D(1, -2.5518239e-07, 3.8882717e-08, 2.5704503e-07, 0.9964041, -0.08476478, -1.7015282e-08, 0.08476508, 0.9964021, -1.7881393e-07, 0.3102768, 0.032690674)
+shape = SubResource("CapsuleShape3D_53xip")
+
+[node name="PB_BasePernaFronte_L" type="PhysicalBone3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" unique_id=661914741]
+transform = Transform3D(0.24661988, -3.747341, -1.3771764, -0.08469626, 1.37458, -3.7554438, 3.9914916, 0.26070216, 0.0054032383, -0.98670363, 0.17970845, -4.2311573)
+collision_layer = 16
+joint_type = 2
+body_offset = Transform3D(4.000002, 1.7881393e-07, 2.5425106e-07, 2.9802322e-08, 4.000002, 1.4988473e-08, -2.7939677e-08, -1.0617077e-07, 4.000002, 0, 0, 0)
+mass = 16.525642
+bone_name = "BasePernaFronte_L"
+joint_constraints/swing_span = 30.0
+joint_constraints/twist_span = 9.999996
+joint_constraints/bias = 0.3
+joint_constraints/softness = 0.8
+joint_constraints/relaxation = 1.0
+
+[node name="Shape" type="CollisionShape3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D/PB_BasePernaFronte_L" unique_id=161565214]
+transform = Transform3D(1.0000001, -2.6077032e-07, 4.0978193e-08, 2.5331974e-07, 0.9964042, -0.08476478, -1.8626451e-08, 0.084765084, 0.9964021, -1.1920929e-07, 0.31027675, 0.032690663)
+shape = SubResource("CapsuleShape3D_fl2pf")
+
+[node name="PB_Cabeca" type="PhysicalBone3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" unique_id=736060996]
+transform = Transform3D(-1.7430065e-07, 8.9525514e-07, 4, -4, 2.145767e-06, -1.7430114e-07, -2.145767e-06, -4, 8.95255e-07, 1.5806155e-06, 0.07606579, -4.582955)
+collision_layer = 16
+joint_type = 2
+body_offset = Transform3D(4.0000005, 4.5474735e-13, -5.4461385e-10, 0, 4.000001, -2.1782398e-09, 5.4456406e-10, 2.1782398e-09, 4.0000005, 0, 0, 0)
+mass = 97.2946
+bone_name = "Cabeca"
+joint_constraints/swing_span = 30.0
+joint_constraints/twist_span = 9.999996
+joint_constraints/bias = 0.3
+joint_constraints/softness = 0.8
+joint_constraints/relaxation = 1.0
+
+[node name="Shape" type="CollisionShape3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D/PB_Cabeca" unique_id=621922279]
+transform = Transform3D(1, 0, -2.5313952e-15, 0, 1, -1.4210855e-14, 4.5740592e-15, 1.4210855e-14, 1, 0, 0, 0)
+shape = SubResource("SphereShape3D_4jp8f")
+
+[node name="PB_Bunda" type="PhysicalBone3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" unique_id=483981919]
+transform = Transform3D(-1.7430062e-07, 8.9525446e-07, 4, -4, 2.145767e-06, -1.743011e-07, -2.145767e-06, -4, 8.9525435e-07, 1.7566953e-07, 0.20867682, -0.60462)
+collision_layer = 16
+body_offset = Transform3D(4.0000005, 4.5474735e-13, -5.4461385e-10, 0, 4.000001, -2.1782398e-09, 5.4456406e-10, 2.1782398e-09, 4.0000005, 0, 0, 0)
+mass = 97.2946
+bone_name = "Bunda"
+
+[node name="Shape" type="CollisionShape3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D/PB_Bunda" unique_id=650846266]
+transform = Transform3D(1, 0, -2.5313004e-15, 0, 1, -1.4210855e-14, 4.574154e-15, 1.4210855e-14, 1, 0, 0, 0)
+shape = SubResource("SphereShape3D_w62at")
+
+[node name="PB_Meio" type="PhysicalBone3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" unique_id=136532898]
+transform = Transform3D(-1.7430065e-07, 8.952549e-07, 4, -4, 2.145767e-06, -1.7430114e-07, -2.145767e-06, -4, 8.952548e-07, 9.3297007e-07, 0.10921849, -2.7595515)
+collision_layer = 16
+joint_type = 2
+body_offset = Transform3D(4.0000005, 4.5474735e-13, -5.4461385e-10, 0, 4.000001, -2.1782398e-09, 5.4456406e-10, 2.1782398e-09, 4.0000005, 0, 0, 0)
+mass = 97.2946
+bone_name = "Meio"
+joint_constraints/swing_span = 30.0
+joint_constraints/twist_span = 9.999996
+joint_constraints/bias = 0.3
+joint_constraints/softness = 0.8
+joint_constraints/relaxation = 1.0
+
+[node name="Shape" type="CollisionShape3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D/PB_Meio" unique_id=1238468140]
+transform = Transform3D(1, 0, -2.5313546e-15, 0, 1, -1.4210855e-14, 4.5741e-15, 1.4210855e-14, 1, 0, 0, 0)
+shape = SubResource("SphereShape3D_wgvhf")
+
+[node name="PB_BasePernaAtras_R" type="PhysicalBone3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" unique_id=923387735]
+transform = Transform3D(5.6614463e-06, 3.7563984, 1.3745806, -1.2636263e-05, 1.3745806, -3.7563984, -4, 9.742715e-07, 1.3812238e-05, 1.4393181, 0.17970826, -0.78966784)
+collision_layer = 16
+joint_type = 2
+body_offset = Transform3D(4.0000014, 1.2496207e-07, -2.6163707e-07, -2.7398528e-11, 4.0000024, -3.5762451e-07, 7.094059e-11, 3.5763122e-07, 4.0000014, 0, 0, 0)
+mass = 16.525642
+bone_name = "BasePernaAtras_R"
+joint_constraints/swing_span = 30.0
+joint_constraints/twist_span = 9.999996
+joint_constraints/bias = 0.3
+joint_constraints/softness = 0.8
+joint_constraints/relaxation = 1.0
+
+[node name="Shape" type="CollisionShape3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D/PB_BasePernaAtras_R" unique_id=497409652]
+transform = Transform3D(1.0000002, 2.7330148e-07, 3.372861e-07, -2.4371764e-07, 0.9964045, -0.08476493, -3.592579e-07, 0.084765255, 0.99640244, 2.0861626e-07, 0.310277, 0.03269074)
+shape = SubResource("CapsuleShape3D_41w64")
+
+[node name="PB_BasePernaMeio_R" type="PhysicalBone3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1964671027]
+transform = Transform3D(0.06968736, 3.7556617, 1.3748262, 0.025499599, 1.3745896, -3.7563083, -3.9993117, 0.07420618, 5.9128797e-06, 1.0528297, 0.17970836, -2.6013305)
+collision_layer = 16
+joint_type = 2
+body_offset = Transform3D(4.000001, -1.7136335e-07, 6.5362656e-08, 4.4703484e-08, 4.000001, 9.527193e-06, -4.602498e-09, -9.311001e-06, 4.000001, 0, 0, 0)
+mass = 16.525642
+bone_name = "BasePernaMeio_R"
+joint_constraints/swing_span = 30.0
+joint_constraints/twist_span = 9.999996
+joint_constraints/bias = 0.3
+joint_constraints/softness = 0.8
+joint_constraints/relaxation = 1.0
+
+[node name="Shape" type="CollisionShape3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D/PB_BasePernaMeio_R" unique_id=213859156]
+transform = Transform3D(1.0000001, 6.053597e-07, -1.9441359e-08, -5.5134296e-07, 0.9964041, -0.08476466, -3.1884042e-08, 0.084765, 0.99640226, 2.9802322e-07, 0.31027672, 0.03269059)
+shape = SubResource("CapsuleShape3D_qvhxf")
+
+[node name="PB_BasePernaFronte_R" type="PhysicalBone3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1237427660]
+transform = Transform3D(0.24662098, 3.7473404, 1.3771775, 0.08469701, 1.374581, -3.7554433, -3.9914916, 0.26070344, 0.0054030004, 0.9867041, 0.17970845, -4.2311573)
+collision_layer = 16
+joint_type = 2
+body_offset = Transform3D(4.000002, 2.3841858e-07, -1.0570511e-07, 0, 4.000002, 2.3958273e-07, -2.7939677e-09, -1.18481694e-07, 4.0000024, 0, 0, 0)
+mass = 16.525642
+bone_name = "BasePernaFronte_R"
+joint_constraints/swing_span = 30.0
+joint_constraints/twist_span = 9.999996
+joint_constraints/bias = 0.3
+joint_constraints/softness = 0.8
+joint_constraints/relaxation = 1.0
+
+[node name="Shape" type="CollisionShape3D" parent="ScavangerBug2/ScavangerBug/Skeleton3D/PhysicalBoneSimulator3D/PB_BasePernaFronte_R" unique_id=1064543704]
+transform = Transform3D(1, 1.7881393e-07, -1.8719584e-07, -1.8626451e-07, 0.9964043, -0.084764875, 1.6926788e-07, 0.0847653, 0.9964021, 1.1920929e-07, 0.3102768, 0.032690693)
+shape = SubResource("CapsuleShape3D_4uqa6")
+
+[node name="HitReceiver" type="Node" parent="." unique_id=639699775 node_paths=PackedStringArray("health")]
+script = ExtResource("5_tw6mk")
+health = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://dp44iselawyo1"
+metadata/has_hurtboxes = true
+
+[node name="HealthComponent" type="Node" parent="." unique_id=79797159]
+script = ExtResource("6_lokia")
+use_blood_particles = true
+metadata/_custom_type_script = "uid://dda82qjibrxv8"
+
+[node name="EnemyAttacker" type="Node" parent="." unique_id=1149688585]
+script = ExtResource("8_e6plf")
+metadata/_custom_type_script = "uid://oogxqsk2vvqb"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1242018765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09158707, -0.8413601)
+shape = SubResource("CylinderShape3D_6kgyo")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=741307484]
+avoidance_enabled = true
+
+[node name="BTPlayer" type="BTPlayer" parent="." unique_id=1712701504]
+behavior_tree = ExtResource("12_nq0u3")
+blackboard_plan = SubResource("BlackboardPlan_sw56x")
+
+[node name="DetectionComponent" type="Node3D" parent="." unique_id=1117176357]
+script = ExtResource("12_hgg0y")
+vision_range = 4.01
+vision_angle = 27.671
+metadata/_custom_type_script = "uid://cirjb7b5fvyg5"
+
+[node name="RagdollComponent" type="Node" parent="." unique_id=1455158525 node_paths=PackedStringArray("skeleton")]
+script = ExtResource("15_efjfo")
+skeleton = NodePath("../ScavangerBug2/ScavangerBug/Skeleton3D")
+corpse_time = 100.0
+ragdoll_mask = 9
+metadata/_custom_type_script = "uid://ctyuc48l8j7t6"
+
+[editable path="ScavangerBug2"]

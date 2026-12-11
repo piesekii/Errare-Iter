@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ckkut5feo18iy"]
+
+[ext_resource type="Script" uid="uid://bbe766jy8yavj" path="res://Scripts/Data/attack_data.gd" id="1_iyawo"]
+[ext_resource type="PackedScene" uid="uid://cb4shxoom2ysx" path="res://Player/Hand/RightHand/Weapons/RustedMace/rusted_mace.tscn" id="2_6cb8j"]
+[ext_resource type="Script" uid="uid://ctyly02cesqfa" path="res://Scripts/Data/weapon_data.gd" id="3_gk2lq"]
+
+[sub_resource type="Resource" id="Resource_iyawo"]
+script = ExtResource("1_iyawo")
+direction = 3
+turn_cap_deg = 0.0
+weapon_type = "Mace"
+animation = &"Mace_Slash01"
+blend_in = 0.1
+hit_end = 1.0
+chain_open = 0.6
+chain_close = 1.0
+stagger_time = 0.6
+tremble_position = 0.004
+tremble_rotation_deg = 2.0
+camera_kick = Vector2(0.3, 0.8)
+tags = PackedStringArray()
+metadata/_custom_type_script = "uid://bbe766jy8yavj"
+
+[sub_resource type="Resource" id="Resource_gk2lq"]
+script = ExtResource("1_iyawo")
+direction = 1
+turn_cap_deg = 0.0
+weapon_type = "Mace"
+animation = &"Mace_Slash02"
+blend_in = 0.08
+hit_start = 0.05
+hit_end = 1.0
+chain_open = 0.5
+chain_close = 1.0
+stagger_time = 0.6
+tremble_position = 0.004
+tremble_rotation_deg = 2.0
+camera_kick = Vector2(0.3, 0.8)
+tags = PackedStringArray()
+metadata/_custom_type_script = "uid://bbe766jy8yavj"
+
+[resource]
+script = ExtResource("3_gk2lq")
+scene = ExtResource("2_6cb8j")
+weapon_type = "Mace"
+idle_animation = &"Mace_Idle"
+light_chain = Array[ExtResource("1_iyawo")]([SubResource("Resource_iyawo"), SubResource("Resource_gk2lq")])
+handling = 0
+draw_animation = &"Mace_Drawing"
+holster_animation = &"Mace_Holstering"
+grip_position = Vector3(-0.03, -0.005, 0.01)
+grip_rotation_deg = Vector3(-90.435, -3.875, -0.39)
+grip_scale = 0.72
+metadata/_custom_type_script = "uid://ctyly02cesqfa"

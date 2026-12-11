@@ -17,6 +17,7 @@ nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
@@ -39,7 +40,20 @@ import_script/path="uid://uqdc1157bxv6"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"dead_body_cloth": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/dead_body_cloth.tres",
+"use_external/path": "uid://b25f1h8rd46k0"
+},
+"dead_body_skin": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/dead_body_skin.tres",
+"use_external/path": "uid://bkvlt1287tf51"
+}
+}
+}
 blender/nodes/visible=0
 blender/nodes/active_collection_only=false
 blender/nodes/punctual_lights=true

@@ -1,0 +1,10 @@
+schema_version = 1
+name = "ErrareIterProjectBlender"
+
+[[asset_libraries]]
+name = "Local Asset Library"
+import_method = "PACK"
+path = "{project_root}"
+use_relative_path = true
+uuid = "60e00b84-be73-47e5-9a21-27289bd72062"
+

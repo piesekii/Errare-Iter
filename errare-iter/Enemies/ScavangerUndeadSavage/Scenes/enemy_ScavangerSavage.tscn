@@ -225,8 +225,78 @@ attacker = NodePath("EnemyAttacker")
 
 [node name="ScavangerSavage" parent="." unique_id=461372613 instance=ExtResource("2_48004")]
 
-[node name="BA_spine_01_x" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" parent_id_path=PackedInt32Array(461372613, 972654502, 405036607) index="6" unique_id=227119672]
-transform = Transform3D(1, -1.1015368e-19, -2.3288388e-20, 1.1015156e-19, 1, -9.107254e-05, 2.3298422e-20, 9.107255e-05, 0.99999994, 0, -0.43463993, 0.019737776)
+[node name="Skeleton3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead" parent_id_path=PackedInt32Array(461372613, 972654502, 698125524) index="0" unique_id=328276371]
+bones/0/position = Vector3(0.8943243, 0.16974878, 0.79525423)
+bones/0/rotation = Quaternion(-0.37913507, 0.015629966, 0.87494177, -0.30081424)
+bones/1/position = Vector3(-0.99879646, -0.053558826, 0.78137326)
+bones/1/rotation = Quaternion(0.60031253, 0.05278282, 0.78808147, 0.12556453)
+bones/2/position = Vector3(-0.048086166, -0.5893245, 0.5796307)
+bones/2/rotation = Quaternion(0.9989291, 0.04626786, 3.4534073e-06, -1.2197148e-07)
+bones/3/position = Vector3(0.25549108, 4.502105, -0.636546)
+bones/3/rotation = Quaternion(-0.064337865, 0.9517065, -0.2990053, -0.026671153)
+bones/4/rotation = Quaternion(-0.011238573, 0.99820435, -0.058806058, 0.0018956449)
+bones/5/position = Vector3(0.39459267, 0.81835014, 2.6175994e-06)
+bones/5/rotation = Quaternion(0.002010331, -0.7222207, 0.01868659, 0.6914073)
+bones/6/position = Vector3(-1.0134693, 4.421307, 0.37277877)
+bones/6/rotation = Quaternion(-0.023902295, 0.9535769, -0.29526582, 0.0542019)
+bones/7/rotation = Quaternion(0.011242116, 0.99820393, -0.058814272, -0.0018945254)
+bones/8/position = Vector3(-0.3945928, 0.8183501, -2.7308142e-06)
+bones/8/rotation = Quaternion(0.058597617, 0.7044397, 0.18895286, 0.6816363)
+bones/9/position = Vector3(-0.14265633, 0.37819815, 0.65390676)
+bones/9/rotation = Quaternion(-0.049286067, -0.002844052, 0.04618036, 0.9977125)
+bones/10/rotation = Quaternion(-0.14685789, -0.0017913879, -0.00051187276, 0.98915595)
+bones/11/position = Vector3(1.18974, -1.7531545, -0.144429)
+bones/11/rotation = Quaternion(0.6045804, -0.24200834, 0.7579653, -0.037459232)
+bones/12/position = Vector3(-0.0027186072, 0.0031530308, -0.07972153)
+bones/12/rotation = Quaternion(-1.7229468e-08, 1.5553087e-07, -7.4505815e-09, 1)
+bones/13/rotation = Quaternion(-0.06598175, 0.005780276, -0.08708133, 0.993997)
+bones/14/rotation = Quaternion(-0.51136994, -0.04980315, 0.05976082, 0.85583234)
+bones/15/rotation = Quaternion(-0.7913173, -0.013299069, -0.026229499, 0.61069816)
+bones/16/rotation = Quaternion(-0.5211745, -0.037016552, 0.00785317, 0.8526109)
+bones/17/rotation = Quaternion(-0.22984137, -0.06487094, 0.26377064, 0.9345533)
+bones/18/rotation = Quaternion(0.9900738, 0.107641146, 0.03158975, -0.08467202)
+bones/19/rotation = Quaternion(0.9158158, 0.21626261, 0.07698126, 0.3295237)
+bones/20/rotation = Quaternion(-0.010752954, -0.004881503, -0.5705248, 0.8211955)
+bones/24/position = Vector3(0.766275, 0.18398887, 0.014211785)
+bones/24/rotation = Quaternion(0.4804947, 0.035974145, -0.84314126, 0.23862839)
+bones/26/position = Vector3(-1.0977309, -1.837743, -0.19455184)
+bones/26/rotation = Quaternion(0.5737102, -0.15542623, -0.7883959, 0.15852827)
+bones/27/position = Vector3(0.0027186936, 0.0031534182, -0.07972146)
+bones/27/rotation = Quaternion(-1.5075788e-08, -7.200288e-08, 8.3819005e-09, 1)
+bones/28/rotation = Quaternion(-0.06598177, -0.0057802317, 0.0870814, 0.99399686)
+bones/29/rotation = Quaternion(-0.51136994, 0.049803134, -0.059760787, 0.85583234)
+bones/30/rotation = Quaternion(-0.7913172, 0.013299149, 0.026229504, 0.61069816)
+bones/31/rotation = Quaternion(-0.5211747, 0.037016578, -0.007853183, 0.8526107)
+bones/32/rotation = Quaternion(-0.2298414, 0.06487098, -0.26377052, 0.9345534)
+bones/33/rotation = Quaternion(0.99007386, -0.107641056, -0.03159074, -0.084672034)
+bones/34/rotation = Quaternion(0.9158156, -0.21626206, -0.07698177, 0.32952455)
+bones/35/rotation = Quaternion(-0.010752868, 0.0048814625, 0.5705248, 0.8211954)
+bones/39/position = Vector3(-0.7662752, 0.1839887, 0.0142118875)
+bones/39/rotation = Quaternion(0.46653607, 0.009317518, 0.8745022, 0.1322999)
+bones/41/position = Vector3(-0.08919525, -0.19669533, 0.5697352)
+bones/41/rotation = Quaternion(-0.025896914, -0.0017613117, 0.046234332, 0.99859333)
+bones/42/position = Vector3(-0.038359642, -0.74935436, 0.6297332)
+bones/42/rotation = Quaternion(-0.05362276, -0.0054787286, 0.045942336, 0.9974888)
+bones/43/position = Vector3(1.185358, -0.293231, 0.93974173)
+bones/43/rotation = Quaternion(-0.3589263, -0.12312444, 0.92445034, 0.03746867)
+bones/44/rotation = Quaternion(1.4330188e-07, 0.8618473, 4.5284344e-07, -0.507168)
+bones/45/position = Vector3(-1.074894, -0.59819317, 0.9137006)
+bones/45/rotation = Quaternion(0.593021, -0.107178636, 0.79332894, -0.08641719)
+bones/46/rotation = Quaternion(6.071456e-08, 0.9442777, 4.6714945e-07, 0.32915002)
+bones/47/position = Vector3(-0.22253418, 1.2467146, 0.4668553)
+bones/47/rotation = Quaternion(-0.08469206, -0.006334807, 0.04583215, 0.99533236)
+bones/48/position = Vector3(0.53053474, -3.0902896, 0.62143475)
+bones/48/rotation = Quaternion(-0.7233552, 0.08349232, 0.67431223, -0.12283896)
+bones/49/rotation = Quaternion(2.5255713e-07, -0.0595802, -3.3520124e-08, 0.99822354)
+bones/50/position = Vector3(-0.51915836, -3.053232, -0.017945945)
+bones/50/rotation = Quaternion(0.72979766, 0.014361896, 0.6807146, 0.06178027)
+bones/51/rotation = Quaternion(-2.3369594e-07, 0.059196014, -1.4212529e-08, 0.9982464)
+bones/52/position = Vector3(0.47549915, -2.228993, 0.60053277)
+bones/52/rotation = Quaternion(-0.7280045, -0.014933387, 0.6847231, -0.03067423)
+bones/53/position = Vector3(-0.4422512, -2.246939, 0.2808425)
+bones/53/rotation = Quaternion(0.7135173, -0.15396127, 0.67666304, -0.096520364)
+
+[node name="BA_spine_01_x" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" index="6" unique_id=227119672]
 bone_name = "spine_01.x"
 bone_idx = 42
 metadata/generated_hurtbox = true
@@ -255,8 +325,7 @@ bone_name = &"spine_01.x"
 transform = Transform3D(1, 1.1015156e-19, 2.3298424e-20, -1.1015368e-19, 1, 9.107255e-05, -2.3288394e-20, -9.107256e-05, 1.0000001, 3.0745308e-20, 0.27911282, 5.5879354e-09)
 shape = SubResource("CapsuleShape3D_48004")
 
-[node name="BA_spine_02_x" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" parent_id_path=PackedInt32Array(461372613, 972654502, 405036607) index="7" unique_id=468623951]
-transform = Transform3D(1, -1.1246721e-19, -1.12330376e-20, 1.0764066e-19, 0.9779453, -0.2088608, 3.4475295e-20, 0.2088608, 0.9779453, 0, 0.1235857, 0.019788625)
+[node name="BA_spine_02_x" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" index="7" unique_id=468623951]
 bone_name = "spine_02.x"
 bone_idx = 41
 metadata/generated_hurtbox = true
@@ -273,8 +342,7 @@ bone_name = &"spine_02.x"
 transform = Transform3D(1, 1.124672e-19, 1.123304e-20, -1.1246722e-19, 1.0000001, 2.9802322e-08, -1.1233042e-20, -2.9802322e-08, 1.0000001, 3.1441542e-20, 0.2795619, -9.313226e-09)
 shape = SubResource("CapsuleShape3D_yt8re")
 
-[node name="BA_spine_03_x" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" parent_id_path=PackedInt32Array(461372613, 972654502, 405036607) index="8" unique_id=1685838952]
-transform = Transform3D(1, -1.1315413e-19, -7.925157e-21, 1.06953716e-19, 0.9638622, -0.26640132, 3.7783174e-20, 0.26640135, 0.9638621, 0, 0.6703782, 0.13656765)
+[node name="BA_spine_03_x" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" index="8" unique_id=1685838952]
 bone_name = "spine_03.x"
 bone_idx = 9
 metadata/generated_hurtbox = true
@@ -291,8 +359,7 @@ bone_name = &"spine_03.x"
 transform = Transform3D(1, 1.7134624e-06, -2.3243436e-07, -1.7134626e-06, 1, -1.7881393e-07, 2.3243408e-07, 1.7881393e-07, 1.0000001, 4.7683716e-07, 0.2782886, 4.4703484e-08)
 shape = SubResource("CapsuleShape3D_dxixv")
 
-[node name="BA_neck_x" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" parent_id_path=PackedInt32Array(461372613, 972654502, 405036607) index="9" unique_id=1135638189]
-transform = Transform3D(1, -9.591558e-20, -6.055465e-20, 1.0695371e-19, 0.9751147, 0.2217008, 3.7783174e-20, -0.22170074, 0.9751147, 9.536743e-07, 1.206842, 0.2848407)
+[node name="BA_neck_x" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" index="9" unique_id=1135638189]
 bone_name = "neck.x"
 bone_idx = 10
 metadata/generated_hurtbox = true
@@ -311,8 +378,7 @@ stagger_multiplier = 1.3
 transform = Transform3D(1, -2.766954e-06, -3.1058258e-07, 2.766954e-06, 0.99999994, 1.6391277e-07, 3.1058198e-07, -2.3841858e-07, 1, -4.7683716e-07, 0.17233288, -5.9604645e-08)
 shape = SubResource("CapsuleShape3D_iv828")
 
-[node name="BA_head_x" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" parent_id_path=PackedInt32Array(461372613, 972654502, 405036607) index="10" unique_id=977022476]
-transform = Transform3D(1, 0, -4.2351647e-22, 0, 1, 0, 4.235165e-22, 0, 0.99999994, 0, 1.5429306, 0.20842798)
+[node name="BA_head_x" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" index="10" unique_id=977022476]
 bone_name = "head.x"
 bone_idx = 47
 metadata/generated_hurtbox = true
@@ -335,8 +401,7 @@ shape = SubResource("SphereShape3D_d0ayo")
 script = ExtResource("6_iv828")
 metadata/_custom_type_script = "uid://cv083uijelir6"
 
-[node name="BA_arm_stretch_l" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" parent_id_path=PackedInt32Array(461372613, 972654502, 405036607) index="11" unique_id=1565562072]
-transform = Transform3D(-0.14925443, 0.9387442, -0.31061605, -0.27444395, -0.3411214, -0.8990642, -0.9499492, -0.04894259, 0.3085465, 1.2972498, 0.6509862, 0.17159753)
+[node name="BA_arm_stretch_l" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" index="11" unique_id=1565562072]
 bone_name = "arm_stretch.l"
 bone_idx = 0
 metadata/generated_hurtbox = true
@@ -355,8 +420,7 @@ stagger_multiplier = 0.6
 transform = Transform3D(0.24176238, 1.7136335e-07, -0.97033566, -1.4342368e-07, 1.0000002, 1.6018748e-07, 0.9703357, 3.3527613e-08, 0.24176237, 0, 0.28281063, 0)
 shape = SubResource("CapsuleShape3D_bv41w")
 
-[node name="BA_arm_stretch_r" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" parent_id_path=PackedInt32Array(461372613, 972654502, 405036607) index="12" unique_id=20087989]
-transform = Transform3D(-0.14925443, -0.938744, 0.31061614, 0.27444384, -0.34112138, -0.8990643, 0.94994915, -0.048942618, 0.30854654, -1.2972498, 0.6509862, 0.17159753)
+[node name="BA_arm_stretch_r" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" index="12" unique_id=20087989]
 bone_name = "arm_stretch.r"
 bone_idx = 1
 metadata/generated_hurtbox = true
@@ -375,8 +439,7 @@ stagger_multiplier = 0.6
 transform = Transform3D(0.24176227, -1.5646219e-07, 0.97033566, 5.3085387e-08, 1.0000002, 1.7508864e-07, -0.9703356, -1.8626451e-08, 0.24176222, 0, 0.2828107, -5.9604645e-08)
 shape = SubResource("CapsuleShape3D_mco1y")
 
-[node name="BA_forearm_stretch_l" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" parent_id_path=PackedInt32Array(461372613, 972654502, 405036607) index="13" unique_id=417396113]
-transform = Transform3D(-0.37152863, 0.87491953, -0.31061602, -0.18394688, -0.39729965, -0.89906406, -0.91001654, -0.27689123, 0.30854693, 1.8282232, 0.4580407, 0.14391442)
+[node name="BA_forearm_stretch_l" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" index="13" unique_id=417396113]
 bone_name = "forearm_stretch.l"
 bone_idx = 43
 metadata/generated_hurtbox = true
@@ -395,8 +458,7 @@ stagger_multiplier = 0.6
 transform = Transform3D(-0.104498565, -4.7683716e-07, -0.9945249, -2.2351742e-08, 1, -4.61936e-07, 0.994525, -9.685755e-08, -0.104498565, -2.9802322e-07, 0.5015812, 0)
 shape = SubResource("CapsuleShape3D_y76nr")
 
-[node name="BA_forearm_stretch_r" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" parent_id_path=PackedInt32Array(461372613, 972654502, 405036607) index="14" unique_id=1866145290]
-transform = Transform3D(-0.37152848, -0.87491953, 0.31061617, 0.1839466, -0.39729977, -0.89906424, 0.9100166, -0.27689117, 0.30854666, -1.8282232, 0.4580407, 0.14391442)
+[node name="BA_forearm_stretch_r" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" index="14" unique_id=1866145290]
 bone_name = "forearm_stretch.r"
 bone_idx = 45
 metadata/generated_hurtbox = true
@@ -415,8 +477,7 @@ stagger_multiplier = 0.6
 transform = Transform3D(-0.10449973, -2.9802322e-07, 0.99452496, 4.3213367e-07, 0.9999998, 3.874302e-07, -0.9945248, 5.2154064e-07, -0.10449967, -1.1920929e-07, 0.50158036, 1.7881393e-07)
 shape = SubResource("CapsuleShape3D_ynbns")
 
-[node name="BA_hand_l" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" parent_id_path=PackedInt32Array(461372613, 972654502, 405036607) index="15" unique_id=2015792878]
-transform = Transform3D(0.32903054, 0.87014234, 0.36686635, -0.09275293, -0.35684016, 0.9295492, 0.9397528, -0.33987805, -0.03670302, 2.7059097, 0.05948472, -0.13385206)
+[node name="BA_hand_l" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" index="15" unique_id=2015792878]
 bone_name = "hand.l"
 bone_idx = 11
 metadata/generated_hurtbox = true
@@ -435,8 +496,7 @@ stagger_multiplier = 0.6
 transform = Transform3D(0.45451692, 7.1525574e-07, 0.89073837, -7.4505806e-08, 1.0000001, -8.34465e-07, -0.89073825, 3.306195e-07, 0.4545168, 1.1920929e-07, 0.22594357, 2.3841858e-07)
 shape = SubResource("CapsuleShape3D_rl7ok")
 
-[node name="BA_hand_r" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" parent_id_path=PackedInt32Array(461372613, 972654502, 405036607) index="16" unique_id=895683747]
-transform = Transform3D(0.32903066, -0.8701422, -0.3668663, 0.09275301, -0.35684, 0.92954916, -0.9397527, -0.33987808, -0.0367029, -2.7059078, 0.05948472, -0.13385206)
+[node name="BA_hand_r" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" index="16" unique_id=895683747]
 bone_name = "hand.r"
 bone_idx = 26
 metadata/generated_hurtbox = true
@@ -455,8 +515,7 @@ stagger_multiplier = 0.6
 transform = Transform3D(0.45451832, 2.9802322e-07, -0.89073753, -1.1026859e-06, 1.0000001, -2.682209e-07, 0.89073753, 1.0598451e-06, 0.45451823, 1.1920929e-07, 0.22594309, 1.1920929e-07)
 shape = SubResource("CapsuleShape3D_h0dcb")
 
-[node name="BA_thigh_stretch_l" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" parent_id_path=PackedInt32Array(461372613, 972654502, 405036607) index="17" unique_id=1571705260]
-transform = Transform3D(-0.041732546, -0.022168247, -0.9988827, 0.06198842, -0.99788487, 0.019556282, -0.9972039, -0.061103024, 0.043018457, 0.3754549, -2.1144705, 0.048018422)
+[node name="BA_thigh_stretch_l" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" index="17" unique_id=1571705260]
 bone_name = "thigh_stretch.l"
 bone_idx = 52
 metadata/generated_hurtbox = true
@@ -475,8 +534,7 @@ stagger_multiplier = 0.8
 transform = Transform3D(0.6080831, -1.1995435e-06, 0.7938734, 7.1153045e-07, 1.0000002, 9.611249e-07, -0.7938735, -2.0023435e-08, 0.6080831, 2.9802322e-08, 0.43165326, 1.7881393e-07)
 shape = SubResource("CapsuleShape3D_ekshh")
 
-[node name="BA_thigh_stretch_r" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" parent_id_path=PackedInt32Array(461372613, 972654502, 405036607) index="18" unique_id=374082767]
-transform = Transform3D(-0.041732065, 0.022168247, 0.9988829, -0.061988425, -0.9978851, 0.019556316, 0.99720395, -0.061103042, 0.04301786, -0.3754549, -2.1144705, 0.048018422)
+[node name="BA_thigh_stretch_r" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" index="18" unique_id=374082767]
 bone_name = "thigh_stretch.r"
 bone_idx = 53
 metadata/generated_hurtbox = true
@@ -495,8 +553,7 @@ stagger_multiplier = 0.8
 transform = Transform3D(0.6080834, 1.2032688e-06, -0.7938732, -7.1525574e-07, 1.0000002, 9.611249e-07, 0.7938733, -1.8859282e-08, 0.60808337, -2.9802322e-08, 0.43165326, 1.7881393e-07)
 shape = SubResource("CapsuleShape3D_ui8h4")
 
-[node name="BA_leg_stretch_l" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" parent_id_path=PackedInt32Array(461372613, 972654502, 405036607) index="19" unique_id=1434212528]
-transform = Transform3D(-0.04475319, -0.015170635, -0.99888283, -0.0992459, -0.9948707, 0.019556245, -0.99405605, 0.10001022, 0.04301798, 0.35631657, -2.9759512, -0.0047323103)
+[node name="BA_leg_stretch_l" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" index="19" unique_id=1434212528]
 bone_name = "leg_stretch.l"
 bone_idx = 48
 metadata/generated_hurtbox = true
@@ -515,8 +572,7 @@ stagger_multiplier = 0.8
 transform = Transform3D(-0.33829403, 7.4505806e-07, 0.9410404, 3.296882e-07, 1, -6.631017e-07, -0.9410405, 8.614734e-08, -0.33829403, 0, 1.0243175, 2.3841858e-07)
 shape = SubResource("CapsuleShape3D_7imj4")
 
-[node name="BA_leg_stretch_r" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" parent_id_path=PackedInt32Array(461372613, 972654502, 405036607) index="20" unique_id=1325486205]
-transform = Transform3D(-0.044752717, 0.015170643, 0.9988829, 0.09924592, -0.9948708, 0.019556198, 0.9940561, 0.10001023, 0.043017507, -0.35631657, -2.9759512, -0.0047323103)
+[node name="BA_leg_stretch_r" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" index="20" unique_id=1325486205]
 bone_name = "leg_stretch.r"
 bone_idx = 50
 metadata/generated_hurtbox = true
@@ -535,8 +591,7 @@ stagger_multiplier = 0.8
 transform = Transform3D(-0.3382889, -6.631017e-07, -0.9410424, -6.891787e-08, 1.0000001, -6.7055225e-07, 0.9410424, -1.5646219e-07, -0.3382889, 0, 1.0243175, 2.9802322e-08)
 shape = SubResource("CapsuleShape3D_5g785")
 
-[node name="BA_foot_l" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" parent_id_path=PackedInt32Array(461372613, 972654502, 405036607) index="21" unique_id=427387645]
-transform = Transform3D(-0.99590385, -0.06268132, -0.06516516, 0.01776584, -0.8423129, 0.5386961, -0.08865561, 0.5353317, 0.8399763, 0.325237, -5.014078, 0.20015213)
+[node name="BA_foot_l" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" index="21" unique_id=427387645]
 bone_name = "foot.l"
 bone_idx = 3
 metadata/generated_hurtbox = true
@@ -555,8 +610,7 @@ stagger_multiplier = 0.8
 transform = Transform3D(-0.98884654, -9.0785325e-06, -0.14893812, -9.037554e-06, 0.9999999, -8.6426735e-07, 0.14893809, 5.364418e-07, -0.9888463, -9.23872e-07, 0.10087681, 0)
 shape = SubResource("CapsuleShape3D_dvw0c")
 
-[node name="BA_foot_r" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" parent_id_path=PackedInt32Array(461372613, 972654502, 405036607) index="22" unique_id=1594428318]
-transform = Transform3D(-0.99590355, 0.062681295, 0.065165065, -0.017765885, -0.8423129, 0.5386959, 0.08865553, 0.5353315, 0.8399761, -0.32523754, -5.014078, 0.20015211)
+[node name="BA_foot_r" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" index="22" unique_id=1594428318]
 bone_name = "foot.r"
 bone_idx = 6
 metadata/generated_hurtbox = true
@@ -575,15 +629,15 @@ stagger_multiplier = 0.8
 transform = Transform3D(-0.9888441, 4.258007e-06, 0.14895457, 4.2021275e-06, 0.99999994, -6.556511e-07, -0.14895457, 8.940697e-08, -0.98884404, 4.172325e-07, 0.10087633, 0)
 shape = SubResource("CapsuleShape3D_7p1mf")
 
-[node name="PhysicalBoneSimulator3D" type="PhysicalBoneSimulator3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" parent_id_path=PackedInt32Array(461372613, 972654502, 405036607) index="23" unique_id=1436730716]
+[node name="PhysicalBoneSimulator3D" type="PhysicalBoneSimulator3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" index="23" unique_id=1436730716]
 metadata/ragdoll_generated = true
 metadata/built_scale = 0.27
 
 [node name="PB_spine_01_x" type="PhysicalBone3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D/PhysicalBoneSimulator3D" unique_id=26780505]
-transform = Transform3D(3.7037036, -4.2460144e-07, -7.9609445e-06, 4.238788e-07, 3.7037036, -0.00033620305, 7.960983e-06, 0.00033620305, 3.7037036, -1.5804544e-06, -0.43463755, 0.019736823)
+transform = Transform3D(3.6878467, -0.3372823, -0.058735885, 0.3416353, 3.6667705, 0.3943375, 0.022239348, -0.3980671, 3.6821826, -0.03837234, -0.74937963, 0.62973404)
 collision_layer = 16
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2672318e-07, -6.437303e-07, 2.5749094e-07)
-body_offset = Transform3D(3.7037036, -4.246014e-07, -7.9609445e-06, 4.246038e-07, 3.7037036, 1.1026859e-06, 7.960945e-06, -1.1026859e-06, 3.7037039, -1.5804544e-06, 2.3841858e-06, -9.536743e-07)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0394066e-06, 6.437301e-06, 4.5059406e-07)
+body_offset = Transform3D(3.7037039, 6.170012e-07, -6.6105276e-06, -6.069895e-07, 3.703704, -5.6028366e-06, 6.617978e-06, 5.6028366e-06, 3.703704, -1.4960766e-05, -2.3841858e-05, -1.66893e-06)
 mass = 6.8704686
 bone_name = "spine_01.x"
 
@@ -596,10 +650,10 @@ transform = Transform3D(1, 1.1015156e-19, 2.3298424e-20, -1.1015368e-19, 1, 9.10
 shape = SubResource("CapsuleShape3D_ntmth")
 
 [node name="PB_spine_02_x" type="PhysicalBone3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1166147341]
-transform = Transform3D(3.7037036, -1.542518e-08, 2.0763832e-06, 4.4876e-07, 3.62202, -0.7735583, -2.0273678e-06, 0.7735583, 3.62202, -2.0861626e-06, 0.12355757, 0.019786347)
+transform = Transform3D(3.6878464, -0.34165683, -0.021899953, 0.3423327, 3.6829016, 0.19095723, 0.004161655, -0.19216385, 3.698713, -0.0892023, -0.19675732, 0.56974053)
 collision_layer = 16
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6326456e-07, 7.4672694e-06, -9.655944e-07)
-body_offset = Transform3D(3.7037034, -1.542518e-08, 2.0763832e-06, 1.542503e-08, 3.7037039, 2.3841858e-07, -2.0763835e-06, -2.3841858e-07, 3.7037039, -2.0861626e-06, -2.7656555e-05, 3.5762787e-06)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.435909e-06, 1.647949e-05, -5.793526e-07)
+body_offset = Transform3D(3.7037036, 5.532638e-08, -2.3390166e-06, -6.434857e-08, 3.7037044, 1.5199184e-06, 2.339948e-06, -1.4901161e-06, 3.703704, -1.2725592e-05, -6.1035156e-05, 2.1457672e-06)
 mass = 3.9795227
 bone_name = "spine_02.x"
 
@@ -608,10 +662,10 @@ transform = Transform3D(0.99999994, 1.124672e-19, 1.1233042e-20, -1.1246722e-19,
 shape = SubResource("CapsuleShape3D_vjvfc")
 
 [node name="PB_spine_03_x" type="PhysicalBone3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1619152658]
-transform = Transform3D(3.7037036, 5.024189e-07, 4.674308e-06, 7.6097865e-07, 3.5698602, -0.9866713, -4.6392333e-06, 0.9866713, 3.5698602, 4.5597553e-06, 0.67033386, 0.1365543)
+transform = Transform3D(3.6878471, -0.34025326, -0.037876017, 0.34232968, 3.669913, 0.36327866, 0.0041566323, -0.3652242, 3.6856499, -0.14262567, 0.37800074, 0.65392894)
 collision_layer = 16
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.231136e-06, 1.24883645e-05, 2.896786e-07)
-body_offset = Transform3D(3.7037036, 5.024189e-07, 4.674308e-06, -5.024194e-07, 3.7037039, 4.172325e-07, -4.6743075e-06, -4.7683716e-07, 3.7037039, 4.5597553e-06, -4.6253204e-05, -1.0728836e-06)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3232939e-06, 5.420207e-05, -6.4366594e-07)
+body_offset = Transform3D(3.703704, 2.5870686e-06, 2.8805807e-06, -2.604007e-06, 3.7037039, 4.4703484e-06, -2.8819777e-06, -4.5597553e-06, 3.703704, 1.2308359e-05, -0.00020074844, 2.3841858e-06)
 mass = 3.9725244
 bone_name = "spine_03.x"
 
@@ -620,11 +674,11 @@ transform = Transform3D(1, 1.7134626e-06, -2.3243437e-07, -1.7134626e-06, 1, -1.
 shape = SubResource("CapsuleShape3D_qpxby")
 
 [node name="PB_neck_x" type="PhysicalBone3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1531533816]
-transform = Transform3D(3.7037036, 0.00017376867, -0.00033194709, -9.585432e-05, 3.6115427, 0.8210856, 0.00036221035, -0.82108563, 3.6115425, 5.364418e-07, 1.2068219, 0.28484017)
+transform = Transform3D(3.6878474, -0.3086947, -0.14801909, 0.34185252, 3.406628, 1.4126022, 0.01840945, -1.4202168, 3.420536, -0.19379088, 0.9296427, 0.5990195)
 collision_layer = 16
 joint_type = 2
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1252629e-07, 5.278603e-06, 1.351782e-06)
-body_offset = Transform3D(3.7037036, 0.00017376867, -0.0003319471, -0.00017377129, 3.7037039, -2.9206276e-05, 0.0003319457, 2.8967857e-05, 3.7037036, -4.172325e-07, -1.9550323e-05, -5.00679e-06)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2449933e-06, 1.3132276e-05, 6.5013132e-06)
+body_offset = Transform3D(3.7037034, 0.0002068216, -0.00040872023, -0.00020680949, 3.7037039, -3.194809e-05, 0.00040872768, 3.170967e-05, 3.703704, -8.314848e-06, -4.863739e-05, -2.4080276e-05)
 mass = 0.19572596
 bone_name = "neck.x"
 joint_constraints/swing_span = 30.0
@@ -638,10 +692,10 @@ transform = Transform3D(1, -2.766954e-06, -3.105826e-07, 2.7669541e-06, 0.999999
 shape = SubResource("CapsuleShape3D_lygxv")
 
 [node name="PB_head_x" type="PhysicalBone3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D/PhysicalBoneSimulator3D" unique_id=414635662]
-transform = Transform3D(3.7037036, -7.0151873e-07, 6.332968e-08, 7.0151873e-07, 3.7037036, 1.311302e-06, -6.332993e-08, -1.311302e-06, 3.7037036, -1.0728836e-06, 1.5429301, 0.20842786)
+transform = Transform3D(3.6878464, -0.33393738, -0.07546242, 0.34188634, 3.6350129, 0.6222674, 0.017957313, -0.62656903, 3.6502755, -0.22254917, 1.2466989, 0.46685565)
 collision_layer = 16
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.896786e-07, 1.2874597e-07, 3.2186556e-08)
-body_offset = Transform3D(3.7037036, -7.0151873e-07, 6.332968e-08, 7.0151873e-07, 3.7037036, 1.311302e-06, -6.3329935e-08, -1.3113021e-06, 3.7037039, -1.0728836e-06, -4.7683716e-07, -1.1920929e-07)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.425644e-06, 3.862382e-06, 5.471631e-07)
+body_offset = Transform3D(3.7037034, 1.3050158e-06, -4.397705e-06, -1.2947712e-06, 3.703704, -2.026558e-06, 4.4275075e-06, 1.9669533e-06, 3.7037048, -1.6391277e-05, -1.4305115e-05, -2.026558e-06)
 mass = 0.9202771
 bone_name = "head.x"
 
@@ -650,10 +704,10 @@ transform = Transform3D(1, 0, 4.235165e-22, 0, 1, 0, -4.2351657e-22, 0, 1.000000
 shape = SubResource("SphereShape3D_4mwpu")
 
 [node name="PB_arm_stretch_l" type="PhysicalBone3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D/PhysicalBoneSimulator3D" unique_id=2007828335]
-transform = Transform3D(-0.55279946, 3.476827, -1.1504387, -1.0164582, -1.2634227, -3.3298647, -3.51833, -0.18127115, 1.1427665, 1.2972649, 0.65098, 0.17159793)
+transform = Transform3D(-1.9686357, 1.9056702, -2.4920506, -1.9934762, -3.0316148, -0.74349594, -2.4223847, 0.9461263, 2.637104, 0.8943455, 0.16969395, 0.7952573)
 collision_layer = 16
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.574986e-07, -4.3934588e-06, -2.574809e-07)
-body_offset = Transform3D(3.7037034, 5.528331e-06, -7.1525574e-07, -5.289912e-06, 3.7037039, -9.261072e-06, 9.536743e-07, 9.432435e-06, 3.7037044, -9.536743e-07, 1.6272068e-05, 9.536743e-07)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3773343e-06, -1.525641e-05, 3.2197497e-07)
+body_offset = Transform3D(3.7037034, 7.927418e-06, 2.348423e-05, -7.56979e-06, 3.7037039, -3.325939e-05, -2.3961067e-05, 3.3557415e-05, 3.7037039, 1.6212463e-05, 5.6505203e-05, -1.1920929e-06)
 mass = 0.26319748
 bone_name = "arm_stretch.l"
 
@@ -662,10 +716,10 @@ transform = Transform3D(0.24176235, 1.7136335e-07, -0.9703356, -1.8952414e-07, 1
 shape = SubResource("CapsuleShape3D_2pr7b")
 
 [node name="PB_arm_stretch_r" type="PhysicalBone3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1690451949]
-transform = Transform3D(-0.5527924, -3.476827, 1.1504419, 1.0164623, -1.2634238, -3.3298628, 3.51833, -0.18126227, 1.1427681, -1.2972605, 0.6509867, 0.1716094)
+transform = Transform3D(-0.91744804, -0.49824968, 3.5535133, 0.9677125, -3.5662806, -0.25019526, 3.455321, 0.8664943, 1.0135906, -0.9987993, -0.053584576, 0.78140676)
 collision_layer = 16
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5405135e-06, -2.4783633e-06, 1.2875206e-07)
-body_offset = Transform3D(3.7037044, 2.875924e-06, 2.6226044e-06, -2.9802322e-06, 3.7037046, -1.2863427e-05, -2.861023e-06, 1.3139099e-05, 3.7037044, 1.3113022e-05, 9.179115e-06, -4.7683716e-07)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8235486e-06, -8.883497e-06, -2.188545e-06)
+body_offset = Transform3D(3.7037053, 8.34465e-07, -2.259016e-05, -8.940697e-07, 3.703706, -4.0352345e-05, 2.2172928e-05, 4.0337443e-05, 3.7037039, 2.527237e-05, 3.2901764e-05, 8.106232e-06)
 mass = 0.26319748
 bone_name = "arm_stretch.r"
 
@@ -674,10 +728,10 @@ transform = Transform3D(0.24176222, -1.4901161e-07, 0.9703357, 2.0721927e-08, 1.
 shape = SubResource("CapsuleShape3D_5aivj")
 
 [node name="PB_forearm_stretch_l" type="PhysicalBone3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1983483551]
-transform = Transform3D(-1.3760366, 3.240441, -1.1504285, -0.6812799, -1.4714795, -3.3298688, -3.3704307, -1.0255297, 1.1427634, 1.8282349, 0.45804358, 0.14392407)
+transform = Transform3D(-2.7390163, 0.07077635, -2.4920275, 0.5839345, -3.5810094, -0.74351376, -2.4236815, -0.94275284, 2.6371207, 1.1854362, -0.29329443, 0.9397302)
 collision_layer = 16
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6692647e-06, -1.7863456e-06, 7.7247756e-07)
-body_offset = Transform3D(3.7037034, 6.6161156e-06, 2.6226044e-06, -6.3180923e-06, 3.7037036, 2.8908253e-06, -2.6226044e-06, -2.2351742e-06, 3.7037044, -1.3589859e-05, 6.6161156e-06, -2.861023e-06)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6286354e-05, -1.7766957e-05, 1.2971175e-05)
+body_offset = Transform3D(3.703704, 3.0994415e-06, 8.583069e-06, -2.9206276e-06, 3.7037034, 4.6491623e-06, -9.059906e-06, -4.827976e-06, 3.7037046, -6.03199e-05, 6.580353e-05, -4.8041344e-05)
 mass = 0.26508802
 bone_name = "forearm_stretch.l"
 
@@ -686,10 +740,10 @@ transform = Transform3D(-0.104498565, -4.7683716e-07, -0.9945249, 2.2351742e-08,
 shape = SubResource("CapsuleShape3D_jvail")
 
 [node name="PB_forearm_stretch_r" type="PhysicalBone3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1701936570]
-transform = Transform3D(-1.3760169, -3.240451, 1.1504244, 0.68130153, -1.4714748, -3.3298666, 3.3704345, -1.025505, 1.1427745, -1.8282275, 0.45804167, 0.14393017)
+transform = Transform3D(-1.0434119, 0.03701955, 3.553497, -0.9786141, -3.563302, -0.25022835, 3.4162886, -1.0094203, 1.0136392, -1.0748876, -0.5982199, 0.9140701)
 collision_layer = 16
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3451773e-06, 2.091887e-07, -7.724886e-07)
-body_offset = Transform3D(3.7037039, 2.026558e-05, 1.04904175e-05, -2.0503998e-05, 3.7037036, 2.0861626e-06, -1.0728836e-05, -2.2947788e-06, 3.7037039, 1.6093254e-05, -7.748604e-07, 2.861023e-06)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.3453506e-05, 2.021244e-05, -2.9418965e-05)
+body_offset = Transform3D(3.7037039, 2.5868416e-05, 1.9073486e-05, -2.6106834e-05, 3.703703, -4.4107437e-06, -1.8537045e-05, 4.142523e-06, 3.7037032, 0.00034612417, -7.4863434e-05, 0.00010895729)
 mass = 0.26508766
 bone_name = "forearm_stretch.r"
 
@@ -698,11 +752,11 @@ transform = Transform3D(-0.10449973, -2.682209e-07, 0.99452496, 4.246831e-07, 0.
 shape = SubResource("CapsuleShape3D_dkcd3")
 
 [node name="PB_hand_l" type="PhysicalBone3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D/PhysicalBoneSimulator3D" unique_id=192222509]
-transform = Transform3D(1.218636, 3.2227497, 1.3587613, -0.3435296, -1.3216275, 3.4427764, 3.4805655, -1.2588118, -0.1359376, 2.7059252, 0.05950117, -0.13385668)
+transform = Transform3D(-0.89669174, -0.55468416, 3.5504494, -1.0470822, -3.460197, -0.8050323, 3.4375842, -1.1986591, 0.68092114, 1.2046021, -1.263236, 0.68440145)
 collision_layer = 16
 joint_type = 2
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2530027e-07, -2.4220392e-06, -5.7935695e-06)
-body_offset = Transform3D(3.7037044, -4.172325e-06, -1.6093254e-06, 4.172325e-06, 3.7037044, -2.9429793e-06, 1.4156103e-06, 2.8312206e-06, 3.703704, -8.34465e-07, 8.970499e-06, 2.1457672e-05)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4784067e-06, -1.557829e-05, -2.4035255e-05)
+body_offset = Transform3D(3.7037044, -8.821487e-06, -1.3709068e-06, 8.34465e-06, 3.7037039, -3.8444996e-06, 1.847744e-06, 3.874302e-06, 3.7037039, 9.179115e-06, 5.7697296e-05, 8.901954e-05)
 mass = 0.18564048
 bone_name = "hand.l"
 joint_constraints/swing_span = 30.0
@@ -716,11 +770,11 @@ transform = Transform3D(0.45451695, 7.1525574e-07, 0.8907384, -8.940697e-08, 1.0
 shape = SubResource("CapsuleShape3D_n807o")
 
 [node name="PB_hand_r" type="PhysicalBone3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D/PhysicalBoneSimulator3D" unique_id=342710412]
-transform = Transform3D(1.2186192, -3.2227492, -1.3587778, 0.3435396, -1.3216406, 3.4427705, -3.48057, -1.2587996, -0.13592738, -2.7058907, 0.0594306, -0.13383242)
+transform = Transform3D(-0.8967097, 0.55471325, -3.5504405, -1.9823507, -3.1285086, 0.011876885, -2.9972684, 1.9031944, 1.05435, -1.0648003, -1.5633485, 0.6402995)
 collision_layer = 16
 joint_type = 2
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8199868e-06, 6.114885e-07, 1.5449505e-05)
-body_offset = Transform3D(3.7037046, -8.702278e-06, -1.3664365e-05, 9.179115e-06, 3.7037053, 1.0304153e-05, 1.4126301e-05, -1.0322779e-05, 3.7037046, -1.7851591e-05, -2.2649765e-06, -5.722046e-05)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.961208e-06, -9.784798e-06, 1.618974e-05)
+body_offset = Transform3D(3.7037039, -1.2874603e-05, -1.9133091e-05, 1.2636185e-05, 3.703704, 2.0861626e-05, 1.9133091e-05, -2.0861626e-05, 3.7037044, -1.0967255e-05, 3.6239624e-05, -5.9962273e-05)
 mass = 0.18564041
 bone_name = "hand.r"
 joint_constraints/swing_span = 30.0
@@ -734,10 +788,10 @@ transform = Transform3D(0.45451832, 2.682209e-07, -0.89073753, -1.1324883e-06, 1
 shape = SubResource("CapsuleShape3D_vlu7n")
 
 [node name="PB_thigh_stretch_l" type="PhysicalBone3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D/PhysicalBoneSimulator3D" unique_id=156286587]
-transform = Transform3D(-0.15456459, -0.08210438, -3.6995661, 0.22960158, -3.6958704, 0.072429806, -3.6933472, -0.22632241, 0.15932755, 0.37545377, -2.1144915, 0.048028182)
+transform = Transform3D(0.22911955, 0.23609816, -3.6890628, -0.07503629, -3.6950834, -0.24114381, -3.6958487, 0.08965736, -0.22380297, 0.47550222, -2.22912, 0.6005595)
 collision_layer = 16
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9652033e-06, -5.4716925e-06, -3.138196e-07)
-body_offset = Transform3D(3.7037048, 1.488626e-05, 1.4901161e-08, -1.4841557e-05, 3.7037053, 8.819625e-07, -8.940697e-08, -8.940697e-07, 3.7037046, -1.0982156e-05, 2.026558e-05, 1.1622906e-06)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4535243e-06, -3.4503908e-05, -9.815658e-07)
+body_offset = Transform3D(3.7037044, 1.4021993e-05, -1.3113022e-06, -1.40070915e-05, 3.7037046, -1.3323966e-05, 4.61936e-07, 1.325598e-05, 3.703704, -2.3901463e-05, 0.00012779236, 3.6358833e-06)
 mass = 0.89851147
 bone_name = "thigh_stretch.l"
 
@@ -746,10 +800,10 @@ transform = Transform3D(0.60808325, -1.1883676e-06, 0.7938736, 7.0780516e-07, 1.
 shape = SubResource("CapsuleShape3D_bx51a")
 
 [node name="PB_thigh_stretch_r" type="PhysicalBone3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D/PhysicalBoneSimulator3D" unique_id=456758601]
-transform = Transform3D(-0.15456347, 0.082105935, 3.6995661, -0.2296052, -3.6958702, 0.07243128, 3.693347, -0.226326, 0.15932658, -0.37545654, -2.1144915, 0.048020758)
+transform = Transform3D(0.13646975, -0.32993492, 3.6864536, -1.2975388, -3.4591045, -0.26155344, 3.4662936, -1.281858, -0.24304497, -0.44227073, -2.2470193, 0.2808435)
 collision_layer = 16
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.978098e-07, -5.600447e-06, 5.230315e-07)
-body_offset = Transform3D(3.7037036, -1.8507242e-05, 1.1473894e-06, 1.8492341e-05, 3.7037039, -5.532056e-07, -6.7055225e-07, 5.3085387e-07, 3.7037034, 3.695488e-06, 2.0742416e-05, -1.937151e-06)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.644377e-06, -2.0599324e-05, 3.7336908e-06)
+body_offset = Transform3D(3.7037036, -1.513958e-05, -3.7401915e-06, 1.50203705e-05, 3.703704, -8.329749e-06, 4.082918e-06, 8.419156e-06, 3.7037032, 2.8312206e-05, 7.6293945e-05, -1.3828278e-05)
 mass = 0.89851147
 bone_name = "thigh_stretch.r"
 
@@ -758,10 +812,10 @@ transform = Transform3D(0.6080834, 1.1995435e-06, -0.7938732, -7.1153045e-07, 1.
 shape = SubResource("CapsuleShape3D_cujlc")
 
 [node name="PB_leg_stretch_l" type="PhysicalBone3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1973794658]
-transform = Transform3D(-0.1657507, -0.05618587, -3.6995664, -0.3675774, -3.6847064, 0.072428666, -3.681689, 0.37040818, 0.15932432, 0.3563184, -2.975981, -0.0047317077)
+transform = Transform3D(0.283941, 0.16620742, -3.6890614, -1.0609396, -3.5402923, -0.24116354, -3.5371182, 1.0752339, -0.22380249, 0.5305532, -3.090443, 0.6214496)
 collision_layer = 16
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.11544e-07, -7.982255e-06, 6.4372625e-07)
-body_offset = Transform3D(3.7037034, 0, 1.7434359e-06, 0, 3.7037034, 1.7136335e-06, -1.847744e-06, -1.6707927e-06, 3.7037039, 2.2649765e-06, 2.9563904e-05, -2.3841858e-06)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.400721e-06, -4.0941235e-05, 2.526573e-06)
+body_offset = Transform3D(3.7037034, -3.695488e-06, -5.662441e-07, 3.5762787e-06, 3.7037036, 6.183982e-06, 1.937151e-07, -6.183982e-06, 3.7037036, 3.1113625e-05, 0.00015163422, -9.357929e-06)
 mass = 0.9951552
 bone_name = "leg_stretch.l"
 
@@ -770,10 +824,10 @@ transform = Transform3D(-0.33829403, 7.5250864e-07, 0.9410404, 3.3341348e-07, 0.
 shape = SubResource("CapsuleShape3D_xnctm")
 
 [node name="PB_leg_stretch_r" type="PhysicalBone3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1581493053]
-transform = Transform3D(-0.1657499, 0.0561825, 3.6995666, 0.367578, -3.6847067, 0.07242526, 3.681689, 0.37040865, 0.15932384, -0.35631642, -2.9759796, -0.0047401455)
+transform = Transform3D(0.26979268, -0.23387891, 3.6864526, 0.3891674, -3.6739018, -0.26156384, 3.6733067, 0.4064081, -0.24304692, -0.51916695, -3.0533447, -0.01797373)
 collision_layer = 16
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8646002e-06, -7.402897e-06, 1.9310819e-07)
-body_offset = Transform3D(3.7037039, 5.9604645e-07, -7.599592e-07, -5.066395e-07, 3.7037036, 5.055219e-06, 9.23872e-07, -5.049631e-06, 3.7037044, -1.0609627e-05, 2.7418137e-05, -7.1525574e-07)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0810741e-05, -2.9547173e-05, -3.3798827e-07)
+body_offset = Transform3D(3.7037036, 1.2129545e-05, -3.7550926e-06, -1.21593475e-05, 3.7037044, 2.3692846e-06, 3.8444996e-06, -2.3432076e-06, 3.7037034, -4.003942e-05, 0.00010943413, 1.2516975e-06)
 mass = 0.9951552
 bone_name = "leg_stretch.r"
 
@@ -782,10 +836,10 @@ transform = Transform3D(-0.3382889, -6.7055225e-07, -0.9410425, -6.891787e-08, 1
 shape = SubResource("CapsuleShape3D_bxopx")
 
 [node name="PB_foot_l" type="PhysicalBone3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D/PhysicalBoneSimulator3D" unique_id=759345635]
-transform = Transform3D(-3.6885328, -0.23215427, -0.2413521, 0.065799855, -3.1196725, 1.9951779, -0.3283547, 1.9827175, 3.1110182, 0.32524148, -5.014127, 0.20015737)
+transform = Transform3D(-3.6885324, -0.23214924, -0.24136886, 0.053762943, -3.0452602, 2.1073494, -0.33054766, 2.0952132, 3.0361557, 0.622475, -5.048686, 1.2161984)
 collision_layer = 16
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5610473e-06, -1.1731968e-05, 5.9545328e-06)
-body_offset = Transform3D(3.7037039, 6.556511e-07, 2.3841858e-07, -6.854534e-07, 3.7037039, -8.702278e-06, -2.3841858e-07, 9.059906e-06, 3.7037034, -5.7816505e-06, 4.3451786e-05, -2.2053719e-05)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4761401e-06, -3.5606103e-05, 1.8443301e-05)
+body_offset = Transform3D(3.7037039, -7.4505806e-08, 3.5762787e-07, 0, 3.7037036, -4.4703484e-05, -3.874302e-07, 4.4703484e-05, 3.7037034, -1.2874603e-05, 0.00013187528, -6.830692e-05)
 mass = 0.15208569
 bone_name = "foot.l"
 
@@ -794,10 +848,10 @@ transform = Transform3D(-0.98884654, -9.0785325e-06, -0.14893812, -9.030104e-06,
 shape = SubResource("CapsuleShape3D_3byo3")
 
 [node name="PB_foot_r" type="PhysicalBone3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D/PhysicalBoneSimulator3D" unique_id=2002638337]
-transform = Transform3D(-3.6885328, 0.23215349, 0.24135266, -0.06579929, -3.1196752, 1.9951738, 0.3283547, 1.9827138, 3.1110208, -0.32524338, -5.014113, 0.20015162)
+transform = Transform3D(-3.688531, 0.23219123, 0.24134837, -0.053806365, -3.0452409, 2.1073763, 0.3305551, 2.0952368, 3.0361388, -0.6485454, -5.0855093, 0.20684773)
 collision_layer = 16
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7300233e-06, -7.76901e-06, 5.29469e-06)
-body_offset = Transform3D(3.703705, -1.3411045e-07, -7.4505806e-07, 1.4901161e-07, 3.7037044, -4.172325e-06, 8.046627e-07, 5.00679e-06, 3.7037044, 6.4074993e-06, 2.8774142e-05, -1.9609928e-05)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.517798e-06, -2.7841186e-05, 1.9110927e-05)
+body_offset = Transform3D(3.7037036, -3.5762787e-06, 5.364418e-07, 3.6209822e-06, 3.7037044, -2.5510788e-05, -4.172325e-07, 2.5510788e-05, 3.703704, 2.4139881e-05, 0.000103116035, -7.0780516e-05)
 mass = 0.15208568
 bone_name = "foot.r"
 
@@ -805,13 +859,12 @@ bone_name = "foot.r"
 transform = Transform3D(-0.9888441, 4.2654574e-06, 0.14895457, 4.194677e-06, 0.99999994, -6.556511e-07, -0.14895459, 8.940697e-08, -0.9888441, 1.12652785e-07, 0.027236622, -8.046627e-09)
 shape = SubResource("CapsuleShape3D_vh88q")
 
-[node name="BoneAttachment3D" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" parent_id_path=PackedInt32Array(461372613, 972654502, 405036607) index="24" unique_id=1111779756]
-transform = Transform3D(0.32903057, -0.87014216, -0.36686635, 0.09275313, -0.35683998, 0.92954916, -0.93975264, -0.33987805, -0.036702782, -2.6785102, -0.015492074, -0.13455263)
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D" index="24" unique_id=1111779756]
 bone_name = "c_hand_weapon_r"
 bone_idx = 27
 
 [node name="RustedSword" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D/BoneAttachment3D" unique_id=503664136 instance=ExtResource("6_dxixv")]
-transform = Transform3D(-0.010974497, 0.9739863, 0.22634165, -0.9374592, 0.06873667, -0.3412408, -0.3479222, -0.21593083, 0.9123177, 0.23703685, 0.2771058, -0.013543606)
+transform = Transform3D(0.12740389, 0.9907073, -0.04762532, 0.70347285, -0.056407362, 0.70848054, 0.6992099, -0.12376619, -0.7041219, 0.22547388, 0.28818798, -0.050311565)
 
 [node name="WeaponHitbox" type="Area3D" parent="ScavangerSavage/ScavangerSavageAjusteTamanho/ScavangerSavage/undead/Skeleton3D/BoneAttachment3D/RustedSword" unique_id=651277709]
 script = ExtResource("7_yt8re")

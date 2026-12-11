@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://lk8yjmutocnp"]
+
+[ext_resource type="Script" uid="uid://bbe766jy8yavj" path="res://Scripts/Data/attack_data.gd" id="1_4s3h7"]
+[ext_resource type="Resource" uid="uid://cucgqbj6ut7vn" path="res://Player/Hand/RightHand/Weapons/Unarmed/Attacks/PunchJeb.tres" id="2_uv830"]
+[ext_resource type="Resource" uid="uid://cybcyqe72en1q" path="res://Player/Hand/RightHand/Weapons/Unarmed/Attacks/PunchCross.tres" id="3_g6fc3"]
+[ext_resource type="Script" uid="uid://ctyly02cesqfa" path="res://Scripts/Data/weapon_data.gd" id="4_jn1i6"]
+
+[sub_resource type="Resource" id="Resource_44ttu"]
+script = ExtResource("1_4s3h7")
+weapon_type = "Unarmed"
+animation = &"Punch_Hook"
+hit_start = 0.1
+hit_end = 0.8
+chain_open = 0.6
+chain_close = 3.0
+launch_force = 20.0
+swing_direction = Vector3(0, -1, -1)
+motion_influence = 0.0
+hitstop = 0.25
+camera_kick = Vector2(1.16, 1.87)
+tags = PackedStringArray()
+metadata/_custom_type_script = "uid://bbe766jy8yavj"
+
+[resource]
+script = ExtResource("4_jn1i6")
+weapon_type = "Unarmed"
+idle_animation = &"IdleCombat"
+light_chain = Array[ExtResource("1_4s3h7")]([ExtResource("2_uv830"), ExtResource("3_g6fc3"), SubResource("Resource_44ttu")])
+metadata/_custom_type_script = "uid://ctyly02cesqfa"

@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ckb8hqt0t6ggp"]
+
+[ext_resource type="Texture2D" uid="uid://dphrbhr3sdytk" path="res://Assets/Blends/textures/SM-Banquinho-Dithered.png" id="1_hhlti"]
+
+[resource]
+albedo_texture = ExtResource("1_hhlti")
+texture_filter = 0

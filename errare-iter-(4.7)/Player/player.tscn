@@ -1,0 +1,1139 @@
+[gd_scene format=3 uid="uid://bxai0tougsw4o"]
+
+[ext_resource type="Script" uid="uid://5t78tetdo37u" path="res://Scripts/Classes/Player.gd" id="1_btcbx"]
+[ext_resource type="Shader" uid="uid://dfgcfehxn8n50" path="res://Assets/Shaders/Dithering.gdshader" id="2_gwnis"]
+[ext_resource type="Script" uid="uid://b35skh625my27" path="res://Player/melee_controler.gd" id="2_od3ui"]
+[ext_resource type="Script" uid="uid://hp08k7sd21fm" path="res://Player/hand_sway.gd" id="2_vtle1"]
+[ext_resource type="Resource" uid="uid://lk8yjmutocnp" path="res://Player/Hand/RightHand/Weapons/WeaponData/Hands.tres" id="3_00tjw"]
+[ext_resource type="Shader" uid="uid://3ethjbf2a827" path="res://Assets/Shaders/VHS.gdshader" id="4_k53q1"]
+[ext_resource type="Shader" uid="uid://dw13d647c8seb" path="res://Assets/Shaders/PlayerDamage.gdshader" id="5_k53q1"]
+[ext_resource type="PackedScene" uid="uid://dg3o0av0pbn17" path="res://Player/Hand/RightHand/right_hand_scene.tscn" id="6_fhl08"]
+[ext_resource type="Script" uid="uid://ctrjcywixc7wy" path="res://Scripts/Inventory/Logic/player_inventory.gd" id="11_b1ygp"]
+[ext_resource type="Script" uid="uid://bl5g4ekunbf27" path="res://Scripts/Inventory/Stats/stats_component.gd" id="12_o28un"]
+[ext_resource type="Texture2D" uid="uid://dmueayt106dc8" path="res://Assets/Blends/textures/Inventory/MainUi ColorBackground.png" id="13_c6x0f"]
+[ext_resource type="Script" uid="uid://qq6cu4a07ams" path="res://Scripts/Inventory/UI/inventory_ui.gd" id="13_n471f"]
+[ext_resource type="Script" uid="uid://b40yfb3b3nprm" path="res://Scripts/Inventory/UI/equipment_slot_view.gd" id="15_8mwp6"]
+[ext_resource type="Script" uid="uid://dim378u8tm3co" path="res://Scripts/Inventory/UI/belt_slot_view.gd" id="16_qemgg"]
+[ext_resource type="Script" uid="uid://cwjflvead4hp1" path="res://Scripts/Inventory/UI/inventory_grid_view.gd" id="17_8viyr"]
+[ext_resource type="Texture2D" uid="uid://3btddosh5ldh" path="res://Assets/Blends/textures/RenderUIMensagemV2.png" id="18_76lrf"]
+[ext_resource type="Script" uid="uid://cmehknqca4k33" path="res://Scripts/Inventory/UI/item_info_panel.gd" id="18_sm0op"]
+[ext_resource type="FontFile" uid="uid://bcgxyr2cxrqvy" path="res://Assets/Fonts/Augusta.ttf" id="19_76lrf"]
+[ext_resource type="Texture2D" uid="uid://b78fjm6bf7870" path="res://Assets/Blends/textures/T_RightHandV3-Dithered.png" id="20_qemgg"]
+[ext_resource type="Texture2D" uid="uid://bmoc7imd0gtmb" path="res://Assets/Blends/textures/T_Wood_03.png" id="21_qemgg"]
+[ext_resource type="Script" uid="uid://d4b6tanknih06" path="res://Scripts/Tools/weapon_editor_preview.gd" id="25_8viyr"]
+[ext_resource type="Resource" uid="uid://ckkut5feo18iy" path="res://Player/Hand/RightHand/Weapons/RustedMace/weaponData_RustedMace.tres" id="26_efx54"]
+[ext_resource type="Script" uid="uid://bpsvocsn6d8vm" path="res://Scripts/Inventory/UI/action_log.gd" id="al_log"]
+[ext_resource type="Script" uid="uid://dda82qjibrxv8" path="res://Scripts/Components/HealthComponent.gd" id="hc_health"]
+[ext_resource type="Script" uid="uid://dp44iselawyo1" path="res://Scripts/Components/hit_receiver_component.gd" id="hr_receiver"]
+[ext_resource type="Texture2D" uid="uid://vubvfys50th7" path="res://Assets/Blends/textures/Inventory/inventory_equip_slot.png" id="inv_equip"]
+[ext_resource type="Texture2D" uid="uid://bxa2p17ubtiac" path="res://Assets/Blends/textures/Inventory/inventory_hand_slot.png" id="inv_hand"]
+[ext_resource type="Texture2D" uid="uid://7jrkfklwy6u6" path="res://Assets/Blends/textures/Inventory/inventory_pillar.png" id="inv_pillar"]
+[ext_resource type="Texture2D" uid="uid://b7l3ecalp6lws" path="res://Assets/Blends/textures/Inventory/inventory_pillar_right.png" id="inv_pillar_r"]
+[ext_resource type="Texture2D" uid="uid://bedeij2hwlnrq" path="res://Assets/Blends/textures/Inventory/inventory_slot_01.png" id="inv_slot1"]
+[ext_resource type="PackedScene" uid="uid://b5v141g5xoc1g" path="res://Player/Hand/LeftHand/left_hand_scene.tscn" id="lh_scene"]
+[ext_resource type="Script" uid="uid://csgbknmqu3qbd" path="res://Scripts/Components/melee_feedback.gd" id="mf_script"]
+[ext_resource type="Script" uid="uid://bxd6fttpi1ckg" path="res://Scripts/Classes/OffHand/offhand_controller.gd" id="oh_ctrl"]
+[ext_resource type="Script" uid="uid://56fp2nh2x432" path="res://Scripts/UI/stamina_bar.gd" id="sb_bar"]
+[ext_resource type="Script" uid="uid://cydp1wt358tia" path="res://Scripts/Components/StaminaComponent.gd" id="sc_stamina"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_info"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_linha"]
+content_margin_left = 28.0
+content_margin_top = 14.0
+content_margin_right = 28.0
+content_margin_bottom = 14.0
+texture = ExtResource("18_76lrf")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_c2wqx"]
+radius = 0.05
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_k53q1"]
+radius = 0.3178711
+height = 0.6727295
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qemgg"]
+albedo_texture = ExtResource("20_qemgg")
+metallic = 0.38
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8viyr"]
+albedo_color = Color(1, 0.22745098, 0.44313726, 1)
+albedo_texture = ExtResource("21_qemgg")
+uv1_scale = Vector3(29.43, 29.43, 29.43)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_uud5k"]
+height = 1.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k53q1"]
+shader = ExtResource("2_gwnis")
+shader_parameter/exposure = 1.314000038665
+shader_parameter/contrast = 1.25
+shader_parameter/saturation = 0.9
+shader_parameter/enable_pixelate = false
+shader_parameter/pixel_factor = 0.5
+shader_parameter/enable_posterize = false
+shader_parameter/color_levels = 64.0
+shader_parameter/dither_strength = 0.0
+shader_parameter/chrom_aberration = 4.0
+shader_parameter/vignette_strength = 1.09200005187
+shader_parameter/tint_color = Vector3(1.59, 1.62, 1.635)
+shader_parameter/tint_strength = 0.0
+shader_parameter/viewport_size_override = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vtle1"]
+shader = ExtResource("4_k53q1")
+shader_parameter/wiggle = 0.03
+shader_parameter/wiggle_speed = 25.0
+shader_parameter/smear = 0.0
+shader_parameter/blur_samples = 15
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fhl08"]
+shader = ExtResource("5_k53q1")
+shader_parameter/vignette_color = Color(0.6, 0, 0, 1)
+shader_parameter/intensity = 0.0
+shader_parameter/radius = 0.7
+shader_parameter/softness = 0.5
+
+[sub_resource type="GDScript" id="GDScript_233kb"]
+resource_name = "DamageShader"
+script/source = "extends ColorRect
+
+@export var flash_decay: float = 3.0
+@export var low_health_threshold: float = 0.3  # abaixo de 30% de vida já mostra vinheta fixa
+
+var flash_intensity: float = 0.0
+var base_intensity: float = 0.0
+
+func _process(delta: float) -> void:
+	flash_intensity = max(flash_intensity - flash_decay * delta, 0.0)
+	var total: float = clamp(base_intensity + flash_intensity, 0.0, 1.0)
+	material.set_shader_parameter(\"intensity\", total)
+
+func flash(amount: float) -> void:
+	flash_intensity = clamp(flash_intensity + amount, 0.0, 1.0)
+
+func set_health(current: float, max_health: float) -> void:
+	var missing_frac: float = 1.0 - (current / max_health)
+	var over_threshold: float = missing_frac - (1.0 - low_health_threshold)
+	base_intensity = clamp(over_threshold / low_health_threshold, 0.0, 1.0)
+"
+
+[sub_resource type="GDScript" id="GDScript_d0u6y"]
+resource_name = "Reticle"
+script/source = "extends Control
+## Retícula (mira) que reage ao que o player está olhando.
+## Colocar como filho do nó \"UI\" do Player, com o Layout em \"Full Rect\".
+##
+## Estados (do mais prioritário ao menos):
+##   CARRYING     -> está carregando um objeto  (anel pequeno azul)
+##   TALK         -> olhando algo com diálogo   (\"?\" no lugar do ponto)
+##   INTERACTABLE -> olhando algo interagível   (anel amarelo que pulsa)
+##   HOSTILE      -> olhando algo que leva dano (4 marcas vermelhas em X)
+##   DEFAULT      -> nada de especial           (só um ponto branco)
+
+enum State { DEFAULT, INTERACTABLE, HOSTILE, CARRYING, TALK }
+
+@export_group(\"Cores\")
+@export var default_color := Color(1, 1, 1, 0.6)
+@export var interact_color := Color(1.0, 0.85, 0.3, 1.0)
+@export var hostile_color := Color(1.0, 0.25, 0.2, 1.0)
+@export var carry_color := Color(0.5, 0.9, 1.0, 0.9)
+@export var talk_color := Color(1.0, 1.0, 1.0, 1.0)
+
+@export_group(\"Formato\")
+@export var dot_radius: float = 2.5
+@export var interact_ring_radius: float = 11.0
+@export var carry_ring_radius: float = 7.0
+@export var ring_thickness: float = 2.0
+## Tamanho do \"?\" ao mirar algo com diálogo.
+@export var talk_font_size: int = 26
+## Quão rápido a mira muda de um estado para outro.
+@export var change_speed: float = 14.0
+
+var state: State = State.DEFAULT
+var player: Player
+
+# Valores \"atuais\" (animados): sempre caminham em direção ao alvo do estado.
+var _dot: float = 2.5
+var _ring: float = 0.0
+var _tick: float = 0.0        # 0 = marcas escondidas, 1 = marcas totalmente visíveis
+var _color: Color = Color.WHITE
+var _pulse: float = 0.0
+var _talk: float = 0.0        # 0 = ponto normal, 1 = \"?\" totalmente visível
+
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE   # a mira nunca bloqueia cliques
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	# Continua rodando com o jogo pausado, para esconder a mira no menu de opções.
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_dot = dot_radius
+	_color = default_color
+
+
+func _process(delta: float) -> void:
+	# O Player só se registra no GlobalPlayerVariables no _ready dele, que roda
+	# DEPOIS do _ready dos filhos. Por isso buscamos aqui, quando já existe.
+	if player == null:
+		player = GlobalPlayerVariables.player
+
+	visible = _should_show()
+	if not visible:
+		return
+
+	state = _get_state()
+
+	# Alvo de cada estado
+	var target_color := default_color
+	var target_ring := 0.0
+	var target_tick := 0.0
+	var target_dot := dot_radius
+	match state:
+		State.INTERACTABLE:
+			target_color = interact_color
+			target_ring = interact_ring_radius
+			target_dot = dot_radius * 1.2
+		State.HOSTILE:
+			target_color = hostile_color
+			target_tick = 1.0
+		State.CARRYING:
+			target_color = carry_color
+			target_ring = carry_ring_radius
+		State.TALK:
+			target_color = talk_color
+			target_dot = 0.0
+
+	# Suaviza: o mesmo \"exp\" que você já usa no WeaponManager (independe do FPS)
+	var t := 1.0 - exp(-change_speed * delta)
+	_color = _color.lerp(target_color, t)
+	_ring = lerpf(_ring, target_ring, t)
+	_tick = lerpf(_tick, target_tick, t)
+	_dot = lerpf(_dot, target_dot, t)
+	_talk = lerpf(_talk, 1.0 if state == State.TALK else 0.0, t)
+
+	# Pulso do anel só enquanto olha algo interagível
+	_pulse = _pulse + delta * 6.0 if state == State.INTERACTABLE else 0.0
+
+	queue_redraw()
+
+
+func _draw() -> void:
+	var c := size / 2.0
+	var outline := Color(0, 0, 0, 0.5 * _color.a)   # contorno escuro para ler em qualquer fundo
+
+	# Ponto central
+	if _dot > 0.2:
+		draw_circle(c, _dot + 1.0, outline)
+		draw_circle(c, _dot, _color)
+
+	# \"?\" (algo com diálogo). Cresce a partir do centro.
+	if _talk > 0.02:
+		var font := ThemeDB.fallback_font
+		var fs := maxi(int(talk_font_size * _talk), 1)
+		var text_size := font.get_string_size(\"?\", HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
+		var pos := c + Vector2(-text_size.x * 0.5, text_size.y * 0.32)
+		var col := Color(_color, _color.a * _talk)
+		draw_string_outline(font, pos, \"?\", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 4, Color(0, 0, 0, 0.6 * col.a))
+		draw_string(font, pos, \"?\", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
+
+	# Anel (interagir / carregando)
+	if _ring > 0.5:
+		var radius := _ring + sin(_pulse) * 1.0
+		draw_arc(c, radius, 0.0, TAU, 32, outline, ring_thickness + 2.0, true)
+		draw_arc(c, radius, 0.0, TAU, 32, _color, ring_thickness, true)
+
+	# Marcas em X (alvo atacável). Aparecem \"fechando\" em direção ao centro.
+	if _tick > 0.02:
+		var tick_color := Color(_color, _color.a * _tick)
+		var gap := (1.0 - _tick) * 6.0
+		for i in 4:
+			var dir := Vector2.from_angle(PI / 4.0 + i * PI / 2.0)
+			draw_line(c + dir * (5.0 + gap), c + dir * (11.0 + gap), tick_color, 2.0, true)
+
+
+# --------------------------------------------------------------- ESTADO
+
+## Esconde a mira em diálogo e sempre que o mouse estiver livre
+## (inventário aberto, menu de opções).
+func _should_show() -> bool:
+	if GlobalDialogue.is_in_dialogue:
+		return false
+	return Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+
+
+func _get_state() -> State:
+	if GlobalPlayerVariables.item_being_carried:
+		return State.CARRYING
+	if player == null:
+		return State.DEFAULT
+	var interactable := player.get_interactable_component_at_shapecast()
+	if interactable and interactable.playerCanInteract:
+		if DialogueComponent.find_on(interactable) != null:
+			return State.TALK
+		return State.INTERACTABLE
+	if _is_hostile_target():
+		return State.HOSTILE
+	return State.DEFAULT
+
+
+## É \"atacável\" se o que o HitCast mira tem um HitReceiver (inimigo, parte do corpo ou prop).
+func _is_hostile_target() -> bool:
+	if not player.hit_cast.is_colliding():
+		return false
+	var target := player.hit_cast.get_collider() as Node
+	if target == null:
+		return false
+	return HitReceiver.find_for(target) != null
+"
+
+[sub_resource type="GDScript" id="GDScript_g4v7s"]
+resource_name = "DialogueManager"
+script/source = "extends Node
+
+#var resource = preload(\"res://Assets/Characters/Birdie/birdie1.dialogue\")
+#const BALLOON = preload(\"uid://cbqmx7po0p1rn\")
+
+#func start_dialogue() -> void:
+	#DialogueManager.show_dialogue_balloon_scene(BALLOON, resource)
+"
+
+[sub_resource type="Animation" id="Animation_k53q1"]
+resource_name = "IdleBreathing"
+length = 15.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Neck:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 7.133333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.7, 0), Vector3(0, 1.8, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fhl08"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Neck:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.7, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vtle1"]
+_data = {
+&"IdleBreathing": SubResource("Animation_k53q1"),
+&"RESET": SubResource("Animation_fhl08")
+}
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_c2wqx"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1380664325 groups=["Player"]]
+script = ExtResource("1_btcbx")
+walk_speed = 4.0
+sprint_speed = 6.0
+shake_max_angle = 5.0
+mouse_sensitivity = 0.05
+metadata/trample_radius = 1.5
+
+[node name="HealthComponent" type="Node" parent="." unique_id=454087644]
+script = ExtResource("hc_health")
+
+[node name="HitReceiver" type="Node" parent="." unique_id=771200145 node_paths=PackedStringArray("health")]
+script = ExtResource("hr_receiver")
+health = NodePath("../HealthComponent")
+
+[node name="StaminaComponent" type="Node" parent="." unique_id=2121668859]
+script = ExtResource("sc_stamina")
+
+[node name="MeleeController" type="Node" parent="." unique_id=284518973 node_paths=PackedStringArray("camera", "animation_player", "hit_origin", "owner_body", "stamina", "weapon_socket")]
+script = ExtResource("2_od3ui")
+camera = NodePath("../Neck/Head/Camera3D")
+animation_player = NodePath("../Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/AnimationPlayer")
+hit_origin = NodePath("../Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/MaoDireita/Skeleton3D/BoneAttachment3D/HitPoint")
+owner_body = NodePath("..")
+hit_mask = 31
+weapon = ExtResource("3_00tjw")
+stamina = NodePath("../StaminaComponent")
+weapon_socket = NodePath("../Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/MaoDireita/Skeleton3D/BoneAttachment3D/HitPoint")
+
+[node name="MeleeFeedback" type="Node" parent="." unique_id=136201303 node_paths=PackedStringArray("melee", "shake_target")]
+script = ExtResource("mf_script")
+melee = NodePath("../MeleeController")
+shake_target = NodePath("../Neck/Head/Camera3D")
+shake_normal = 1.0
+shake_non_reactive = 1.0
+
+[node name="LeftMeleeController" type="Node" parent="." unique_id=531012739 node_paths=PackedStringArray("camera", "animation_player", "hit_origin", "owner_body", "stamina", "weapon_socket")]
+script = ExtResource("2_od3ui")
+camera = NodePath("../Neck/Head/Camera3D")
+animation_player = NodePath("../Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/AnimationPlayer")
+hit_origin = NodePath("../Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001/Skeleton3D/BoneAttachment3D/HitPoint")
+owner_body = NodePath("..")
+hit_mask = 31
+stamina = NodePath("../StaminaComponent")
+weapon_socket = NodePath("../Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001/Skeleton3D/BoneAttachment3D/HitPoint")
+unarmed_idle_animation = &"LH_Holstered"
+attack_action = &""
+
+[node name="LeftMeleeFeedback" type="Node" parent="." unique_id=1394113406 node_paths=PackedStringArray("melee", "shake_target")]
+script = ExtResource("mf_script")
+melee = NodePath("../LeftMeleeController")
+shake_target = NodePath("../Neck/Head/Camera3D")
+shake_normal = 1.0
+shake_non_reactive = 1.0
+
+[node name="OffHandController" type="Node" parent="." unique_id=1374057164 node_paths=PackedStringArray("inventory", "melee", "right_melee")]
+script = ExtResource("oh_ctrl")
+inventory = NodePath("../PlayerInventory")
+melee = NodePath("../LeftMeleeController")
+right_melee = NodePath("../MeleeController")
+
+[node name="PlayerInventory" type="Node" parent="." unique_id=1926218018 node_paths=PackedStringArray("melee", "health", "stamina", "stats", "offhand")]
+script = ExtResource("11_b1ygp")
+grid_size = Vector2i(6, 8)
+left_hand_enabled = true
+melee = NodePath("../MeleeController")
+health = NodePath("../HealthComponent")
+stamina = NodePath("../StaminaComponent")
+stats = NodePath("../StatsComponent")
+offhand = NodePath("../OffHandController")
+metadata/_custom_type_script = "uid://ctrjcywixc7wy"
+
+[node name="StatsComponent" type="Node" parent="." unique_id=1041945529]
+script = ExtResource("12_o28un")
+metadata/_custom_type_script = "uid://bl5g4ekunbf27"
+
+[node name="InventoryUI" type="CanvasLayer" parent="." unique_id=908214515 node_paths=PackedStringArray("inventory")]
+script = ExtResource("13_n471f")
+inventory = NodePath("../PlayerInventory")
+metadata/_custom_type_script = "uid://qq6cu4a07ams"
+
+[node name="StaminaBar" type="Control" parent="InventoryUI" unique_id=951719972 node_paths=PackedStringArray("stamina")]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -114.0
+offset_right = 320.0
+offset_bottom = -94.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("sb_bar")
+stamina = NodePath("../../StaminaComponent")
+
+[node name="Tela" type="Control" parent="InventoryUI" unique_id=1924480362]
+z_index = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Escurecer" type="ColorRect" parent="InventoryUI/Tela" unique_id=1581522613]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Moldura" type="AspectRatioContainer" parent="InventoryUI/Tela" unique_id=795425564]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.02
+anchor_top = 0.02
+anchor_right = 0.98
+anchor_bottom = 0.98
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+ratio = 1.7476
+
+[node name="Quadro" type="Control" parent="InventoryUI/Tela/Moldura" unique_id=2135525362]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Fundo" type="TextureRect" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=423946139]
+modulate = Color(0.6542321, 0.6542321, 0.654232, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.018975
+anchor_right = 1.0
+anchor_bottom = 0.940228
+offset_left = -38.426476
+offset_top = -43.76397
+offset_right = 40.426514
+offset_bottom = 56.142944
+mouse_filter = 2
+texture = ExtResource("13_c6x0f")
+expand_mode = 1
+
+[node name="ColunaEsquerda" type="TextureRect" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=947876999]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32519
+anchor_right = 0.427796
+anchor_bottom = 1.0
+offset_left = -18.95581
+offset_top = 365.03998
+offset_right = -9.503601
+offset_bottom = 19.950623
+mouse_filter = 2
+texture = ExtResource("inv_pillar")
+expand_mode = 1
+
+[node name="ColunaEsquerda3" type="TextureRect" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=401878566]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32519
+anchor_right = 0.427796
+anchor_bottom = 1.0
+offset_left = -18.95581
+offset_top = 102.04
+offset_right = -9.503601
+offset_bottom = -243.04935
+mouse_filter = 2
+texture = ExtResource("inv_pillar")
+expand_mode = 1
+
+[node name="ColunaEsquerda4" type="TextureRect" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=279530780]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32519
+anchor_right = 0.427796
+anchor_bottom = 1.0
+offset_left = -18.95581
+offset_top = -172.95999
+offset_right = -9.503601
+offset_bottom = -518.0493
+mouse_filter = 2
+texture = ExtResource("inv_pillar")
+expand_mode = 1
+
+[node name="ColunaEsquerda2" type="TextureRect" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=143262615]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32519
+anchor_right = 0.427796
+anchor_bottom = 1.0
+offset_left = -423.9558
+offset_top = -110.96
+offset_right = -390.4594
+offset_bottom = 75.84277
+mouse_filter = 2
+texture = ExtResource("inv_pillar")
+expand_mode = 1
+
+[node name="ColunaDireita" type="TextureRect" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=1497871144]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.589034
+anchor_right = 0.69164
+anchor_bottom = 1.0
+offset_left = -20.79303
+offset_top = -113.96
+offset_right = 15.65918
+offset_bottom = 89.32666
+mouse_filter = 2
+texture = ExtResource("inv_pillar_r")
+expand_mode = 1
+flip_h = true
+
+[node name="ColunaDireita2" type="TextureRect" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=1282566359]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.589034
+anchor_right = 0.69164
+anchor_bottom = 1.0
+offset_left = 388.2069
+offset_top = -110.96
+offset_right = 424.65912
+offset_bottom = 92.32666
+mouse_filter = 2
+texture = ExtResource("inv_pillar_r")
+expand_mode = 1
+flip_h = true
+
+[node name="Grid" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=954544788]
+custom_minimum_size = Vector2(411.66, 548.88)
+layout_mode = 1
+anchor_left = 0.067318
+anchor_top = 0.119545
+anchor_right = 0.317047
+anchor_bottom = 0.888046
+offset_left = -46.61104
+offset_top = -43.326553
+offset_right = 123.89682
+offset_bottom = 32.60437
+script = ExtResource("17_8viyr")
+cell_size = 68.61
+editor_preview_cells = Vector2i(6, 8)
+cell_textures = Array[Texture2D]([ExtResource("inv_slot1")])
+shadow_offset = Vector2(5, 7)
+
+[node name="Cabeça" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=133261193]
+layout_mode = 1
+anchor_left = 0.444625
+anchor_top = 0.062619
+anchor_right = 0.501629
+anchor_bottom = 0.164137
+tooltip_text = "Cabeça"
+script = ExtResource("15_8mwp6")
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
+
+[node name="Peitoral" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=517380694]
+layout_mode = 1
+anchor_left = 0.507058
+anchor_top = 0.062619
+anchor_right = 0.564061
+anchor_bottom = 0.164137
+tooltip_text = "Peitoral"
+script = ExtResource("15_8mwp6")
+slot = 3
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
+
+[node name="Pernas" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=1701456787]
+layout_mode = 1
+anchor_left = 0.444625
+anchor_top = 0.171727
+anchor_right = 0.501629
+anchor_bottom = 0.273245
+tooltip_text = "Pernas"
+script = ExtResource("15_8mwp6")
+slot = 4
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
+
+[node name="Botas" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=2127879978]
+layout_mode = 1
+anchor_left = 0.507058
+anchor_top = 0.171727
+anchor_right = 0.564061
+anchor_bottom = 0.273245
+tooltip_text = "Botas"
+script = ExtResource("15_8mwp6")
+slot = 5
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
+
+[node name="Mãoesquerda" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=972501015]
+layout_mode = 1
+anchor_left = 0.440825
+anchor_top = 0.351992
+anchor_right = 0.501629
+anchor_bottom = 0.516129
+tooltip_text = "Mão esquerda"
+script = ExtResource("15_8mwp6")
+slot = 1
+slot_texture = ExtResource("inv_hand")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
+
+[node name="Mãodireita" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=1439316541]
+layout_mode = 1
+anchor_left = 0.507058
+anchor_top = 0.351992
+anchor_right = 0.567861
+anchor_bottom = 0.516129
+tooltip_text = "Mão direita"
+script = ExtResource("15_8mwp6")
+slot = 0
+slot_texture = ExtResource("inv_hand")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
+
+[node name="Anel1" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=50054317]
+layout_mode = 1
+anchor_left = 0.448969
+anchor_top = 0.555977
+anchor_right = 0.482628
+anchor_bottom = 0.614801
+tooltip_text = "Anel 1"
+script = ExtResource("15_8mwp6")
+slot = 6
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
+
+[node name="Anel2" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=530995385]
+layout_mode = 1
+anchor_left = 0.488056
+anchor_top = 0.555977
+anchor_right = 0.521716
+anchor_bottom = 0.614801
+tooltip_text = "Anel 2"
+script = ExtResource("15_8mwp6")
+slot = 7
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
+
+[node name="Anel3" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=1180087657]
+layout_mode = 1
+anchor_left = 0.527144
+anchor_top = 0.555977
+anchor_right = 0.560803
+anchor_bottom = 0.614801
+tooltip_text = "Anel 3"
+script = ExtResource("15_8mwp6")
+slot = 8
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
+
+[node name="Anel4" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=1479650610]
+layout_mode = 1
+anchor_left = 0.468512
+anchor_top = 0.624288
+anchor_right = 0.502172
+anchor_bottom = 0.683112
+tooltip_text = "Anel 4"
+script = ExtResource("15_8mwp6")
+slot = 9
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
+
+[node name="Anel5" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=1779365325]
+layout_mode = 1
+anchor_left = 0.5076
+anchor_top = 0.624288
+anchor_right = 0.54126
+anchor_bottom = 0.683112
+tooltip_text = "Anel 5"
+script = ExtResource("15_8mwp6")
+slot = 10
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+label_color = Color(0.93, 0.86, 0.7, 0.8)
+
+[node name="Cinto1" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=203694312]
+layout_mode = 1
+anchor_left = 0.436482
+anchor_top = 0.759962
+anchor_right = 0.498914
+anchor_bottom = 0.828273
+offset_top = -14.717194
+script = ExtResource("16_qemgg")
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+number_color = Color(0.93, 0.86, 0.7, 0.8)
+
+[node name="Cinto2" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=255555737]
+layout_mode = 1
+anchor_left = 0.505972
+anchor_top = 0.759962
+anchor_right = 0.568404
+anchor_bottom = 0.828273
+offset_top = -14.717194
+script = ExtResource("16_qemgg")
+index = 1
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+number_color = Color(0.93, 0.86, 0.7, 0.8)
+
+[node name="Cinto3" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=1863673106]
+layout_mode = 1
+anchor_left = 0.436482
+anchor_top = 0.833966
+anchor_right = 0.498914
+anchor_bottom = 0.902277
+offset_bottom = 12.751465
+script = ExtResource("16_qemgg")
+index = 2
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+number_color = Color(0.93, 0.86, 0.7, 0.8)
+
+[node name="Cinto4" type="Control" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=1250797845]
+layout_mode = 1
+anchor_left = 0.505972
+anchor_top = 0.833966
+anchor_right = 0.568404
+anchor_bottom = 0.902277
+offset_bottom = 12.751465
+script = ExtResource("16_qemgg")
+index = 3
+slot_texture = ExtResource("inv_equip")
+shadow_offset = Vector2(5, 7)
+number_color = Color(0.93, 0.86, 0.7, 0.8)
+
+[node name="Informacoes" type="PanelContainer" parent="InventoryUI/Tela/Moldura/Quadro" unique_id=1206630197]
+z_index = 10
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.702497
+anchor_top = 0.124288
+anchor_right = 0.971227
+anchor_bottom = 0.883302
+theme_override_styles/panel = SubResource("StyleBoxEmpty_info")
+script = ExtResource("18_sm0op")
+
+[node name="Texto" type="RichTextLabel" parent="InventoryUI/Tela/Moldura/Quadro/Informacoes" unique_id=1723531766]
+z_index = 10
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.93, 0.86, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 15
+theme_override_font_sizes/bold_font_size = 18
+bbcode_enabled = true
+
+[node name="MenuAcoes" type="PopupMenu" parent="InventoryUI/Tela" unique_id=1402850711]
+oversampling_override = 1.0
+
+[node name="Historico" type="VBoxContainer" parent="InventoryUI" unique_id=251243704]
+anchors_preset = -1
+anchor_left = 0.7986111
+anchor_top = 0.31944445
+anchor_right = 0.9973958
+anchor_bottom = 0.99382716
+offset_left = -112.0
+offset_right = -37.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 2
+script = ExtResource("al_log")
+max_lines = 10
+line_duration = 2.0
+category_colors = Dictionary[StringName, Color]({
+&"dropped": Color(1, 0.75, 0.45, 1),
+&"equipped": Color(0.55, 0.8, 1, 1),
+&"hit": Color(1, 0.5, 0.4, 1),
+&"holding": Color(0.8, 0.8, 0.8, 1),
+&"holding_storable": Color(1, 0.85, 0.3, 1),
+&"killed": Color(1, 0.2, 0.2, 1),
+&"picked": Color(0.55, 1, 0.55, 1),
+&"released": Color(0.8, 0.8, 0.8, 1),
+&"stored": Color(0.55, 1, 0.55, 1),
+&"thrown": Color(0.8, 0.8, 0.8, 1),
+&"unequipped": Color(0.55, 0.8, 1, 1),
+&"warning": Color(1, 0.95, 0.4, 1)
+})
+metadata/_edit_use_anchors_ = true
+
+[node name="LinhaModelo" type="PanelContainer" parent="InventoryUI/Historico" unique_id=1589437059]
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_linha")
+
+[node name="Texto" type="Label" parent="InventoryUI/Historico/LinhaModelo" unique_id=1304100323]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0.23031479, 0.230315, 0.23031485, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("19_76lrf")
+theme_override_font_sizes/font_size = 26
+text = "Picked up Rusted Mace"
+vertical_alignment = 1
+
+[node name="CintoHUD" type="HBoxContainer" parent="InventoryUI" unique_id=1990252063]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -64.0
+offset_bottom = -20.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Cinto1" type="Control" parent="InventoryUI/CintoHUD" unique_id=592235366]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+script = ExtResource("16_qemgg")
+display_only = true
+
+[node name="Cinto2" type="Control" parent="InventoryUI/CintoHUD" unique_id=2104382182]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+script = ExtResource("16_qemgg")
+index = 1
+display_only = true
+
+[node name="Cinto3" type="Control" parent="InventoryUI/CintoHUD" unique_id=1011569380]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+script = ExtResource("16_qemgg")
+index = 2
+display_only = true
+
+[node name="Cinto4" type="Control" parent="InventoryUI/CintoHUD" unique_id=1108377486]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+script = ExtResource("16_qemgg")
+index = 3
+display_only = true
+
+[node name="Neck" type="Node3D" parent="." unique_id=575581289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="Head" type="Node3D" parent="Neck" unique_id=113886473]
+unique_name_in_owner = true
+
+[node name="SpotLight3D" type="OmniLight3D" parent="Neck/Head" unique_id=1276554577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.536743e-07, 0.57164836, -0.015549779)
+visible = false
+light_energy = 2.957
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="Neck/Head" unique_id=2116763571]
+unique_name_in_owner = true
+physics_interpolation_mode = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.536743e-07, 7.1525574e-07, -7.6293945e-06)
+fov = 85.0
+
+[node name="HitCast" type="RayCast3D" parent="Neck/Head/Camera3D" unique_id=1057449725]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+target_position = Vector3(0, -2, 0)
+
+[node name="InteractionCast" type="ShapeCast3D" parent="Neck/Head/Camera3D" unique_id=739318828]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("SphereShape3D_c2wqx")
+target_position = Vector3(0, -2, 0)
+collision_mask = 2
+collide_with_areas = true
+
+[node name="HandItem" type="Marker3D" parent="Neck/Head/Camera3D" unique_id=191675247]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0049771667, -0.096276045, -1.1)
+gizmo_extents = 0.05
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Neck/Head" unique_id=657765409]
+visible = false
+mesh = SubResource("CapsuleMesh_k53q1")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Neck/Head" unique_id=590958538]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+collision_mask = 9
+
+[node name="HandSway" type="Node3D" parent="Neck/Head/SpringArm3D" unique_id=1902708766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24790195, -0.17812085, 0.9786348)
+script = ExtResource("2_vtle1")
+idle_pos_amount = Vector3(0.008, 0.012, 12.04)
+idle_rot_amount = Vector3(0.8, 0.6, 0.6)
+
+[node name="Hand" type="Node3D" parent="Neck/Head/SpringArm3D/HandSway" unique_id=331612157]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="RightHandScene" parent="Neck/Head/SpringArm3D/HandSway/Hand" unique_id=373958562 instance=ExtResource("6_fhl08")]
+transform = Transform3D(0.00017098534, -4.4410564e-05, 0.18499991, -0.00044305253, 0.18499947, 4.4821656e-05, -0.18499939, -0.00044309397, 0.00017087805, -0.44932348, -0.5361868, -0.8103597)
+
+[node name="Skeleton3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/MaoDireita" parent_id_path=PackedInt32Array(373958562, 1000945194, 122556021) index="0" unique_id=1458137687]
+bones/0/rotation = Quaternion(-0.51365846, -0.5320407, -0.344738, 0.5781379)
+bones/1/rotation = Quaternion(0.73294485, -0.0013735107, 0.007326329, 0.6802472)
+bones/2/rotation = Quaternion(0.060557086, -0.0014381018, -0.013936597, 0.9980664)
+bones/3/rotation = Quaternion(-0.17435144, 0.023233538, -0.06477662, 0.98227584)
+bones/4/rotation = Quaternion(0.13429107, -0.019829644, -0.47703075, 0.8683401)
+bones/5/rotation = Quaternion(-0.066606134, 0.00959422, -0.6297531, 0.77387506)
+bones/6/rotation = Quaternion(-0.092290536, -0.004162432, -0.3091189, 0.9465256)
+bones/7/rotation = Quaternion(0.64867806, 0.13386334, -0.4093016, 0.62751067)
+bones/8/rotation = Quaternion(-0.63598305, 0.17642741, -0.088988096, 0.7459759)
+bones/9/rotation = Quaternion(-0.44169968, -0.1656516, -0.12888806, 0.87226653)
+bones/10/rotation = Quaternion(0.28637207, -0.02598365, -0.067569874, 0.95537966)
+bones/11/rotation = Quaternion(-0.1967655, -0.07942644, -0.4490315, 0.86795485)
+bones/12/rotation = Quaternion(0.004587861, 0.045225672, -0.544801, 0.83733237)
+bones/13/rotation = Quaternion(0.04509917, 0.04132878, -0.5590769, 0.82685614)
+bones/14/position = Vector3(0.14829655, 0.003973088, 1.2144437e-07)
+bones/14/rotation = Quaternion(-3.7252887e-09, 4.949397e-11, -8.847563e-09, 1)
+bones/15/rotation = Quaternion(0.04524813, -0.00036532758, -0.06900817, 0.9965894)
+bones/16/rotation = Quaternion(0.03042309, -0.051421404, -0.5010674, 0.86334336)
+bones/17/rotation = Quaternion(0.0010100019, 0.0342151, -0.62837696, 0.7771555)
+bones/18/rotation = Quaternion(-0.035453387, 0.0020877696, -0.30985916, 0.95011896)
+bones/19/rotation = Quaternion(-0.3911322, 0.045952056, -0.0605279, 0.91719157)
+bones/20/rotation = Quaternion(0.27484396, -0.13157743, -0.43015927, 0.8497712)
+bones/21/rotation = Quaternion(-0.06905579, 0.1891977, -0.55516, 0.80698997)
+bones/22/position = Vector3(-4.4703484e-08, 0.3549626, -9.509043e-07)
+bones/22/rotation = Quaternion(0.0005310029, 0.08340975, -0.18252996, 0.97965574)
+bones/23/position = Vector3(-0.8936948, -4.858543, 5.0032196)
+bones/24/position = Vector3(-1.2518692, -4.6798153, -1.4875017)
+
+[node name="MaoDireitaMesh" parent="Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/MaoDireita/Skeleton3D" index="0" unique_id=1214566972]
+surface_material_override/0 = SubResource("StandardMaterial3D_qemgg")
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/MaoDireita/Skeleton3D" index="1" unique_id=1761036310]
+transform = Transform3D(0.2085374, -0.4363743, -0.8752653, 0.13522294, 0.89921045, -0.41609472, 0.96862113, -0.031584572, 0.24652693, -0.75650716, -5.105783, -0.9812869)
+bone_name = "MaoHoldWeapon"
+bone_idx = 14
+
+[node name="HitPoint" type="Marker3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand/MaoDireita/Skeleton3D/BoneAttachment3D" unique_id=1367282278]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.99999964, 0, 0, 0, 0.9999993, 0.16872692, 1.2278194, 0.17186213)
+
+[node name="LeftHandScene" parent="Neck/Head/SpringArm3D/HandSway/Hand" unique_id=1282151792 instance=ExtResource("lh_scene")]
+transform = Transform3D(0.00092428655, -0.000240057, 0.9999996, -0.0023948785, 0.99999714, 0.00024226996, -0.9999967, -0.0023951014, 0.00092370895, -0.6506766, -0.5361868, -0.81035984)
+
+[node name="Skeleton3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001" parent_id_path=PackedInt32Array(1282151792, 202623148, 710327026) index="0" unique_id=1266609601]
+bones/0/position = Vector3(-0.14720964, -8.167203, -0.029753685)
+bones/0/rotation = Quaternion(-0.04820671, 0.0004899136, -0.0100394, 0.9987868)
+bones/1/rotation = Quaternion(0.08770496, -1.8008643e-05, 0.0018094218, 0.99614483)
+bones/2/rotation = Quaternion(-0.039579097, -0.00020682468, -0.005145919, 0.9992032)
+bones/3/rotation = Quaternion(-0.17949927, 0.0012915703, 0.033420786, 0.9831894)
+bones/4/rotation = Quaternion(0.10258333, -0.0066970256, 0.023888135, 0.994415)
+bones/5/rotation = Quaternion(0.010099143, 0.000533071, -0.14145598, 0.9898929)
+bones/6/rotation = Quaternion(-0.013263217, -0.0051668477, -0.17585914, 0.9843125)
+bones/7/rotation = Quaternion(0.7123904, 0.052378334, -0.032607768, 0.6990659)
+bones/8/rotation = Quaternion(-0.46664727, -0.070422165, -0.026249563, 0.8812446)
+bones/9/rotation = Quaternion(-0.08711075, -0.014205261, 0.017840257, 0.9959376)
+bones/10/rotation = Quaternion(0.28395024, -0.0012913431, 0.03003654, 0.9583676)
+bones/11/rotation = Quaternion(-0.19892848, 0.006075551, -0.005239219, 0.9799812)
+bones/12/rotation = Quaternion(-0.0153402835, -0.0014667262, -0.12020812, 0.9926291)
+bones/13/rotation = Quaternion(-0.0063039516, -0.0023590748, -0.14173268, 0.9898821)
+bones/14/rotation = Quaternion(0.04131611, -0.00020228529, 0.0316487, 0.99864477)
+bones/15/rotation = Quaternion(-0.007190398, 0.00023344709, -0.004113445, 0.99996567)
+bones/16/rotation = Quaternion(-0.030252367, -0.00023064835, -0.035944078, 0.99889576)
+bones/17/rotation = Quaternion(-0.008841347, -0.0029197421, -0.27196044, 0.9622634)
+bones/18/rotation = Quaternion(-0.3972168, 0.0024019736, 0.03012462, 0.91722715)
+bones/19/rotation = Quaternion(0.19167982, -0.0070856586, -0.0018937604, 0.9814301)
+bones/20/rotation = Quaternion(0.052464996, 0.0057475567, -0.1434405, 0.9882506)
+bones/21/rotation = Quaternion(0.03367593, 0.012835516, -0.110579096, 0.9932137)
+bones/22/position = Vector3(-0.23356366, -4.909842, -0.34498692)
+bones/23/position = Vector3(0.23321548, -0.9374813, -0.029753685)
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001/Skeleton3D" index="0" unique_id=54706165]
+transform = Transform3D(0.9996413, 0.026780993, -3.213063e-08, -0.026780995, 0.9996412, -1.5646219e-07, 2.81143e-08, 1.6391277e-07, 0.9999999, -0.016233116, -0.9374809, -0.02975294)
+bone_name = "Mao"
+bone_idx = 2
+
+[node name="HitPoint" type="Marker3D" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001/Skeleton3D/BoneAttachment3D" unique_id=656308416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16872692, 1.2278194, 0.17186213)
+
+[node name="MaoDireitaMesh_001" parent="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand/MaoDireita_001/Skeleton3D" index="1" unique_id=55167744]
+surface_material_override/0 = SubResource("StandardMaterial3D_qemgg")
+surface_material_override/1 = SubResource("StandardMaterial3D_8viyr")
+
+[node name="WeaponEditorPreview" type="Node" parent="." unique_id=7287331 node_paths=PackedStringArray("melee")]
+script = ExtResource("25_8viyr")
+melee = NodePath("../MeleeController")
+weapon_override = ExtResource("26_efx54")
+metadata/_custom_type_script = "uid://d4b6tanknih06"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=616701490]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_g4v7s")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="." unique_id=1856150606]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74487305, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_uud5k")
+
+[node name="UI" type="Control" parent="." unique_id=1345663956]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Shaders" type="CanvasLayer" parent="UI" unique_id=1390563125]
+unique_name_in_owner = true
+
+[node name="DitheringShader" type="ColorRect" parent="UI/Shaders" unique_id=2091206994]
+visible = false
+texture_filter = 1
+material = SubResource("ShaderMaterial_k53q1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="UI/Shaders" unique_id=610415741]
+visible = false
+position = Vector2(960, 540)
+scale = Vector2(9.6, 5.4)
+copy_mode = 2
+
+[node name="VHSShader" type="ColorRect" parent="UI/Shaders" unique_id=302415724]
+visible = false
+texture_filter = 1
+texture_repeat = 1
+material = SubResource("ShaderMaterial_vtle1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DamageShader" type="ColorRect" parent="UI/Shaders" unique_id=1232783701]
+texture_filter = 1
+material = SubResource("ShaderMaterial_fhl08")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.9598579, 0.14439797, 3.85046e-07, 1)
+script = SubResource("GDScript_233kb")
+metadata/_edit_use_anchors_ = true
+
+[node name="Reticle" type="Control" parent="UI" unique_id=966406555]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_d0u6y")
+dot_radius = 5.0
+
+[node name="DialogueManager" type="Node" parent="." unique_id=95917739]
+script = SubResource("GDScript_g4v7s")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=848881771]
+libraries/ = SubResource("AnimationLibrary_vtle1")
+autoplay = &"IdleBreathing"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=906929928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_c2wqx")
+
+[connection signal="damaged" from="HealthComponent" to="." method="_on_damaged"]
+[connection signal="died" from="HealthComponent" to="." method="_on_died"]
+[connection signal="health_changed" from="HealthComponent" to="UI/Shaders/DamageShader" method="set_health"]
+
+[editable path="Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene"]
+[editable path="Neck/Head/SpringArm3D/HandSway/Hand/RightHandScene/RightHand"]
+[editable path="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene"]
+[editable path="Neck/Head/SpringArm3D/HandSway/Hand/LeftHandScene/LeftHand"]

@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bej6815ukvnjn"]
+
+[ext_resource type="Texture2D" uid="uid://cu6s3rrdi1yri" path="res://Assets/Blends/textures/T_Baked_GlowingShelfMushroom-Dithered.png" id="1_ij4l0"]
+
+[resource]
+resource_name = "glowing_shelf_mushroom"
+cull_mode = 2
+albedo_texture = ExtResource("1_ij4l0")
+roughness = 0.5
+metadata/extras = {
+"yp": {
+"active_ypaint_node": "",
+"expand_content": 0.0,
+"ori_bsdf": "",
+"ori_bsdf_output_index": 0.0
+}
+}

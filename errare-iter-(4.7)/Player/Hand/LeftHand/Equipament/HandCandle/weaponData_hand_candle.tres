@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://crorlgt3a2nr6"]
+
+[ext_resource type="Script" uid="uid://bbe766jy8yavj" path="res://Scripts/Data/attack_data.gd" id="1_402w1"]
+[ext_resource type="Script" uid="uid://bt6targ2lduaa" path="res://Scripts/Classes/OffHand/offhand_light_action.gd" id="2_vo6xs"]
+[ext_resource type="PackedScene" uid="uid://bdocbgbtuu8of" path="res://Player/Hand/LeftHand/Equipament/HandCandle/hand_candle.tscn" id="3_wcmco"]
+[ext_resource type="Script" uid="uid://ctyly02cesqfa" path="res://Scripts/Data/weapon_data.gd" id="4_3c2xw"]
+
+[sub_resource type="Resource" id="Resource_woo62"]
+script = ExtResource("2_vo6xs")
+raise_animation = &"LH_HoldingCandle_HoldingUp"
+raise_blend = 0.5
+lower_blend = 0.5
+raised_energy_multiplier = 1.5
+weapon_type = "LeftHand"
+metadata/_custom_type_script = "uid://bt6targ2lduaa"
+
+[resource]
+script = ExtResource("4_3c2xw")
+scene = ExtResource("3_wcmco")
+weapon_type = "LeftHand"
+idle_animation = &"LH_HoldingCandle_Idle"
+hand_use = 1
+usable_while_other_busy = true
+offhand_action = SubResource("Resource_woo62")
+grip_position = Vector3(0.095, -0.03, -0.185)
+grip_rotation_deg = Vector3(84.505, 0, 0)
+grip_scale = 0.34
+metadata/_custom_type_script = "uid://ctyly02cesqfa"

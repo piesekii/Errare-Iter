@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bodv6h7a6o6ju"]
+
+[ext_resource type="PackedScene" uid="uid://gnmnci1dql1i" path="res://Player/Hand/LeftHand/Equipament/Shield/GLB/RustedShield.glb" id="1_ysu6g"]
+[ext_resource type="Texture2D" uid="uid://bp04kjuvx0ka4" path="res://Assets/Blends/textures/RustedShieldBaked-DitheredV3.png" id="2_qaaju"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g7b3e"]
+albedo_texture = ExtResource("2_qaaju")
+texture_filter = 0
+
+[node name="RustedShield" type="Node3D" unique_id=1012856537]
+
+[node name="RustedShield" parent="." unique_id=430674473 instance=ExtResource("1_ysu6g")]
+
+[node name="Cube_002" parent="RustedShield" index="0" unique_id=1355701181]
+surface_material_override/0 = SubResource("StandardMaterial3D_g7b3e")
+
+[editable path="RustedShield"]

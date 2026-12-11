@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://bicsy0sk0fhrx"]
+
+[ext_resource type="Script" uid="uid://digsjv3sjs108" path="res://Scripts/World/bonfire.gd" id="1_bonfire"]
+[ext_resource type="Script" uid="uid://cskapoa1o852u" path="res://Scripts/Components/InteractableComponent.gd" id="2_interact"]
+
+[sub_resource type="CylinderShape3D" id="Shape"]
+height = 0.8
+radius = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StoneMat"]
+albedo_color = Color(0.28, 0.26, 0.24, 1)
+
+[sub_resource type="CylinderMesh" id="Stones"]
+material = SubResource("StoneMat")
+bottom_radius = 0.55
+height = 0.15
+
+[sub_resource type="StandardMaterial3D" id="AshMat"]
+albedo_color = Color(0.12, 0.1, 0.09, 1)
+
+[sub_resource type="CylinderMesh" id="Ash"]
+material = SubResource("AshMat")
+top_radius = 0.3
+bottom_radius = 0.42
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="SwordMat"]
+albedo_color = Color(0.35, 0.3, 0.27, 1)
+metallic = 0.6
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="Sword"]
+material = SubResource("SwordMat")
+size = Vector3(0.06, 0.9, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="FireMat"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.55, 0.15, 0.85)
+
+[sub_resource type="CylinderMesh" id="Flame"]
+material = SubResource("FireMat")
+top_radius = 0.0
+bottom_radius = 0.22
+height = 0.55
+
+[node name="Bonfire" type="StaticBody3D" unique_id=789632720 node_paths=PackedStringArray("spawn_point", "lit_nodes")]
+script = ExtResource("1_bonfire")
+spawn_point = NodePath("SpawnPoint")
+lit_nodes = [NodePath("Fire")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=57161910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("Shape")
+
+[node name="InteractableComponent" type="Node" parent="." unique_id=1484853267]
+script = ExtResource("2_interact")
+
+[node name="Stones" type="MeshInstance3D" parent="." unique_id=792826405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0)
+mesh = SubResource("Stones")
+
+[node name="Ash" type="MeshInstance3D" parent="." unique_id=91723022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("Ash")
+
+[node name="Sword" type="MeshInstance3D" parent="." unique_id=1527053434]
+transform = Transform3D(0.97, -0.24, 0, 0.24, 0.97, 0, 0, 0, 1, 0.02, 0.6, 0)
+mesh = SubResource("Sword")
+
+[node name="Fire" type="Node3D" parent="." unique_id=822578972]
+visible = false
+
+[node name="Flame" type="MeshInstance3D" parent="Fire" unique_id=381207208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("Flame")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Fire" unique_id=230412128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+light_color = Color(1, 0.6, 0.25, 1)
+light_energy = 2.5
+shadow_enabled = true
+omni_range = 7.0
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=528897841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)

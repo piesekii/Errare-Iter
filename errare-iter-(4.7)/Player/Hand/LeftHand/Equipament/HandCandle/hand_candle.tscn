@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bdocbgbtuu8of"]
+
+[ext_resource type="PackedScene" uid="uid://cb45by1veno1o" path="res://Player/Hand/LeftHand/Equipament/HandCandle/GLB/HandCandle.glb" id="1_j6b2e"]
+[ext_resource type="Texture2D" uid="uid://bsm3lc2b3q2vk" path="res://Assets/Blends/textures/VelaColorBaked-Dithered.png" id="2_nu47c"]
+[ext_resource type="Texture2D" uid="uid://ddwuxb0hnhv15" path="res://Levels/FirstCavern/textures/Ucupaint-Vela Metallic.png" id="3_ejjgt"]
+[ext_resource type="Script" uid="uid://cchau30b787gs" path="res://Scripts/Classes/weapon_hitpoint.gd" id="4_nu47c"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yemps"]
+albedo_texture = ExtResource("2_nu47c")
+metallic = 0.68
+metallic_specular = 0.41
+metallic_texture = ExtResource("3_ejjgt")
+texture_filter = 0
+
+[node name="HandCandle" type="Node3D" unique_id=1779308739]
+
+[node name="HandCandleExtra" type="Node3D" parent="." unique_id=498311963]
+transform = Transform3D(6.05, 0, 0, 0, 6.05, 0, 0, 0, 6.05, 0, 0, 0)
+
+[node name="HandCandle" parent="HandCandleExtra" unique_id=137704049 instance=ExtResource("1_j6b2e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.22, 8, 2.675)
+
+[node name="Vela" parent="HandCandleExtra/HandCandle" index="0" unique_id=645756825]
+surface_material_override/0 = SubResource("StandardMaterial3D_yemps")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=143690714]
+transform = Transform3D(-0.0029092405, 0.9994428, -0.03325081, -0.9961948, -1.8661761e-07, 0.0871553, 0.08710673, 0.033377834, 0.99563974, 0, 3.379825, 1.9826118)
+light_color = Color(1, 1, 0.2509804, 1)
+light_energy = 4.013
+light_volumetric_fog_energy = 0.078
+spot_range = 5.425
+spot_attenuation = -0.69
+spot_angle = 48.45
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=1494340532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.033475474, 2.825729, 0.0949986)
+light_color = Color(0.7744467, 0.7744463, 0, 1)
+light_volumetric_fog_energy = 0.25
+omni_attenuation = 1.784
+omni_shadow_mode = 0
+
+[node name="WeaponHitPoint" type="Marker3D" parent="." unique_id=1310136376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+script = ExtResource("4_nu47c")
+metadata/_custom_type_script = "uid://cchau30b787gs"
+
+[node name="WeaponHitPoint2" type="Marker3D" parent="." unique_id=74396621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9454045, 0)
+script = ExtResource("4_nu47c")
+metadata/_custom_type_script = "uid://cchau30b787gs"
+
+[node name="WeaponHitPoint3" type="Marker3D" parent="." unique_id=2029217887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6574187, 0)
+script = ExtResource("4_nu47c")
+metadata/_custom_type_script = "uid://cchau30b787gs"
+
+[editable path="HandCandleExtra/HandCandle"]

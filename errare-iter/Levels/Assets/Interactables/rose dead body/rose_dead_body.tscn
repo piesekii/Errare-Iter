@@ -2,29 +2,28 @@
 
 [ext_resource type="PackedScene" uid="uid://chbq0uurwgkco" path="res://Assets/Blends/DeadBody.blend" id="1_b72eh"]
 [ext_resource type="Shader" uid="uid://bs4ckdatgnqy3" path="res://Assets/Shaders/Painting.gdshader" id="2_qga1m"]
-[ext_resource type="Texture2D" uid="uid://5l4dotopucr4" path="res://Levels/Assets/Interactables/rose dead body/textures/DeadBodyDithered-001.png" id="3_bej20"]
-[ext_resource type="Texture2D" uid="uid://6sq67tsxwm8e" path="res://Levels/Assets/Interactables/rose dead body/textures/DeadBodyClothDithered-001.png" id="3_ft8iq"]
+[ext_resource type="Texture2D" uid="uid://bhhup2grku8iq" path="res://Assets/Blends/textures/T_deadbody_skin.png" id="3_bej20"]
 [ext_resource type="Script" uid="uid://cskapoa1o852u" path="res://Scripts/Components/InteractableComponent.gd" id="4_ft8iq"]
-[ext_resource type="Texture2D" uid="uid://djkkr13fiehgu" path="res://Levels/Assets/Interactables/rose dead body/textures/DeadBody Color.png" id="4_osdta"]
+[ext_resource type="Texture2D" uid="uid://ddgc3x4hsjb10" path="res://Assets/Blends/textures/T_deadbody_cloth.png" id="4_osdta"]
 [ext_resource type="Script" uid="uid://cjeytxaqdpdpo" path="res://Scripts/Components/DialogueComponent.gd" id="5_qhieg"]
 [ext_resource type="Resource" uid="uid://bfbxt7lcdd2ni" path="res://Assets/Dialogue/dead_body.dialogue" id="6_uw5wb"]
 [ext_resource type="AudioStream" uid="uid://b01gtajw5o50b" path="res://Assets/Sounds/Hit4.wav" id="7_341mv"]
 [ext_resource type="PackedScene" uid="uid://c8ju5fl38x72v" path="res://Levels/Assets/Interactables/rose dead body/rose_dead_body_portrait.tscn" id="9_osdta"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_encsu"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_52voh"]
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_e0wxm"]
-noise = SubResource("FastNoiseLite_encsu")
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qre8y"]
+noise = SubResource("FastNoiseLite_52voh")
 seamless = true
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_e0wxm"]
-resource_name = "DeadBodyBaked.002_Painting"
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xn0ag"]
+resource_name = "_Painting"
 render_priority = 0
 shader = ExtResource("2_qga1m")
-shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_color = Color(1, 0.42811942, 0.68062574, 1)
 shader_parameter/albedo_texture = ExtResource("3_bej20")
 shader_parameter/albedo_nearest = true
-shader_parameter/brush_texture = SubResource("NoiseTexture2D_e0wxm")
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_qre8y")
 shader_parameter/brush_triplanar = false
 shader_parameter/brush_scale = 1.0
 shader_parameter/brush_speed = Vector2(0.02, 0.01)
@@ -58,55 +57,14 @@ shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
 shader_parameter/ambient_strength = 0.25
 shader_parameter/ambient_softness = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_h4gfm"]
-resource_name = "DeadBodyBaked.002_Painting"
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxbvr"]
+resource_name = "_Painting"
 render_priority = 0
 shader = ExtResource("2_qga1m")
-shader_parameter/albedo_color = Color(1, 1, 1, 1)
-shader_parameter/albedo_texture = ExtResource("3_bej20")
-shader_parameter/albedo_nearest = true
-shader_parameter/brush_texture = SubResource("NoiseTexture2D_e0wxm")
-shader_parameter/brush_triplanar = false
-shader_parameter/brush_scale = 1.0
-shader_parameter/brush_speed = Vector2(0.02, 0.01)
-shader_parameter/brush_fps = 0.0
-shader_parameter/brush_nearest = false
-shader_parameter/half_lambert = false
-shader_parameter/brush_light_strength = 0.25
-shader_parameter/band_count = 2
-shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
-shader_parameter/band_softness = 0.02
-shader_parameter/shadows_affect_bands = true
-shader_parameter/use_gradient = false
-shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
-shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
-shader_parameter/wiggle_strength = 0.01
-shader_parameter/wiggle_scale = 1.0
-shader_parameter/wiggle_speed = Vector2(0.03, -0.02)
-shader_parameter/rim_enabled = false
-shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
-shader_parameter/rim_strength = 0.6
-shader_parameter/rim_power = 3.0
-shader_parameter/rim_threshold = 0.5
-shader_parameter/rim_only_in_shadow = true
-shader_parameter/specular_enabled = false
-shader_parameter/specular_color = Color(1, 1, 1, 1)
-shader_parameter/specular_size = 0.2
-shader_parameter/specular_strength = 0.5
-shader_parameter/custom_ambient = true
-shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
-shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
-shader_parameter/ambient_strength = 0.25
-shader_parameter/ambient_softness = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_a0ixp"]
-resource_name = "DeadBodyBaked.002_Painting"
-render_priority = 0
-shader = ExtResource("2_qga1m")
-shader_parameter/albedo_color = Color(0.9311781, 0.56834847, 0.7396212, 1)
+shader_parameter/albedo_color = Color(0.88491994, 0.52179766, 0, 1)
 shader_parameter/albedo_texture = ExtResource("4_osdta")
 shader_parameter/albedo_nearest = true
-shader_parameter/brush_texture = SubResource("NoiseTexture2D_e0wxm")
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_qre8y")
 shader_parameter/brush_triplanar = false
 shader_parameter/brush_scale = 1.0
 shader_parameter/brush_speed = Vector2(0.02, 0.01)
@@ -140,229 +98,14 @@ shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
 shader_parameter/ambient_strength = 0.25
 shader_parameter/ambient_softness = 1.0
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_srhjk"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_h4gfm"]
-noise = SubResource("FastNoiseLite_srhjk")
-seamless = true
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_tjals"]
-resource_name = "DeadBodyClothBaked.001_Painting"
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_27nvm"]
+resource_name = "_Painting"
 render_priority = 0
 shader = ExtResource("2_qga1m")
-shader_parameter/albedo_color = Color(0.9047446, 0.5683728, 0.51658297, 1)
-shader_parameter/albedo_texture = ExtResource("3_ft8iq")
+shader_parameter/albedo_color = Color(0.7605597, 0.80371654, 0, 1)
+shader_parameter/albedo_texture = ExtResource("4_osdta")
 shader_parameter/albedo_nearest = true
-shader_parameter/brush_texture = SubResource("NoiseTexture2D_h4gfm")
-shader_parameter/brush_triplanar = false
-shader_parameter/brush_scale = 1.0
-shader_parameter/brush_speed = Vector2(0.02, 0.01)
-shader_parameter/brush_fps = 0.0
-shader_parameter/brush_nearest = false
-shader_parameter/half_lambert = false
-shader_parameter/brush_light_strength = 0.25
-shader_parameter/band_count = 2
-shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
-shader_parameter/band_softness = 0.02
-shader_parameter/shadows_affect_bands = true
-shader_parameter/use_gradient = false
-shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
-shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
-shader_parameter/wiggle_strength = 0.01
-shader_parameter/wiggle_scale = 1.0
-shader_parameter/wiggle_speed = Vector2(0.03, -0.02)
-shader_parameter/rim_enabled = false
-shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
-shader_parameter/rim_strength = 0.6
-shader_parameter/rim_power = 3.0
-shader_parameter/rim_threshold = 0.5
-shader_parameter/rim_only_in_shadow = true
-shader_parameter/specular_enabled = false
-shader_parameter/specular_color = Color(1, 1, 1, 1)
-shader_parameter/specular_size = 0.2
-shader_parameter/specular_strength = 0.5
-shader_parameter/custom_ambient = true
-shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
-shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
-shader_parameter/ambient_strength = 0.25
-shader_parameter/ambient_softness = 1.0
-
-[sub_resource type="Shader" id="Shader_a0ixp"]
-code = "shader_type spatial;
-// O passo 12 substitui a luz ambiente do Environment. Remova \"ambient_light_disabled\"
-// se quiser somar o ambiente/GI do Godot também (aí baixe ambient_strength).
-render_mode ambient_light_disabled;
-
-group_uniforms Base;
-uniform vec4 albedo_color : source_color = vec4(1.0);
-uniform sampler2D albedo_texture : source_color, filter_linear_mipmap, repeat_enable, hint_default_white;
-// Extra: textura pixelizada (efeito \"nearest\"). Liga/desliga sem trocar o filtro da textura.
-uniform bool albedo_nearest = false;
-
-group_uniforms Brush; // passos 4, 5 e 6
-uniform sampler2D brush_texture : filter_linear_mipmap, repeat_enable, hint_default_white;
-uniform bool brush_triplanar = false;       // extra: ignora a UV (bom p/ modelos com UV ruim)
-uniform float brush_scale = 1.0;
-uniform vec2 brush_speed = vec2(0.02, 0.01);
-uniform float brush_fps : hint_range(0.0, 30.0) = 0.0; // extra: 0 = contínuo; >0 = \"boil\" em saltos
-uniform bool brush_nearest = false;          // extra: pincel pixelizado (sombras em \"blocos\")
-
-group_uniforms Lighting; // passos 2, 3 e 5
-uniform bool half_lambert = false;           // extra: sombra mais aberta
-uniform float brush_light_strength : hint_range(0.0, 1.0) = 0.25;
-uniform int band_count : hint_range(1, 3) = 2;
-uniform vec3 band_thresholds = vec3(0.15, 0.5, 0.8);
-uniform float band_softness : hint_range(0.0, 0.2) = 0.02;
-uniform bool shadows_affect_bands = true;    // sombras projetadas entram nas faixas
-
-group_uniforms Color; // passo 7
-uniform bool use_gradient = false;
-uniform sampler2D shade_gradient : source_color, repeat_disable;
-uniform vec4 shadow_color : source_color = vec4(0.35, 0.3, 0.45, 1.0);
-uniform vec4 lit_color : source_color = vec4(1.0, 0.97, 0.9, 1.0);
-
-group_uniforms Wiggle; // passos 9 e 10
-uniform float wiggle_strength : hint_range(0.0, 0.1) = 0.01;
-uniform float wiggle_scale = 1.0;
-uniform vec2 wiggle_speed = vec2(0.03, -0.02);
-
-group_uniforms Rim; // passo 11
-uniform bool rim_enabled = false;
-uniform vec4 rim_color : source_color = vec4(0.6, 0.75, 1.0, 1.0);
-uniform float rim_strength : hint_range(0.0, 2.0) = 0.6;
-uniform float rim_power : hint_range(0.5, 8.0) = 3.0;
-uniform float rim_threshold : hint_range(0.0, 1.0) = 0.5;
-uniform bool rim_only_in_shadow = true;
-
-group_uniforms Specular; // extra
-uniform bool specular_enabled = false;
-uniform vec4 specular_color : source_color = vec4(1.0);
-uniform float specular_size : hint_range(0.0, 1.0) = 0.2;
-uniform float specular_strength : hint_range(0.0, 2.0) = 0.5;
-
-group_uniforms Ambient; // passo 12
-uniform bool custom_ambient = true;
-uniform vec4 sky_color : source_color = vec4(0.55, 0.65, 0.85, 1.0);
-uniform vec4 ground_color : source_color = vec4(0.35, 0.28, 0.22, 1.0);
-uniform float ambient_strength : hint_range(0.0, 1.0) = 0.25;
-uniform float ambient_softness : hint_range(0.01, 1.0) = 1.0; // 1 = degradê; perto de 0 = corte duro
-
-varying vec3 v_world_pos;
-varying vec3 v_world_normal;
-
-// \"Nearest\" feito à mão: o filtro do sampler só pode ser escolhido na compilação, então
-// prendemos a UV no CENTRO do texel. Ler o centro com filtro linear devolve a cor exata daquele
-// texel = pixelizado. textureLod(0) evita que o mipmap borre os pixels de longe.
-vec4 sample_tex(sampler2D tex, vec2 uv, bool nearest) {
-	if (nearest) {
-		vec2 size = vec2(textureSize(tex, 0));
-		return textureLod(tex, (floor(uv * size) + 0.5) / size, 0.0);
-	}
-	return texture(tex, uv);
-}
-
-float anim_time() {
-	return brush_fps > 0.0 ? floor(TIME * brush_fps) / brush_fps : TIME;
-}
-
-float brush_value(vec2 uv, vec3 wpos, vec3 wnrm, vec2 offset) {
-	if (brush_triplanar) {
-		vec3 w = pow(abs(wnrm), vec3(4.0));
-		w /= (w.x + w.y + w.z);
-		vec3 p = wpos * brush_scale;
-		return sample_tex(brush_texture, p.zy + offset, brush_nearest).r * w.x
-			+ sample_tex(brush_texture, p.xz + offset, brush_nearest).r * w.y
-			+ sample_tex(brush_texture, p.xy + offset, brush_nearest).r * w.z;
-	}
-	return sample_tex(brush_texture, uv * brush_scale + offset, brush_nearest).r;
-}
-
-void vertex() {
-	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	v_world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
-}
-
-void fragment() {
-	float t = anim_time();
-	// 9-10: a textura do objeto \"mexe\" com o pincel.
-	vec2 wig_uv = UV * wiggle_scale + wiggle_speed * t;
-	vec2 wig = vec2(sample_tex(brush_texture, wig_uv, brush_nearest).r,
-			sample_tex(brush_texture, wig_uv + vec2(0.37, 0.61), brush_nearest).r) - 0.5;
-	// 8: cor do objeto (o Godot multiplica a luz por ALBEDO depois).
-	vec3 base = sample_tex(albedo_texture, UV + wig * wiggle_strength, albedo_nearest).rgb * albedo_color.rgb;
-	ALBEDO = base;
-
-	// 12: ambiente céu/chão pela normal em espaço de mundo.
-	if (custom_ambient) {
-		vec3 n = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
-		float h = smoothstep(0.5 - ambient_softness * 0.5, 0.5 + ambient_softness * 0.5, n.y * 0.5 + 0.5);
-		EMISSION = base * mix(ground_color.rgb, sky_color.rgb, h) * ambient_strength;
-	}
-}
-
-void light() {
-	// 1: light() próprio = o Godot não calcula a iluminação padrão; tudo é nosso.
-	float t = anim_time();
-	vec3 light_col = LIGHT_COLOR / PI;
-
-	// 2: N·L.
-	float ndl = dot(NORMAL, LIGHT);
-	float l = half_lambert ? ndl * 0.5 + 0.5 : max(ndl, 0.0);
-	// Luzes locais sempre usam ATTENUATION (é o alcance delas).
-	if (shadows_affect_bands || !LIGHT_IS_DIRECTIONAL) {
-		l *= ATTENUATION;
-	}
-
-	// 4-6: pincel desloca a luz ANTES do corte -> bordas pintadas.
-	l += (brush_value(UV, v_world_pos, v_world_normal, brush_speed * t) - 0.5) * brush_light_strength;
-
-	// 3: faixas duras.
-	float band = smoothstep(band_thresholds.x - band_softness, band_thresholds.x + band_softness, l);
-	if (band_count >= 2) {
-		band += smoothstep(band_thresholds.y - band_softness, band_thresholds.y + band_softness, l);
-	}
-	if (band_count >= 3) {
-		band += smoothstep(band_thresholds.z - band_softness, band_thresholds.z + band_softness, l);
-	}
-	band /= float(band_count);
-
-	// 7: colorir.
-	vec3 shade = use_gradient ? texture(shade_gradient, vec2(band, 0.5)).rgb
-			: mix(shadow_color.rgb, lit_color.rgb, band);
-	if (LIGHT_IS_DIRECTIONAL) {
-		DIFFUSE_LIGHT += shade * light_col;
-	} else {
-		// Omni/spot só somam a parte iluminada (senão a borda do alcance vira um \"disco\").
-		DIFFUSE_LIGHT += shade * band * light_col;
-	}
-
-	// 11: rim light só na sombra.
-	if (rim_enabled && LIGHT_IS_DIRECTIONAL) {
-		float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), rim_power);
-		float rim = smoothstep(rim_threshold - band_softness, rim_threshold + band_softness, fres);
-		if (rim_only_in_shadow) {
-			rim *= 1.0 - band;
-		}
-		SPECULAR_LIGHT += rim_color.rgb * rim * rim_strength * light_col;
-	}
-
-	// Extra: brilho toon (só na parte iluminada).
-	if (specular_enabled) {
-		float s = dot(NORMAL, normalize(LIGHT + VIEW));
-		float edge = 1.0 - specular_size * 0.2;
-		s = smoothstep(edge - band_softness, edge + band_softness, s) * band;
-		SPECULAR_LIGHT += specular_color.rgb * s * specular_strength * light_col;
-	}
-}"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qhieg"]
-resource_name = "DeadBodyClothBaked.001_Painting"
-render_priority = 0
-shader = SubResource("Shader_a0ixp")
-shader_parameter/albedo_color = Color(0.54901963, 1, 0.54509807, 1)
-shader_parameter/albedo_texture = ExtResource("3_ft8iq")
-shader_parameter/albedo_nearest = true
-shader_parameter/brush_texture = SubResource("NoiseTexture2D_h4gfm")
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_qre8y")
 shader_parameter/brush_triplanar = false
 shader_parameter/brush_scale = 1.0
 shader_parameter/brush_speed = Vector2(0.02, 0.01)
@@ -404,10 +147,10 @@ height = 2.0751953
 
 [node name="DeadBody" parent="." unique_id=49235733 instance=ExtResource("1_b72eh")]
 
-[node name="rig-deadbody_001" parent="DeadBody" index="0" unique_id=1523153520]
+[node name="rig-deadbody_001" parent="DeadBody" index="0" unique_id=1530859481]
 transform = Transform3D(0.023565106, 0, 0.26934984, 0, 0.27037874, 0, -0.26934984, 0, 0.023565106, 0, 1.5099832, 0)
 
-[node name="Skeleton3D" parent="DeadBody/rig-deadbody_001" index="0" unique_id=1774604377]
+[node name="Skeleton3D" parent="DeadBody/rig-deadbody_001" index="0" unique_id=2138747838]
 bones/0/position = Vector3(1.0042367, -3.4272394, 6.121463)
 bones/0/rotation = Quaternion(0.45542082, 0.023993108, 0.073154576, 0.8869412)
 bones/1/position = Vector3(-3.0980577, -2.9076402, 5.2079577)
@@ -572,22 +315,16 @@ bones/308/rotation = Quaternion(0.051079907, 0.973252, -0.16738807, -0.14883822)
 bones/320/rotation = Quaternion(0.99007386, -0.10764126, -0.031589877, -0.08467197)
 bones/337/rotation = Quaternion(0.69158024, -0.014394767, 0.72156733, -0.029157583)
 
-[node name="Cabeça" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="0" unique_id=1173068531]
-surface_material_override/0 = SubResource("ShaderMaterial_e0wxm")
+[node name="DeadBodyHair" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="2" unique_id=2125613557]
+surface_material_override/0 = SubResource("ShaderMaterial_xn0ag")
 
-[node name="DeadBodyBody" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="1" unique_id=1715151240]
-surface_material_override/0 = SubResource("ShaderMaterial_h4gfm")
+[node name="DeadBodyPants" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="3" unique_id=289160507]
+surface_material_override/0 = SubResource("ShaderMaterial_qxbvr")
 
-[node name="DeadBodyHair" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="2" unique_id=1484807761]
-surface_material_override/0 = SubResource("ShaderMaterial_a0ixp")
+[node name="DeadBodyShirt" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="4" unique_id=1024200897]
+surface_material_override/0 = SubResource("ShaderMaterial_27nvm")
 
-[node name="DeadBodyPants" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="3" unique_id=1787136907]
-surface_material_override/0 = SubResource("ShaderMaterial_tjals")
-
-[node name="DeadBodyShirt" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="4" unique_id=1961353768]
-surface_material_override/0 = SubResource("ShaderMaterial_qhieg")
-
-[node name="AnimationPlayer" parent="DeadBody" index="1" unique_id=878776216]
+[node name="AnimationPlayer" parent="DeadBody" index="1" unique_id=548184402]
 autoplay = &"Dead"
 
 [node name="InteractableComponent" type="Node" parent="." unique_id=1200949150]

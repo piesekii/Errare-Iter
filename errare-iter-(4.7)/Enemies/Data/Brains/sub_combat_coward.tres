@@ -1,0 +1,55 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://bakvk5gpy5bx7"]
+
+[ext_resource type="Script" uid="uid://ctw5236e0uvhl" path="res://Scripts/AI/Tasks/enemy_check_health.gd" id="1_i38tx"]
+[ext_resource type="Script" uid="uid://bssf087ab5v77" path="res://Scripts/AI/Tasks/enemy_flee.gd" id="2_1cu06"]
+[ext_resource type="Script" uid="uid://dynlm8g0vb37d" path="res://Scripts/AI/Tasks/enemy_idle.gd" id="3_786tg"]
+[ext_resource type="Script" uid="uid://c0oyoomqolkuh" path="res://Scripts/AI/Tasks/enemy_check_distance.gd" id="4_xlmcr"]
+[ext_resource type="Script" uid="uid://6rx7cb8vx8t0" path="res://Scripts/AI/Tasks/enemy_check_attack.gd" id="5_2whsj"]
+[ext_resource type="Script" uid="uid://b6slgllhmgnmo" path="res://Scripts/AI/Tasks/enemy_face_target.gd" id="6_ouuye"]
+[ext_resource type="Script" uid="uid://bxo40jx58u5s8" path="res://Scripts/AI/Tasks/enemy_attack.gd" id="7_k0jmv"]
+[ext_resource type="Script" uid="uid://dlygeyjf6r6wk" path="res://Scripts/AI/Tasks/enemy_keep_distance.gd" id="8_1358v"]
+
+[sub_resource type="BTCondition" id="BTCondition_kmetk"]
+script = ExtResource("1_i38tx")
+
+[sub_resource type="BTAction" id="BTAction_14cxe"]
+script = ExtResource("2_1cu06")
+
+[sub_resource type="BTAction" id="BTAction_i0pkc"]
+script = ExtResource("3_786tg")
+
+[sub_resource type="BTSequence" id="BTSequence_u62kf"]
+custom_name = "Ferido: foge"
+children = [SubResource("BTCondition_kmetk"), SubResource("BTAction_14cxe"), SubResource("BTAction_i0pkc")]
+
+[sub_resource type="BTCondition" id="BTCondition_u3ip4"]
+script = ExtResource("4_xlmcr")
+
+[sub_resource type="BTCondition" id="BTCondition_p2pp1"]
+script = ExtResource("5_2whsj")
+
+[sub_resource type="BTAction" id="BTAction_83d8t"]
+script = ExtResource("6_ouuye")
+tolerance_deg = 20.0
+
+[sub_resource type="BTAction" id="BTAction_wvrr6"]
+script = ExtResource("7_k0jmv")
+
+[sub_resource type="BTSequence" id="BTSequence_384nr"]
+custom_name = "Encurralado: reage"
+children = [SubResource("BTCondition_u3ip4"), SubResource("BTCondition_p2pp1"), SubResource("BTAction_83d8t"), SubResource("BTAction_wvrr6")]
+
+[sub_resource type="BTAction" id="BTAction_yuw0d"]
+script = ExtResource("8_1358v")
+
+[sub_resource type="BTAction" id="BTAction_1nby3"]
+script = ExtResource("6_ouuye")
+tolerance_deg = 5.0
+
+[sub_resource type="BTDynamicSelector" id="BTDynamicSelector_m4kwe"]
+custom_name = "Combate covarde"
+children = [SubResource("BTSequence_u62kf"), SubResource("BTSequence_384nr"), SubResource("BTAction_yuw0d"), SubResource("BTAction_1nby3")]
+
+[resource]
+description = "Combate covarde: foge ferido, só luta encurralado, senão mantém distância."
+root_task = SubResource("BTDynamicSelector_m4kwe")

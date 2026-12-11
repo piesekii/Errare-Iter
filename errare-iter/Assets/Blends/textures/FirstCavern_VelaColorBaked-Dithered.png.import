@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c37wxb7qil0pc"
+uid="uid://dntkte46hc35n"
 path.s3tc="res://.godot/imported/FirstCavern_VelaColorBaked-Dithered.png-f683fea55a11297fa955b8ad15496672.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "bf462ee5f9f8cdc36686d455e2770c5e"
 }
 
 [deps]
@@ -21,6 +18,7 @@ dest_files=["res://.godot/imported/FirstCavern_VelaColorBaked-Dithered.png-f683f
 
 compress/mode=2
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -29,6 +27,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

@@ -17,6 +17,7 @@ nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
@@ -38,8 +39,71 @@ animation/import_rest_as_RESET=false
 import_script/path="uid://uqdc1157bxv6"
 materials/extract=0
 materials/extract_format=0
-materials/extract_path=""
-_subresources={}
+materials/extract_path="res://Assets/Materials"
+_subresources={
+"materials": {
+"baked_cavern": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/baked_cavern.tres",
+"use_external/path": "uid://0fb206pldg5n"
+},
+"baked_magic_candle": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/baked_magic_candle.tres",
+"use_external/path": "uid://c6aimbkfov5c4"
+},
+"baked_shuriken": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/baked_shuriken.tres",
+"use_external/path": "uid://b5nc375uqc7rd"
+},
+"fake_hole": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/fake_hole.tres",
+"use_external/path": "uid://crip3oonni8em"
+},
+"glowing_shelf_mushroom": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/glowing_shelf_mushroom.tres",
+"use_external/path": "uid://bej6815ukvnjn"
+},
+"glowing_shelf_mushroom_stalk": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/glowing_shelf_mushroom_stalk.tres",
+"use_external/path": "uid://csfis7ajac0ld"
+},
+"grama": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/grama.tres",
+"use_external/path": "uid://b6ylnbvktfqv"
+},
+"metal_grade": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/metal_grade.tres",
+"use_external/path": "uid://htqm2or2u1ay"
+},
+"rusted_metal": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/rusted_metal.tres",
+"use_external/path": "uid://c6wsabwo7tpgq"
+},
+"stone_brick_001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/stone_brick_001.tres",
+"use_external/path": "uid://bin4p6i8tpr3"
+},
+"wood_log_001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/wood_log_001.tres",
+"use_external/path": "uid://ckb8hqt0t6ggp"
+},
+"wood_plank_001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/wood_plank_001.tres",
+"use_external/path": "uid://cskchd5jbx5hf"
+}
+}
+}
 blender/nodes/visible=0
 blender/nodes/active_collection_only=false
 blender/nodes/punctual_lights=true

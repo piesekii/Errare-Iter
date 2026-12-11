@@ -1,0 +1,59 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://0fb206pldg5n"]
+
+[ext_resource type="Shader" uid="uid://bs4ckdatgnqy3" path="res://Assets/Shaders/Painting.gdshader" id="1_8gqdj"]
+[ext_resource type="Texture2D" uid="uid://bmoc7imd0gtmb" path="res://Assets/Blends/textures/T_Wood_03.png" id="2_8gqdj"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_i3pvf"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6i252"]
+noise = SubResource("FastNoiseLite_i3pvf")
+seamless = true
+
+[sub_resource type="Gradient" id="Gradient_o5bvo"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.40952381, 0.6857143)
+colors = PackedColorArray(3.85046e-06, 0, 0.76361996, 1, 0.6892481, 0.48775697, 0, 1, 0.9999997, 0.8737675, 0.3261769, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gi135"]
+gradient = SubResource("Gradient_o5bvo")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_8gqdj")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("2_8gqdj")
+shader_parameter/albedo_nearest = true
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_6i252")
+shader_parameter/brush_triplanar = true
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = false
+shader_parameter/half_lambert = false
+shader_parameter/brush_light_strength = 0.126000005985
+shader_parameter/band_count = 3
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.79)
+shader_parameter/band_softness = 0.02
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = true
+shader_parameter/shade_gradient = SubResource("GradientTexture2D_gi135")
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.10000000149012
+shader_parameter/wiggle_scale = 26.045
+shader_parameter/wiggle_speed = Vector2(0.001, 0.001)
+shader_parameter/rim_enabled = false
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = true
+shader_parameter/specular_color = Color(0.57263243, 0.41810942, 1.92523e-07, 1)
+shader_parameter/specular_size = 0.1750000083125
+shader_parameter/specular_strength = 0.2850000135375
+shader_parameter/custom_ambient = true
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0

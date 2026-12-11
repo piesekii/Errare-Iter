@@ -1,0 +1,267 @@
+[gd_scene format=3 uid="uid://c8noy80tq7kds"]
+
+[ext_resource type="PackedScene" uid="uid://cmtge80a24b0t" path="res://Assets/Blends/FirstCavern.blend" id="1_fxqwl"]
+[ext_resource type="PackedScene" uid="uid://cqdwk51ip0enc" path="res://Levels/Assets/Interactables/rose dead body/rose_dead_body.tscn" id="1_jsdw0"]
+[ext_resource type="PackedScene" uid="uid://bxai0tougsw4o" path="res://Player/player.tscn" id="2_d5p5w"]
+[ext_resource type="Material" uid="uid://0fb206pldg5n" path="res://Assets/Shaders/Materials/PaintingShaderCave.tres" id="2_o5bvo"]
+[ext_resource type="PackedScene" path="res://Assets/Water/water_volume.tscn" id="3_2fcjs"]
+[ext_resource type="PackedScene" uid="uid://rm2bebvf3dh5" path="res://Enemies/ScavengerBug/Scenes/scavanger_bug.tscn" id="5_mj4oe"]
+[ext_resource type="PackedScene" uid="uid://ylaltplkb27" path="res://Player/Hand/RightHand/Weapons/RustedMace/pickable_rusted_mace.tscn" id="9_5haop"]
+[ext_resource type="PackedScene" uid="uid://cktvq68jm2dva" path="res://Player/Hand/LeftHand/Equipament/HandCandle/pickable_hand_candle.tscn" id="11_2fcjs"]
+[ext_resource type="PackedScene" uid="uid://dogecghwoy4sa" path="res://Player/Hand/LeftHand/Equipament/Shuriken/pickable_shuriken.tscn" id="11_m2314"]
+[ext_resource type="PackedScene" uid="uid://bicsy0sk0fhrx" path="res://Levels/Assets/Replacers/bonfire.tscn" id="12_m2314"]
+[ext_resource type="PackedScene" uid="uid://ey16ir00jno7" path="res://Player/Hand/LeftHand/Equipament/Shield/pickable_rusted_shield.tscn" id="13_jee2e"]
+[ext_resource type="PackedScene" uid="uid://idhkn7qrtdjx" path="res://Enemies/Dummy/Dummy.tscn" id="14_x3tve"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_m2314"]
+resource_local_to_scene = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jee2e"]
+resource_local_to_scene = true
+noise = SubResource("FastNoiseLite_m2314")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_x3tve"]
+resource_local_to_scene = true
+noise = SubResource("FastNoiseLite_m2314")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8qmds"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 1
+albedo_color = Color(0.19746518, 0.41998768, 0.73213655, 0.3882353)
+roughness = 0.0
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_jee2e")
+refraction_enabled = true
+refraction_texture = SubResource("NoiseTexture2D_x3tve")
+uv1_scale = Vector3(0.04, 0.04, 0.04)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_o8op0"]
+resource_local_to_scene = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cwbo2"]
+resource_local_to_scene = true
+noise = SubResource("FastNoiseLite_o8op0")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_3n6qt"]
+resource_local_to_scene = true
+noise = SubResource("FastNoiseLite_o8op0")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ws3a"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 1
+albedo_color = Color(0.19746518, 0.41998768, 0.73213655, 0.3882353)
+roughness = 0.0
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_cwbo2")
+refraction_enabled = true
+refraction_texture = SubResource("NoiseTexture2D_3n6qt")
+uv1_scale = Vector3(0.04, 0.04, 0.04)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_q4o5r"]
+resource_local_to_scene = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_js3wb"]
+resource_local_to_scene = true
+noise = SubResource("FastNoiseLite_q4o5r")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lup76"]
+resource_local_to_scene = true
+noise = SubResource("FastNoiseLite_q4o5r")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wckhn"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 1
+albedo_color = Color(0.19746518, 0.41998768, 0.73213655, 0.3882353)
+roughness = 0.0
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_js3wb")
+refraction_enabled = true
+refraction_texture = SubResource("NoiseTexture2D_lup76")
+uv1_scale = Vector3(0.04, 0.04, 0.04)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fkqul"]
+resource_local_to_scene = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_i586n"]
+resource_local_to_scene = true
+noise = SubResource("FastNoiseLite_fkqul")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_uvnyf"]
+resource_local_to_scene = true
+noise = SubResource("FastNoiseLite_fkqul")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o7hfk"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 1
+albedo_color = Color(0.19746518, 0.41998768, 0.73213655, 0.3882353)
+roughness = 0.0
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_i586n")
+refraction_enabled = true
+refraction_texture = SubResource("NoiseTexture2D_uvnyf")
+uv1_scale = Vector3(0.04, 0.04, 0.04)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="Environment" id="Environment_o5bvo"]
+background_mode = 1
+background_color = Color(0.3779188, 0.37791887, 0.37791884, 1)
+ambient_light_source = 3
+tonemap_white = 87.85
+sdfgi_use_occlusion = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.025
+volumetric_fog_albedo = Color(0.65882355, 0.64705884, 0.29411766, 1)
+volumetric_fog_emission = Color(0.21961889, 0.16478261, 0.2595194, 1)
+
+[node name="FirstCavern" type="Node3D" unique_id=1008649936]
+
+[node name="WaterVolume" parent="." unique_id=1906091355 instance=ExtResource("3_2fcjs")]
+transform = Transform3D(0.9999997, 0, 0, 0, 0.999993, 0, 0, 0, 0.9999994, -17.472229, -18.24172, -24.094515)
+size = Vector3(57.353973, 12.419487, 49.498535)
+material = SubResource("StandardMaterial3D_8qmds")
+water_texture_move_speed = Vector3(0.004, 0.006, 0.006)
+water_color = Color(0.19746518, 0.41998768, 0.73213655, 0.3882353)
+
+[node name="WaterVolume2" parent="." unique_id=1410957319 instance=ExtResource("3_2fcjs")]
+transform = Transform3D(0.9999997, 0, 0, 0, 0.999993, 0, 0, 0, 0.9999994, -79.411476, -5.8417196, -29.657896)
+size = Vector3(125.32434, 12.419487, 121.67926)
+material = SubResource("StandardMaterial3D_3ws3a")
+water_texture_move_speed = Vector3(0.004, 0.006, 0.006)
+water_color = Color(0.19746518, 0.41998768, 0.73213655, 0.3882353)
+
+[node name="WaterVolume3" parent="." unique_id=1319850459 instance=ExtResource("3_2fcjs")]
+transform = Transform3D(0.9999997, 0, 0, 0, 0.999993, 0, 0, 0, 0.9999994, -16.634308, -5.8417196, 3.7670636)
+size = Vector3(10.798155, 12.419487, 17.754532)
+material = SubResource("StandardMaterial3D_wckhn")
+water_texture_move_speed = Vector3(0.004, 0.006, 0.006)
+water_color = Color(0.19746518, 0.41998768, 0.73213655, 0.3882353)
+
+[node name="WaterVolume4" parent="." unique_id=532043151 instance=ExtResource("3_2fcjs")]
+transform = Transform3D(0.9999997, 0, 0, 0, 0.999993, 0, 0, 0, 0.9999994, -17.847458, -5.8417196, -6.2943754)
+size = Vector3(8.371856, 12.419487, 5.414219)
+material = SubResource("StandardMaterial3D_o7hfk")
+water_texture_move_speed = Vector3(0.004, 0.006, 0.006)
+water_color = Color(0.19746518, 0.41998768, 0.73213655, 0.3882353)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1988901441]
+environment = SubResource("Environment_o5bvo")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=68358266]
+transform = Transform3D(0.9313968, -0.35473394, 0.08163363, -0.071520925, 0.041550986, 0.99657327, -0.3569103, -0.9340435, 0.013329554, 0, 0, 0)
+light_color = Color(0.9688458, 0.7503098, 0.4117319, 1)
+light_energy = 2.623
+light_volumetric_fog_energy = 2.655
+light_angular_distance = 0.5
+shadow_enabled = true
+directional_shadow_blend_splits = true
+
+[node name="PickableRustedMace" parent="." unique_id=1597323609 instance=ExtResource("9_5haop")]
+transform = Transform3D(-0.4895982, 0.82975674, -0.26795086, -0.8689884, -0.48962504, 0.07160093, -0.07178407, 0.2679018, 0.9607683, 0.8831933, -7.007589, 0.07281697)
+freeze = true
+
+[node name="FirstCavern" parent="." unique_id=1145575652 instance=ExtResource("1_fxqwl")]
+
+[node name="OmniLight3D4" parent="FirstCavern/sm-GlowingShelfMushroom35" parent_id_path=PackedInt32Array(1145575652, 1640038707) index="4" unique_id=287765889]
+transform = Transform3D(0.8092984, -7.450581e-09, -1.3411045e-07, 3.7252903e-09, 0.8092986, -2.7939677e-09, 1.3411045e-07, -9.313226e-10, 0.8092985, -1.545021, 0.70716, 0.89456415)
+
+[node name="SM_CavernMesh" parent="FirstCavern" index="104" unique_id=832891587]
+surface_material_override/0 = ExtResource("2_o5bvo")
+
+[node name="Player" parent="." unique_id=1380664325 instance=ExtResource("2_d5p5w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.480628, -6.0374565, 6.438611)
+jump_velocity = null
+crouch_height = null
+standing_height = null
+swim_up_speed = null
+swim_down_speed = null
+water_gravity_scale = null
+water_drag = null
+max_step_height = null
+stair_camera_speed = null
+noclip_speed_mult = null
+sprint_stamina_cost = null
+shake_decay = null
+stealth = null
+knockback_friction = null
+damage_flash = null
+blocked_flash = null
+
+[node name="ScavangerBug" parent="." unique_id=1216769599 instance=ExtResource("5_mj4oe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0682373, -10.3606205, -40.550224)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1268754708]
+transform = Transform3D(1, 0, 0, 0, 0.01827699, 0.999833, 0, -0.99983305, 0.018276988, -2.9080164, 2.732782, 3.5309448)
+light_energy = 2.223
+shadow_enabled = true
+spot_range = 16.038198
+spot_attenuation = -0.57
+spot_angle = 48.53
+
+[node name="HandPlaceAssets" type="Node3D" parent="." unique_id=1296390303]
+
+[node name="pickable_Shuriken" parent="." unique_id=816326652 instance=ExtResource("11_m2314")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.684821, -7.97905, -2.7794158)
+
+[node name="pickable_Shuriken2" parent="." unique_id=1545547974 instance=ExtResource("11_m2314")]
+transform = Transform3D(-4.371139e-08, -1, 0, 0.94274765, -4.1208807e-08, 0.3335069, -0.3335069, 1.457805e-08, 0.94274765, -2.684821, -7.927081, -2.2757733)
+freeze = true
+
+[node name="pickable_Shuriken3" parent="." unique_id=1656986993 instance=ExtResource("11_m2314")]
+transform = Transform3D(-4.371139e-08, -1, 0, 0.2894616, -1.2652768e-08, 0.9571896, -0.9571896, 4.1840085e-08, 0.2894616, -2.384821, -7.927081, -2.2757733)
+freeze = true
+
+[node name="pickable_HandCandle" parent="." unique_id=354060473 instance=ExtResource("11_2fcjs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3640828, -7.97905, -2.6034694)
+
+[node name="PickableBody" parent="." unique_id=314719399 instance=ExtResource("13_jee2e")]
+transform = Transform3D(1, 0, 0, 0, 0.7788358, 0.6272279, 0, -0.6272279, 0.7788358, -2.050792, -8.218874, -1.8479722)
+
+[node name="CB_Dummy" parent="." unique_id=1538846328 instance=ExtResource("14_x3tve")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.241302, -7.63369, -9.404938)
+
+[node name="RoseDeadBody" parent="." unique_id=1715983315 instance=ExtResource("1_jsdw0")]
+transform = Transform3D(0.99865633, -0.05182085, 0, 0.05182085, 0.99865633, 0, 0, 0, 1, -0.09500551, -8.558897, -0.09999621)
+
+[node name="Bonfire" parent="." unique_id=789632720 instance=ExtResource("12_m2314")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2010318, -8.806043, -1.394749)
+display_name = "Fogueira2"
+bonfire_id = "f2"
+
+[node name="Bonfire2" parent="." unique_id=318302570 instance=ExtResource("12_m2314")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2010318, -9.157537, -6.194749)
+display_name = "Fogueira1"
+bonfire_id = "f1"
+
+[editable path="FirstCavern"]
+[editable path="FirstCavern/sm-GlowingShelfMushroom35"]

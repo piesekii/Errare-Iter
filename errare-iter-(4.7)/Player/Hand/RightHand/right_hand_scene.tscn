@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://dg3o0av0pbn17"]
+
+[ext_resource type="PackedScene" uid="uid://cedrpr0hu3uum" path="res://Player/Hand/RightHand/GLB/RightHand.glb" id="1_8sw83"]
+[ext_resource type="Script" uid="uid://ccjnhq6277u5w" path="res://Scripts/Tools/clip_fix.gd" id="1_256el"]
+[ext_resource type="Shader" uid="uid://bs4ckdatgnqy3" path="res://Assets/Shaders/Painting.gdshader" id="3_khlg2"]
+[ext_resource type="Texture2D" uid="uid://bnyl027gs0hy8" path="res://Assets/Blends/textures/T_RightHandV2-Dithered.png" id="4_upoal"]
+[ext_resource type="Texture2D" uid="uid://bmoc7imd0gtmb" path="res://Assets/Blends/textures/T_Wood_03.png" id="5_upoal"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_v15fa"]
+noise_type = 2
+frequency = 0.0212
+fractal_weighted_strength = 0.76
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_aygin"]
+noise = SubResource("FastNoiseLite_v15fa")
+seamless = true
+seamless_blend_skirt = 1.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_817m8"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fcwrw"]
+noise = SubResource("FastNoiseLite_817m8")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6kgyo"]
+render_priority = 0
+shader = ExtResource("3_khlg2")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("4_upoal")
+shader_parameter/albedo_nearest = true
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_aygin")
+shader_parameter/brush_triplanar = true
+shader_parameter/brush_scale = 4.59
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = false
+shader_parameter/half_lambert = false
+shader_parameter/brush_light_strength = 0.858000040755
+shader_parameter/band_count = 2
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.02
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = true
+shader_parameter/shade_gradient = SubResource("NoiseTexture2D_fcwrw")
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.01
+shader_parameter/wiggle_scale = 1.0
+shader_parameter/wiggle_speed = Vector2(0.03, -0.02)
+shader_parameter/rim_enabled = false
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = true
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uud5k"]
+albedo_color = Color(1, 0.22745098, 0.44313726, 1)
+albedo_texture = ExtResource("5_upoal")
+uv1_scale = Vector3(29.43, 29.43, 29.43)
+
+[node name="RightHandScene" type="Node3D" unique_id=373958562]
+transform = Transform3D(0.185, 0, 0, 0, 0.185, 0, 0, 0, 0.185, 0, 0, 0)
+script = ExtResource("1_256el")
+
+[node name="RightHand" parent="." unique_id=1000945194 instance=ExtResource("1_8sw83")]
+
+[node name="Skeleton3D" parent="RightHand/MaoDireita" parent_id_path=PackedInt32Array(1000945194, 2102301347) index="0" unique_id=1699117312]
+bones/0/position = Vector3(-2.5520823, -9.638708, -0.029753638)
+bones/0/rotation = Quaternion(-0.42598552, -0.53735334, -0.43914068, 0.5804682)
+bones/1/rotation = Quaternion(0.580016, -0.0008861828, 0.006325367, 0.81458)
+bones/2/rotation = Quaternion(0.020162323, -0.0009939387, -0.012325155, 0.99972034)
+bones/3/rotation = Quaternion(-0.17435144, 0.023233522, -0.064776644, 0.98227584)
+bones/4/rotation = Quaternion(0.13429107, -0.019829622, -0.47703075, 0.8683401)
+bones/5/rotation = Quaternion(-0.06660613, 0.009594215, -0.62975323, 0.773875)
+bones/6/rotation = Quaternion(-0.0922905, -0.0041624345, -0.30911884, 0.94652563)
+bones/7/rotation = Quaternion(0.64867806, 0.13386329, -0.40930152, 0.6275107)
+bones/8/rotation = Quaternion(-0.63598305, 0.17642747, -0.08898816, 0.7459759)
+bones/9/rotation = Quaternion(-0.4416997, -0.16565165, -0.12888807, 0.8722665)
+bones/10/rotation = Quaternion(0.28637207, -0.025983633, -0.067569874, 0.95537966)
+bones/11/rotation = Quaternion(-0.19676553, -0.079426445, -0.44903147, 0.86795485)
+bones/12/rotation = Quaternion(0.004587851, 0.045225658, -0.544801, 0.83733237)
+bones/13/rotation = Quaternion(0.045099143, 0.041328788, -0.5590769, 0.82685614)
+bones/14/rotation = Quaternion(0.04524812, -0.0003653285, -0.06900816, 0.9965894)
+bones/15/rotation = Quaternion(0.03042312, -0.051421396, -0.5010674, 0.86334336)
+bones/16/rotation = Quaternion(0.001009947, 0.034215085, -0.62837696, 0.7771555)
+bones/17/rotation = Quaternion(-0.035453394, 0.0020877686, -0.30985916, 0.95011896)
+bones/18/rotation = Quaternion(-0.39113224, 0.045952026, -0.060527902, 0.9171915)
+bones/19/rotation = Quaternion(0.274844, -0.13157739, -0.43015933, 0.8497713)
+bones/20/rotation = Quaternion(-0.06905576, 0.18919776, -0.5551601, 0.80699)
+bones/21/rotation = Quaternion(0.0005310178, 0.08340971, -0.18252997, 0.97965574)
+bones/22/position = Vector3(0.6232391, -5.1454663, 4.824506)
+bones/23/position = Vector3(0.96692157, -4.0550685, 0.09689814)
+
+[node name="MaoDireitaMesh" parent="RightHand/MaoDireita/Skeleton3D" index="0" unique_id=515880632]
+surface_material_override/0 = SubResource("ShaderMaterial_6kgyo")
+surface_material_override/1 = SubResource("StandardMaterial3D_uud5k")
+
+[editable path="RightHand"]

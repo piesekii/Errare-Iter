@@ -1,0 +1,612 @@
+[gd_scene format=3 uid="uid://cqdwk51ip0enc"]
+
+[ext_resource type="PackedScene" uid="uid://chbq0uurwgkco" path="res://Assets/Blends/DeadBody.blend" id="1_b72eh"]
+[ext_resource type="Shader" uid="uid://bs4ckdatgnqy3" path="res://Assets/Shaders/Painting.gdshader" id="2_qga1m"]
+[ext_resource type="Texture2D" uid="uid://5l4dotopucr4" path="res://Levels/Assets/Interactables/rose dead body/textures/DeadBodyDithered-001.png" id="3_bej20"]
+[ext_resource type="Texture2D" uid="uid://6sq67tsxwm8e" path="res://Levels/Assets/Interactables/rose dead body/textures/DeadBodyClothDithered-001.png" id="3_ft8iq"]
+[ext_resource type="Script" uid="uid://cskapoa1o852u" path="res://Scripts/Components/InteractableComponent.gd" id="4_ft8iq"]
+[ext_resource type="Texture2D" uid="uid://djkkr13fiehgu" path="res://Levels/Assets/Interactables/rose dead body/textures/DeadBody Color.png" id="4_osdta"]
+[ext_resource type="Script" uid="uid://cjeytxaqdpdpo" path="res://Scripts/Components/DialogueComponent.gd" id="5_qhieg"]
+[ext_resource type="Resource" uid="uid://bfbxt7lcdd2ni" path="res://Assets/Dialogue/dead_body.dialogue" id="6_uw5wb"]
+[ext_resource type="AudioStream" uid="uid://b01gtajw5o50b" path="res://Assets/Sounds/Hit4.wav" id="7_341mv"]
+[ext_resource type="PackedScene" uid="uid://c8ju5fl38x72v" path="res://Levels/Assets/Interactables/rose dead body/rose_dead_body_portrait.tscn" id="9_osdta"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_encsu"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_e0wxm"]
+noise = SubResource("FastNoiseLite_encsu")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e0wxm"]
+resource_name = "DeadBodyBaked.002_Painting"
+render_priority = 0
+shader = ExtResource("2_qga1m")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("3_bej20")
+shader_parameter/albedo_nearest = true
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_e0wxm")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = false
+shader_parameter/half_lambert = false
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 2
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.02
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.01
+shader_parameter/wiggle_scale = 1.0
+shader_parameter/wiggle_speed = Vector2(0.03, -0.02)
+shader_parameter/rim_enabled = false
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = true
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h4gfm"]
+resource_name = "DeadBodyBaked.002_Painting"
+render_priority = 0
+shader = ExtResource("2_qga1m")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("3_bej20")
+shader_parameter/albedo_nearest = true
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_e0wxm")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = false
+shader_parameter/half_lambert = false
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 2
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.02
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.01
+shader_parameter/wiggle_scale = 1.0
+shader_parameter/wiggle_speed = Vector2(0.03, -0.02)
+shader_parameter/rim_enabled = false
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = true
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a0ixp"]
+resource_name = "DeadBodyBaked.002_Painting"
+render_priority = 0
+shader = ExtResource("2_qga1m")
+shader_parameter/albedo_color = Color(0.9311781, 0.56834847, 0.7396212, 1)
+shader_parameter/albedo_texture = ExtResource("4_osdta")
+shader_parameter/albedo_nearest = true
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_e0wxm")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = false
+shader_parameter/half_lambert = false
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 2
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.02
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.01
+shader_parameter/wiggle_scale = 1.0
+shader_parameter/wiggle_speed = Vector2(0.03, -0.02)
+shader_parameter/rim_enabled = false
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = true
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_srhjk"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_h4gfm"]
+noise = SubResource("FastNoiseLite_srhjk")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tjals"]
+resource_name = "DeadBodyClothBaked.001_Painting"
+render_priority = 0
+shader = ExtResource("2_qga1m")
+shader_parameter/albedo_color = Color(0.9047446, 0.5683728, 0.51658297, 1)
+shader_parameter/albedo_texture = ExtResource("3_ft8iq")
+shader_parameter/albedo_nearest = true
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_h4gfm")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = false
+shader_parameter/half_lambert = false
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 2
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.02
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.01
+shader_parameter/wiggle_scale = 1.0
+shader_parameter/wiggle_speed = Vector2(0.03, -0.02)
+shader_parameter/rim_enabled = false
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = true
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
+[sub_resource type="Shader" id="Shader_a0ixp"]
+code = "shader_type spatial;
+// O passo 12 substitui a luz ambiente do Environment. Remova \"ambient_light_disabled\"
+// se quiser somar o ambiente/GI do Godot também (aí baixe ambient_strength).
+render_mode ambient_light_disabled;
+
+group_uniforms Base;
+uniform vec4 albedo_color : source_color = vec4(1.0);
+uniform sampler2D albedo_texture : source_color, filter_linear_mipmap, repeat_enable, hint_default_white;
+// Extra: textura pixelizada (efeito \"nearest\"). Liga/desliga sem trocar o filtro da textura.
+uniform bool albedo_nearest = false;
+
+group_uniforms Brush; // passos 4, 5 e 6
+uniform sampler2D brush_texture : filter_linear_mipmap, repeat_enable, hint_default_white;
+uniform bool brush_triplanar = false;       // extra: ignora a UV (bom p/ modelos com UV ruim)
+uniform float brush_scale = 1.0;
+uniform vec2 brush_speed = vec2(0.02, 0.01);
+uniform float brush_fps : hint_range(0.0, 30.0) = 0.0; // extra: 0 = contínuo; >0 = \"boil\" em saltos
+uniform bool brush_nearest = false;          // extra: pincel pixelizado (sombras em \"blocos\")
+
+group_uniforms Lighting; // passos 2, 3 e 5
+uniform bool half_lambert = false;           // extra: sombra mais aberta
+uniform float brush_light_strength : hint_range(0.0, 1.0) = 0.25;
+uniform int band_count : hint_range(1, 3) = 2;
+uniform vec3 band_thresholds = vec3(0.15, 0.5, 0.8);
+uniform float band_softness : hint_range(0.0, 0.2) = 0.02;
+uniform bool shadows_affect_bands = true;    // sombras projetadas entram nas faixas
+
+group_uniforms Color; // passo 7
+uniform bool use_gradient = false;
+uniform sampler2D shade_gradient : source_color, repeat_disable;
+uniform vec4 shadow_color : source_color = vec4(0.35, 0.3, 0.45, 1.0);
+uniform vec4 lit_color : source_color = vec4(1.0, 0.97, 0.9, 1.0);
+
+group_uniforms Wiggle; // passos 9 e 10
+uniform float wiggle_strength : hint_range(0.0, 0.1) = 0.01;
+uniform float wiggle_scale = 1.0;
+uniform vec2 wiggle_speed = vec2(0.03, -0.02);
+
+group_uniforms Rim; // passo 11
+uniform bool rim_enabled = false;
+uniform vec4 rim_color : source_color = vec4(0.6, 0.75, 1.0, 1.0);
+uniform float rim_strength : hint_range(0.0, 2.0) = 0.6;
+uniform float rim_power : hint_range(0.5, 8.0) = 3.0;
+uniform float rim_threshold : hint_range(0.0, 1.0) = 0.5;
+uniform bool rim_only_in_shadow = true;
+
+group_uniforms Specular; // extra
+uniform bool specular_enabled = false;
+uniform vec4 specular_color : source_color = vec4(1.0);
+uniform float specular_size : hint_range(0.0, 1.0) = 0.2;
+uniform float specular_strength : hint_range(0.0, 2.0) = 0.5;
+
+group_uniforms Ambient; // passo 12
+uniform bool custom_ambient = true;
+uniform vec4 sky_color : source_color = vec4(0.55, 0.65, 0.85, 1.0);
+uniform vec4 ground_color : source_color = vec4(0.35, 0.28, 0.22, 1.0);
+uniform float ambient_strength : hint_range(0.0, 1.0) = 0.25;
+uniform float ambient_softness : hint_range(0.01, 1.0) = 1.0; // 1 = degradê; perto de 0 = corte duro
+
+varying vec3 v_world_pos;
+varying vec3 v_world_normal;
+
+// \"Nearest\" feito à mão: o filtro do sampler só pode ser escolhido na compilação, então
+// prendemos a UV no CENTRO do texel. Ler o centro com filtro linear devolve a cor exata daquele
+// texel = pixelizado. textureLod(0) evita que o mipmap borre os pixels de longe.
+vec4 sample_tex(sampler2D tex, vec2 uv, bool nearest) {
+	if (nearest) {
+		vec2 size = vec2(textureSize(tex, 0));
+		return textureLod(tex, (floor(uv * size) + 0.5) / size, 0.0);
+	}
+	return texture(tex, uv);
+}
+
+float anim_time() {
+	return brush_fps > 0.0 ? floor(TIME * brush_fps) / brush_fps : TIME;
+}
+
+float brush_value(vec2 uv, vec3 wpos, vec3 wnrm, vec2 offset) {
+	if (brush_triplanar) {
+		vec3 w = pow(abs(wnrm), vec3(4.0));
+		w /= (w.x + w.y + w.z);
+		vec3 p = wpos * brush_scale;
+		return sample_tex(brush_texture, p.zy + offset, brush_nearest).r * w.x
+			+ sample_tex(brush_texture, p.xz + offset, brush_nearest).r * w.y
+			+ sample_tex(brush_texture, p.xy + offset, brush_nearest).r * w.z;
+	}
+	return sample_tex(brush_texture, uv * brush_scale + offset, brush_nearest).r;
+}
+
+void vertex() {
+	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+
+void fragment() {
+	float t = anim_time();
+	// 9-10: a textura do objeto \"mexe\" com o pincel.
+	vec2 wig_uv = UV * wiggle_scale + wiggle_speed * t;
+	vec2 wig = vec2(sample_tex(brush_texture, wig_uv, brush_nearest).r,
+			sample_tex(brush_texture, wig_uv + vec2(0.37, 0.61), brush_nearest).r) - 0.5;
+	// 8: cor do objeto (o Godot multiplica a luz por ALBEDO depois).
+	vec3 base = sample_tex(albedo_texture, UV + wig * wiggle_strength, albedo_nearest).rgb * albedo_color.rgb;
+	ALBEDO = base;
+
+	// 12: ambiente céu/chão pela normal em espaço de mundo.
+	if (custom_ambient) {
+		vec3 n = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
+		float h = smoothstep(0.5 - ambient_softness * 0.5, 0.5 + ambient_softness * 0.5, n.y * 0.5 + 0.5);
+		EMISSION = base * mix(ground_color.rgb, sky_color.rgb, h) * ambient_strength;
+	}
+}
+
+void light() {
+	// 1: light() próprio = o Godot não calcula a iluminação padrão; tudo é nosso.
+	float t = anim_time();
+	vec3 light_col = LIGHT_COLOR / PI;
+
+	// 2: N·L.
+	float ndl = dot(NORMAL, LIGHT);
+	float l = half_lambert ? ndl * 0.5 + 0.5 : max(ndl, 0.0);
+	// Luzes locais sempre usam ATTENUATION (é o alcance delas).
+	if (shadows_affect_bands || !LIGHT_IS_DIRECTIONAL) {
+		l *= ATTENUATION;
+	}
+
+	// 4-6: pincel desloca a luz ANTES do corte -> bordas pintadas.
+	l += (brush_value(UV, v_world_pos, v_world_normal, brush_speed * t) - 0.5) * brush_light_strength;
+
+	// 3: faixas duras.
+	float band = smoothstep(band_thresholds.x - band_softness, band_thresholds.x + band_softness, l);
+	if (band_count >= 2) {
+		band += smoothstep(band_thresholds.y - band_softness, band_thresholds.y + band_softness, l);
+	}
+	if (band_count >= 3) {
+		band += smoothstep(band_thresholds.z - band_softness, band_thresholds.z + band_softness, l);
+	}
+	band /= float(band_count);
+
+	// 7: colorir.
+	vec3 shade = use_gradient ? texture(shade_gradient, vec2(band, 0.5)).rgb
+			: mix(shadow_color.rgb, lit_color.rgb, band);
+	if (LIGHT_IS_DIRECTIONAL) {
+		DIFFUSE_LIGHT += shade * light_col;
+	} else {
+		// Omni/spot só somam a parte iluminada (senão a borda do alcance vira um \"disco\").
+		DIFFUSE_LIGHT += shade * band * light_col;
+	}
+
+	// 11: rim light só na sombra.
+	if (rim_enabled && LIGHT_IS_DIRECTIONAL) {
+		float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), rim_power);
+		float rim = smoothstep(rim_threshold - band_softness, rim_threshold + band_softness, fres);
+		if (rim_only_in_shadow) {
+			rim *= 1.0 - band;
+		}
+		SPECULAR_LIGHT += rim_color.rgb * rim * rim_strength * light_col;
+	}
+
+	// Extra: brilho toon (só na parte iluminada).
+	if (specular_enabled) {
+		float s = dot(NORMAL, normalize(LIGHT + VIEW));
+		float edge = 1.0 - specular_size * 0.2;
+		s = smoothstep(edge - band_softness, edge + band_softness, s) * band;
+		SPECULAR_LIGHT += specular_color.rgb * s * specular_strength * light_col;
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qhieg"]
+resource_name = "DeadBodyClothBaked.001_Painting"
+render_priority = 0
+shader = SubResource("Shader_a0ixp")
+shader_parameter/albedo_color = Color(0.54901963, 1, 0.54509807, 1)
+shader_parameter/albedo_texture = ExtResource("3_ft8iq")
+shader_parameter/albedo_nearest = true
+shader_parameter/brush_texture = SubResource("NoiseTexture2D_h4gfm")
+shader_parameter/brush_triplanar = false
+shader_parameter/brush_scale = 1.0
+shader_parameter/brush_speed = Vector2(0.02, 0.01)
+shader_parameter/brush_fps = 0.0
+shader_parameter/brush_nearest = false
+shader_parameter/half_lambert = false
+shader_parameter/brush_light_strength = 0.25
+shader_parameter/band_count = 2
+shader_parameter/band_thresholds = Vector3(0.15, 0.5, 0.8)
+shader_parameter/band_softness = 0.02
+shader_parameter/shadows_affect_bands = true
+shader_parameter/use_gradient = false
+shader_parameter/shadow_color = Color(0.35, 0.3, 0.45, 1)
+shader_parameter/lit_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/wiggle_strength = 0.01
+shader_parameter/wiggle_scale = 1.0
+shader_parameter/wiggle_speed = Vector2(0.03, -0.02)
+shader_parameter/rim_enabled = false
+shader_parameter/rim_color = Color(0.6, 0.75, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_threshold = 0.5
+shader_parameter/rim_only_in_shadow = true
+shader_parameter/specular_enabled = false
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_size = 0.2
+shader_parameter/specular_strength = 0.5
+shader_parameter/custom_ambient = true
+shader_parameter/sky_color = Color(0.55, 0.65, 0.85, 1)
+shader_parameter/ground_color = Color(0.35, 0.28, 0.22, 1)
+shader_parameter/ambient_strength = 0.25
+shader_parameter/ambient_softness = 1.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
+radius = 0.26757813
+height = 2.0751953
+
+[node name="RoseDeadBody" type="AnimatableBody3D" unique_id=1715983315]
+
+[node name="DeadBody" parent="." unique_id=49235733 instance=ExtResource("1_b72eh")]
+
+[node name="rig-deadbody_001" parent="DeadBody" index="0" unique_id=1523153520]
+transform = Transform3D(0.023565106, 0, 0.26934984, 0, 0.27037874, 0, -0.26934984, 0, 0.023565106, 0, 1.5099832, 0)
+
+[node name="Skeleton3D" parent="DeadBody/rig-deadbody_001" index="0" unique_id=1774604377]
+bones/0/position = Vector3(1.0042367, -3.4272394, 6.121463)
+bones/0/rotation = Quaternion(0.45542082, 0.023993108, 0.073154576, 0.8869412)
+bones/1/position = Vector3(-3.0980577, -2.9076402, 5.2079577)
+bones/1/rotation = Quaternion(0.45401046, -0.2704485, -0.08145103, 0.8450431)
+bones/2/position = Vector3(1.099833, -5.0760984, 0.6060845)
+bones/2/rotation = Quaternion(-0.25566706, 0.27964503, 0.9090954, -0.17314373)
+bones/8/rotation = Quaternion(-0.011238144, 0.99820435, -0.058806192, -0.001893526)
+bones/13/position = Vector3(2.4182114e-05, 4.3103296e-06, -9.3085604e-05)
+bones/13/rotation = Quaternion(-0.480146, -0.0043438207, -0.0104811685, 0.87711525)
+bones/15/rotation = Quaternion(-0.049586125, 0.7045544, -0.033774972, 0.7071094)
+bones/16/position = Vector3(9.650442e-06, -8.1486054e-05, -1.3019778e-06)
+bones/16/rotation = Quaternion(-1.5618232e-05, 0.70704794, 2.4832052e-05, 0.7071656)
+bones/19/rotation = Quaternion(1, -1.67638e-08, -2.881023e-08, -1.8626451e-08)
+bones/20/position = Vector3(-0.11418226, -5.11935, -0.14707386)
+bones/20/rotation = Quaternion(0.026814247, 0.7193869, 0.6936104, -0.025847517)
+bones/25/rotation = Quaternion(-5.7183715e-06, 0.84735423, -0.53102803, -8.347956e-06)
+bones/28/rotation = Quaternion(0.015438011, -8.815558e-09, 0.99988085, -3.3575326e-08)
+bones/30/rotation = Quaternion(0.11335141, -0.6979623, 0.69796246, -0.11335112)
+bones/31/position = Vector3(0.073023, 0.23226528, 0.12697145)
+bones/31/rotation = Quaternion(-0.8042514, 0.006651841, 0.20000917, 0.55958194)
+bones/33/rotation = Quaternion(-0.00830992, 0.817305, 0.24459603, -0.52164775)
+bones/34/position = Vector3(-0.034695257, 0.11362572, 0.05049288)
+bones/34/rotation = Quaternion(-0.18476108, -0.43344265, -0.026998237, 0.8816246)
+bones/36/rotation = Quaternion(-0.70710444, 1.5821693e-09, 0.7071091, 1.044262e-09)
+bones/38/position = Vector3(0.92232966, -3.4786334, 3.6908152)
+bones/38/rotation = Quaternion(0.83404225, 0.20346591, 0.28430098, -0.4267881)
+bones/39/position = Vector3(-1.5406992, -3.435848, 3.7401855)
+bones/39/rotation = Quaternion(0.839789, 0.08717781, -0.0061692167, -0.5358325)
+bones/40/position = Vector3(0.84970975, -2.6938107, 0.6029818)
+bones/40/rotation = Quaternion(0.100326076, 0.55311537, 0.52912414, 0.63563025)
+bones/41/position = Vector3(-0.1122036, -3.2270668, -2.1534846)
+bones/41/rotation = Quaternion(-0.013368489, -0.6801677, 0.012407801, 0.73282963)
+bones/43/rotation = Quaternion(0.5599899, -0.020628324, 0.8092477, -0.1763633)
+bones/45/rotation = Quaternion(-0.0095748305, -0.009554947, 0.99967504, -0.021607537)
+bones/48/position = Vector3(-0.30048501, 4.8444495, -2.6731734)
+bones/48/rotation = Quaternion(0.8029168, -0.42189273, 0.36219284, -0.21482)
+bones/49/position = Vector3(1.7071266, 4.6632013, -2.4138813)
+bones/49/rotation = Quaternion(0.8168697, 0.32806432, -0.09923285, -0.46395126)
+bones/50/position = Vector3(0.61547923, 3.676595, -3.2565386)
+bones/50/rotation = Quaternion(0.08541003, 0.9472802, 0.2949889, 0.09136071)
+bones/52/position = Vector3(-0.0150529165, 0.6076217, -0.2529417)
+bones/52/rotation = Quaternion(1, -3.7252632e-09, 3.4152208e-06, -7.916254e-09)
+bones/54/rotation = Quaternion(1, 5.5880074e-09, 3.4189459e-06, -2.1420398e-08)
+bones/55/rotation = Quaternion(1, 5.5880074e-09, 3.4189459e-06, -2.1420398e-08)
+bones/66/position = Vector3(0.35720524, 1.7435474, -0.92478245)
+bones/66/rotation = Quaternion(-0.068089075, -0.7187919, 0.33444536, 0.60568005)
+bones/68/rotation = Quaternion(-0.011180462, 0.99819857, -0.058916047, 0.0018898301)
+bones/69/rotation = Quaternion(0.61876476, 0.21827763, 0.71166015, -0.25104776)
+bones/70/rotation = Quaternion(0.5141685, 0.5683364, -0.4489742, -0.45939815)
+bones/73/rotation = Quaternion(-0.121742435, -0.05596033, -0.15745334, 0.97839445)
+bones/75/rotation = Quaternion(-0.3214875, -0.007177314, 0.0024367808, 0.94688356)
+bones/75/scale = Vector3(0.32537615, 9.445583, 0.3253761)
+bones/76/rotation = Quaternion(-1.5871431e-07, 7.843713e-08, 0.2797982, 0.9600588)
+bones/77/rotation = Quaternion(-0.12174248, -0.055960316, -0.15745334, 0.97839445)
+bones/78/rotation = Quaternion(-8.7432745e-08, 6.9895655e-08, 0.2797982, 0.9600588)
+bones/79/rotation = Quaternion(-0.12174254, -0.05596031, -0.15745334, 0.97839445)
+bones/80/rotation = Quaternion(3.493311e-09, 5.435832e-08, 0.27979818, 0.9600589)
+bones/81/rotation = Quaternion(-0.1125527, -1.9006716e-09, -0.16414824, 0.9799936)
+bones/89/rotation = Quaternion(0.011238391, 0.9982044, -0.05880555, -0.0018935245)
+bones/91/position = Vector3(-0.50398844, 1.9845059, 0.18795347)
+bones/91/rotation = Quaternion(0.1949629, 0.38471854, -0.14076641, 0.8911599)
+bones/93/rotation = Quaternion(0.17300646, 0.90124434, 0.3843334, -0.10057484)
+bones/98/rotation = Quaternion(0.028082328, -0.15698537, 0.020873062, 0.9869809)
+bones/100/rotation = Quaternion(-0.38244167, 0.0062561915, -0.0025894325, 0.9239549)
+bones/100/scale = Vector3(0.20606959, 23.548998, 0.20606953)
+bones/101/rotation = Quaternion(-9.9866526e-08, -4.9111417e-08, -0.002684586, 0.9999965)
+bones/102/rotation = Quaternion(0.028082334, -0.15698534, 0.020873077, 0.9869809)
+bones/103/rotation = Quaternion(-1.1939308e-07, -5.8778152e-08, -0.0026845934, 0.9999965)
+bones/104/rotation = Quaternion(0.028082266, -0.15698537, 0.020873062, 0.9869809)
+bones/105/rotation = Quaternion(-1.22443655e-08, -3.183324e-08, -0.0026845562, 0.9999965)
+bones/106/rotation = Quaternion(0.024454849, -1.0105217e-08, 0.025025075, 0.9993877)
+bones/107/position = Vector3(-0.00994851, 0.4473779, -0.20283923)
+bones/107/rotation = Quaternion(-0.10388046, 4.1602167e-08, 3.6042809e-09, 0.99458987)
+bones/108/rotation = Quaternion(0.12209821, -0.030451879, -0.045110997, 0.99102455)
+bones/109/rotation = Quaternion(-0.014437565, 0.7772463, 0.62877756, -0.017846601)
+bones/110/position = Vector3(5.9604645e-08, 0.57222915, 0.114014514)
+bones/110/rotation = Quaternion(-0.013716221, -0.0054261703, 0.0016044633, 0.9998899)
+bones/114/rotation = Quaternion(-0.4524046, 0.8345351, -0.14986199, -0.27644658)
+bones/118/rotation = Quaternion(0.029342242, 0.9897681, -0.02336276, -0.13766748)
+bones/128/rotation = Quaternion(-0.1985059, -4.5269397e-09, -2.7061435e-09, 0.98009974)
+bones/131/rotation = Quaternion(0.111546546, 5.494516e-08, -2.194771e-08, 0.9937592)
+bones/133/rotation = Quaternion(0.5630847, 0.5630847, 0.4277098, -0.4277098)
+bones/134/rotation = Quaternion(-0.22980647, 0.83314276, -0.41875643, 0.27875653)
+bones/135/rotation = Quaternion(-0.52953875, -0.46860293, 0.5295387, -0.46860301)
+bones/136/rotation = Quaternion(-0.12379358, 0.18203035, 0.9751955, -0.023107303)
+bones/136/scale = Vector3(0.25906247, 14.900183, 0.2590623)
+bones/137/rotation = Quaternion(-5.25054e-08, -4.1616155e-09, -0.20432645, 0.9789028)
+bones/138/rotation = Quaternion(-0.18583374, 0.9254647, 0.0064662006, 0.33005938)
+bones/141/rotation = Quaternion(0.20052148, -0.09757005, 0.013923819, 0.9747191)
+bones/144/rotation = Quaternion(-0.326234, 0.014341778, -0.010685528, 0.94511986)
+bones/146/rotation = Quaternion(0.15606003, -0.009563654, -0.00069135084, 0.98770106)
+bones/150/rotation = Quaternion(0.11067181, -0.010106129, 0.0055061853, 0.9937904)
+bones/153/rotation = Quaternion(-0.16383779, 0.008183491, -0.0023120032, 0.9864507)
+bones/155/rotation = Quaternion(0.15588535, -0.011978259, -0.001718474, 0.98770106)
+bones/158/rotation = Quaternion(0.9900738, 0.107641175, 0.031589713, -0.08467205)
+bones/162/rotation = Quaternion(-0.0030133147, -0.04597459, 0.055293947, 0.99740654)
+bones/165/rotation = Quaternion(0.9900738, 0.107641175, 0.031589713, -0.08467205)
+bones/168/rotation = Quaternion(0.1322389, -0.022205492, 0.00708295, 0.99094385)
+bones/171/rotation = Quaternion(-0.3262239, 0.016612805, -0.007102879, 0.94511986)
+bones/173/rotation = Quaternion(0.15549609, -0.016344931, -0.00069206813, 0.987701)
+bones/180/rotation = Quaternion(-0.01997961, 0.036518507, 0.12766208, 0.9909438)
+bones/182/rotation = Quaternion(0.042743012, -0.0058016884, -0.22918408, 0.9724269)
+bones/185/rotation = Quaternion(-0.22980647, 0.83314276, -0.4187565, 0.27875662)
+bones/186/rotation = Quaternion(-1.0891807e-08, 9.337253e-08, -0.20432658, 0.9789029)
+bones/188/rotation = Quaternion(0.24813221, -0.16437371, -0.19676918, 0.93418074)
+bones/189/rotation = Quaternion(2.3843552e-10, 8.724975e-08, -0.20432657, 0.9789029)
+bones/190/rotation = Quaternion(-0.17549627, 0.8615161, -0.4442623, 0.17211072)
+bones/195/rotation = Quaternion(-0.13752721, 0.887949, -0.41080123, 0.15451653)
+bones/197/rotation = Quaternion(0.56308466, -0.56308466, -0.42770976, -0.4277098)
+bones/198/rotation = Quaternion(0.09437427, 0.67474616, -0.584322, -0.44088444)
+bones/200/rotation = Quaternion(0.13368182, -0.036672972, 0.9903332, -0.0049503073)
+bones/200/scale = Vector3(0.28818804, 12.040611, 0.28818792)
+bones/201/rotation = Quaternion(-7.523527e-08, -2.4416066e-08, 0.48627406, 0.87380636)
+bones/202/rotation = Quaternion(0.10106805, 0.95319337, -0.14910878, -0.2428465)
+bones/205/rotation = Quaternion(0.20052145, 0.097570024, -0.013923898, 0.9747191)
+bones/208/rotation = Quaternion(-0.32623398, -0.014341793, 0.010685519, 0.94511986)
+bones/210/rotation = Quaternion(0.15606001, 0.0095636295, 0.0006913558, 0.98770106)
+bones/214/rotation = Quaternion(0.110671826, 0.010106132, -0.0055061597, 0.9937904)
+bones/217/rotation = Quaternion(-0.16383772, -0.008183463, 0.0023119678, 0.9864507)
+bones/219/rotation = Quaternion(0.15588535, 0.011978239, 0.001718459, 0.98770106)
+bones/222/rotation = Quaternion(0.99007374, -0.10764127, -0.031590723, -0.08467187)
+bones/226/rotation = Quaternion(-0.0030133843, 0.045975894, -0.055293974, 0.99740654)
+bones/229/rotation = Quaternion(0.99007374, -0.10764127, -0.031590723, -0.08467187)
+bones/232/rotation = Quaternion(0.13223888, 0.022205492, -0.0070829657, 0.99094385)
+bones/235/rotation = Quaternion(-0.32622394, -0.016612813, 0.007102859, 0.94511986)
+bones/237/rotation = Quaternion(0.15549606, 0.016344966, 0.0006920616, 0.98770106)
+bones/244/rotation = Quaternion(-0.019979624, -0.036518548, -0.12766206, 0.99094385)
+bones/246/rotation = Quaternion(0.042743027, 0.005801662, 0.22918403, 0.9724269)
+bones/249/rotation = Quaternion(0.094374284, 0.6747463, -0.58432186, -0.44088426)
+bones/250/rotation = Quaternion(-8.99852e-09, 1.3577962e-08, 0.48627406, 0.87380636)
+bones/251/rotation = Quaternion(0.051079884, 0.97325194, -0.16738805, -0.14883822)
+bones/252/rotation = Quaternion(0.46422175, 0.31461355, 0.070554666, 0.82494754)
+bones/253/rotation = Quaternion(-1.7022721e-08, 1.5386725e-08, 0.486274, 0.8738064)
+bones/254/rotation = Quaternion(-0.13890885, 0.79274076, -0.5753632, -0.14568366)
+bones/256/rotation = Quaternion(0.051079895, 0.97325194, -0.16738805, -0.14883822)
+bones/258/rotation = Quaternion(0.051079933, 0.973252, -0.16738814, -0.1488382)
+bones/259/rotation = Quaternion(-0.06952332, 0.82933915, -0.5204088, -0.1911487)
+bones/265/position = Vector3(-0.59566975, 4.532385, -3.0411541)
+bones/265/rotation = Quaternion(0.8721812, -0.24893501, 0.39844492, -0.13628241)
+bones/266/rotation = Quaternion(1.3129961e-07, 0.935356, 1.4609125e-07, 0.35370785)
+bones/267/position = Vector3(1.9582025, 4.4628315, -2.8794355)
+bones/267/rotation = Quaternion(0.87331516, -0.110558, -0.31231758, -0.35714903)
+bones/268/rotation = Quaternion(-7.251922e-08, 0.97463727, -3.909142e-08, -0.22379082)
+bones/269/position = Vector3(0.702996, 5.5076485, -1.6266456)
+bones/269/rotation = Quaternion(0.04631374, 0.91833293, 0.36528802, 0.14520462)
+bones/270/rotation = Quaternion(-6.4028427e-09, 4.3711392e-08, 2.3283069e-09, 1)
+bones/272/position = Vector3(-0.4608778, 1.8916095, -3.6147017)
+bones/272/rotation = Quaternion(-0.61985683, 0.4060645, -0.65539837, 0.1460897)
+bones/273/rotation = Quaternion(-4.9913286e-08, -0.18429263, 1.7701606e-08, 0.9828714)
+bones/274/position = Vector3(0.5842234, 1.816184, -3.969539)
+bones/274/rotation = Quaternion(-0.63939637, -0.1222046, 0.71669126, 0.25018376)
+bones/275/rotation = Quaternion(5.2947147e-08, -0.14100726, 9.137835e-08, 0.9900086)
+bones/276/position = Vector3(-0.14616589, 2.6708422, -3.4170847)
+bones/276/rotation = Quaternion(-0.7087152, 0.21641088, -0.6700966, -0.043124493)
+bones/277/position = Vector3(0.7586329, 2.5480094, -3.5460877)
+bones/277/rotation = Quaternion(-0.6397221, -0.120487526, 0.7173604, 0.24825884)
+bones/284/rotation = Quaternion(0.56308466, 0.5630847, 0.4277097, -0.42770976)
+bones/287/rotation = Quaternion(0.02934219, 0.9897681, -0.023362774, -0.13766748)
+bones/297/rotation = Quaternion(0.9900738, 0.107641175, 0.031589646, -0.08467203)
+bones/307/rotation = Quaternion(0.56308466, -0.5630847, -0.4277097, -0.42770976)
+bones/308/rotation = Quaternion(0.051079907, 0.973252, -0.16738807, -0.14883822)
+bones/320/rotation = Quaternion(0.99007386, -0.10764126, -0.031589877, -0.08467197)
+bones/337/rotation = Quaternion(0.69158024, -0.014394767, 0.72156733, -0.029157583)
+
+[node name="Cabeça" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="0" unique_id=1173068531]
+surface_material_override/0 = SubResource("ShaderMaterial_e0wxm")
+
+[node name="DeadBodyBody" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="1" unique_id=1715151240]
+surface_material_override/0 = SubResource("ShaderMaterial_h4gfm")
+
+[node name="DeadBodyHair" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="2" unique_id=1484807761]
+surface_material_override/0 = SubResource("ShaderMaterial_a0ixp")
+
+[node name="DeadBodyPants" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="3" unique_id=1787136907]
+surface_material_override/0 = SubResource("ShaderMaterial_tjals")
+
+[node name="DeadBodyShirt" parent="DeadBody/rig-deadbody_001/Skeleton3D" index="4" unique_id=1961353768]
+surface_material_override/0 = SubResource("ShaderMaterial_qhieg")
+
+[node name="AnimationPlayer" parent="DeadBody" index="1" unique_id=878776216]
+autoplay = &"Dead"
+
+[node name="InteractableComponent" type="Node" parent="." unique_id=1200949150]
+script = ExtResource("4_ft8iq")
+metadata/_custom_type_script = "uid://cskapoa1o852u"
+
+[node name="DialogueComponent" type="Node" parent="." unique_id=382270744 node_paths=PackedStringArray("focus_point")]
+script = ExtResource("5_qhieg")
+dialogue = ExtResource("6_uw5wb")
+portrait_scene = ExtResource("9_osdta")
+focus_point = NodePath("../lookat")
+voice_sounds = Array[AudioStream]([ExtResource("7_341mv")])
+metadata/_custom_type_script = "uid://cjeytxaqdpdpo"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=757618698]
+transform = Transform3D(0.55292535, 0.8195677, -0.15027438, -0.8166109, 0.49716884, -0.29320577, -0.16559026, 0.2848366, 0.94416517, 0.76360744, 0.64528346, 0.1439805)
+shape = SubResource("CapsuleShape3D_g4v7s")
+
+[node name="lookat" type="Node3D" parent="." unique_id=550972394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0944548, 0.8344338, 0.26789957)
+
+[editable path="DeadBody"]

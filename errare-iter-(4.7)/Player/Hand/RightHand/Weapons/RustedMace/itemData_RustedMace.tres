@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="HandItemData" format=3 uid="uid://t45u64p8m6qf"]
+
+[ext_resource type="Script" uid="uid://hvqqin4ruwsm" path="res://Scripts/Inventory/Effects/item_effect.gd" id="1_bqgh8"]
+[ext_resource type="Script" uid="uid://6wmfyb6f48vg" path="res://Scripts/Inventory/Stats/stat_modifier.gd" id="2_xmo53"]
+[ext_resource type="Script" uid="uid://bdhleskup6rhf" path="res://Scripts/Inventory/Data/weapon_item_data.gd" id="3_n3n4a"]
+[ext_resource type="Resource" uid="uid://ckkut5feo18iy" path="res://Player/Hand/RightHand/Weapons/RustedMace/weaponData_RustedMace.tres" id="4_oa82q"]
+
+[resource]
+script = ExtResource("3_n3n4a")
+weapon = ExtResource("4_oa82q")
+slot = 0
+id = &"RustedMace"
+display_name = "Rusted mace"
+size = Vector2i(2, 4)
+type_label = "Weapon"
+description = "A rusted spiked mace."
+lore = "This weapon has seen its share of use. Its appearance gives away its origins, likely made by amateur blacksmiths in poorer villages, using already rusted Giant’s Iron as raw material, but no less lethal for it. "
+world_scene_path = "uid://ylaltplkb27"
+metadata/_custom_type_script = "uid://bdhleskup6rhf"

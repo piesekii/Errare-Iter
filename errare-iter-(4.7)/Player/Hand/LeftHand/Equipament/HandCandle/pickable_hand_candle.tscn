@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cktvq68jm2dva"]
+
+[ext_resource type="Script" uid="uid://dkcp53becr3ti" path="res://Scripts/Classes/PickableItem.gd" id="1_fkco5"]
+[ext_resource type="Resource" uid="uid://c3fl0a4rcda3u" path="res://Player/Hand/LeftHand/Equipament/HandCandle/itemData_hand_candle.tres" id="2_fkco5"]
+[ext_resource type="PackedScene" uid="uid://bdocbgbtuu8of" path="res://Player/Hand/LeftHand/Equipament/HandCandle/hand_candle.tscn" id="3_fkco5"]
+[ext_resource type="Script" uid="uid://cskapoa1o852u" path="res://Scripts/Components/InteractableComponent.gd" id="5_45yoq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uud5k"]
+size = Vector3(0.10790634, 0.2931366, 0.13652039)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uud5k"]
+radius = 0.047851563
+height = 0.21362305
+
+[node name="pickable_HandCandle" type="RigidBody3D" unique_id=354060473]
+script = ExtResource("1_fkco5")
+id_item = ExtResource("2_fkco5")
+metadata/_custom_type_script = "uid://dkcp53becr3ti"
+
+[node name="HandCandle" parent="." unique_id=1779308739 instance=ExtResource("3_fkco5")]
+transform = Transform3D(0.215, 0, 0, 0, 0.215, 0, 0, 0, 0.215, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=137900388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0023593903, 0.16334736, 0.0015792847)
+shape = SubResource("BoxShape3D_uud5k")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=372926222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0022204518, 0.39598525, -0.0041503906)
+shape = SubResource("CapsuleShape3D_uud5k")
+
+[node name="InteractableComponent" type="Node" parent="." unique_id=788481186]
+script = ExtResource("5_45yoq")
+metadata/_custom_type_script = "uid://cskapoa1o852u"

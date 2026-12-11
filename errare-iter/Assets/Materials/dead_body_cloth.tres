@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b25f1h8rd46k0"]
+
+[ext_resource type="Texture2D" uid="uid://ddgc3x4hsjb10" path="res://Assets/Blends/textures/T_deadbody_cloth.png" id="1_6jx5w"]
+
+[resource]
+albedo_texture = ExtResource("1_6jx5w")

@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://b0jj3svh4ouw0"]
+
+[ext_resource type="PackedScene" uid="uid://d3bh53rtabxg5" path="res://Player/Hand/LeftHand/Equipament/Shuriken/GLB/Shuriken.glb" id="1_nh2xe"]
+[ext_resource type="Texture2D" uid="uid://bi1s8qek4kub1" path="res://Assets/Blends/textures/ShurikenColor-Dithered.png" id="2_sx35f"]
+[ext_resource type="Script" uid="uid://cchau30b787gs" path="res://Scripts/Classes/weapon_hitpoint.gd" id="3_xr00m"]
+[ext_resource type="Script" uid="uid://bcl0k8h1yv7u6" path="res://Scripts/Classes/weapon_grip.gd" id="4_y5ccl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nissq"]
+albedo_texture = ExtResource("2_sx35f")
+metallic = 0.69
+metallic_specular = 0.45
+roughness = 0.55
+texture_filter = 0
+
+[node name="Shuriken" type="Node3D" unique_id=101621351]
+
+[node name="Shuriken2" parent="." unique_id=547094930 instance=ExtResource("1_nh2xe")]
+
+[node name="Shuriken" parent="Shuriken2" index="0" unique_id=1367489277]
+surface_material_override/0 = SubResource("StandardMaterial3D_nissq")
+
+[node name="WeaponHitPoint" type="Marker3D" parent="Shuriken2" unique_id=1817420575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15898259, 0, 0)
+script = ExtResource("3_xr00m")
+metadata/_custom_type_script = "uid://cchau30b787gs"
+
+[node name="WeaponHitPoint2" type="Marker3D" parent="Shuriken2" unique_id=1222712750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14101742, 0, 0)
+script = ExtResource("3_xr00m")
+metadata/_custom_type_script = "uid://cchau30b787gs"
+
+[node name="WeaponHitPoint3" type="Marker3D" parent="Shuriken2" unique_id=1749020861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
+script = ExtResource("3_xr00m")
+metadata/_custom_type_script = "uid://cchau30b787gs"
+
+[node name="WeaponHitPoint4" type="Marker3D" parent="Shuriken2" unique_id=1014221582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, 0.1)
+script = ExtResource("3_xr00m")
+metadata/_custom_type_script = "uid://cchau30b787gs"
+
+[node name="WeaponHitPoint5" type="Marker3D" parent="Shuriken2" unique_id=1362863842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, 0.1)
+script = ExtResource("3_xr00m")
+metadata/_custom_type_script = "uid://cchau30b787gs"
+
+[node name="WeaponHitPoint6" type="Marker3D" parent="Shuriken2" unique_id=234626310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, -0.1)
+script = ExtResource("3_xr00m")
+metadata/_custom_type_script = "uid://cchau30b787gs"
+
+[node name="WeaponHitPoint7" type="Marker3D" parent="Shuriken2" unique_id=1534344999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, -0.1)
+script = ExtResource("3_xr00m")
+metadata/_custom_type_script = "uid://cchau30b787gs"
+
+[node name="WeaponGrip" type="Marker3D" parent="Shuriken2" unique_id=622363130]
+gizmo_extents = 0.08
+script = ExtResource("4_y5ccl")
+metadata/_custom_type_script = "uid://bcl0k8h1yv7u6"
+
+[editable path="Shuriken2"]

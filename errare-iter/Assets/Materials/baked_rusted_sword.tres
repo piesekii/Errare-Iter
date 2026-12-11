@@ -1,3 +1,7 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://dhvy253378jlu"]
 
+[ext_resource type="Texture2D" uid="uid://25yvfvnsided" path="res://Assets/Blends/textures/T_RustedSword.png" id="1_t6i4u"]
+
 [resource]
+albedo_texture = ExtResource("1_t6i4u")
+texture_filter = 0

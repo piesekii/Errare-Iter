@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://b0k2544gx7y85"]
+
+[ext_resource type="PackedScene" uid="uid://idhkn7qrtdjx" path="res://Enemies/Dummy/Dummy.tscn" id="1"]
+[ext_resource type="Script" uid="uid://c4vwmvbvh16d" path="res://Scripts/AI/enemy.gd" id="2"]
+[ext_resource type="Resource" uid="uid://wn8pc7qhwn1n" path="res://Enemies/Data/enemy_coward_data.tres" id="3"]
+[ext_resource type="BehaviorTree" uid="uid://7y5ljvtqrim8" path="res://Enemies/Data/Brains/brain_coward.tres" id="4"]
+[ext_resource type="Script" uid="uid://cirjb7b5fvyg5" path="res://Scripts/Components/detection_component.gd" id="5"]
+[ext_resource type="Script" uid="uid://oogxqsk2vvqb" path="res://Scripts/AI/enemy_attacker.gd" id="6"]
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_nsdes"]
+
+[node name="EnemyCoward" unique_id=1 node_paths=PackedStringArray("animation_player", "detection", "health", "nav", "brain", "attacker", "patrol_markers") groups=["Enemy"] instance=ExtResource("1")]
+script = ExtResource("2")
+data = ExtResource("3")
+animation_player = NodePath("Node3D/Dummy/AnimationPlayer")
+detection = NodePath("DetectionComponent")
+health = NodePath("HealthComponent")
+nav = NodePath("NavigationAgent3D")
+brain = NodePath("BTPlayer")
+attacker = NodePath("EnemyAttacker")
+patrol_markers = []
+
+[node name="HealthComponent" parent="." index="2" unique_id=15987595]
+max_health = 120.0
+
+[node name="HitReceiver" parent="." index="3" unique_id=1267682572]
+knockback_resistance = 0.0
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." index="5" unique_id=935517367]
+path_desired_distance = 0.4
+target_desired_distance = 0.4
+height = 1.8
+
+[node name="DetectionComponent" type="Node3D" parent="." index="6" unique_id=1282652653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+script = ExtResource("5")
+
+[node name="EnemyAttacker" type="Node" parent="." index="7" unique_id=325746117]
+script = ExtResource("6")
+
+[node name="BTPlayer" type="BTPlayer" parent="." index="8" unique_id=684380260]
+behavior_tree = ExtResource("4")
+blackboard_plan = SubResource("BlackboardPlan_nsdes")
+
+[editable path="Node3D/Dummy"]

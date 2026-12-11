@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bfbxt7lcdd2ni"
+path="res://.godot/imported/dead_body.dialogue-dcc0b3d7bddb9efa94f346a24cbbfca3.tres"
+
+[deps]
+
+source_file="res://Assets/Dialogue/dead_body.dialogue"
+dest_files=["res://.godot/imported/dead_body.dialogue-dcc0b3d7bddb9efa94f346a24cbbfca3.tres"]
+
+[params]
+
+defaults=true

@@ -17,6 +17,7 @@ nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
@@ -39,7 +40,20 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"UndeadSword": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/UndeadSword Color.tres",
+"use_external/path": "uid://k361i6yc3gl5"
+},
+"baked_rusted_sword": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/baked_rusted_sword.tres",
+"use_external/path": "uid://dhvy253378jlu"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1
